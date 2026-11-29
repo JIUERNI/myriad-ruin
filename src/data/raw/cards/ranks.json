@@ -1,0 +1,170 @@
+{
+	"kind": "ranks",
+	"ranks": [
+		{
+			"id": "rank.yiti.white",
+			"faction_id": "yiti",
+			"tier_id": "white",
+			"tier_index": 0,
+			"display_name": "白",
+			"required_branches": 2,
+			"upgrade_cost": {
+				"money": 5,
+				"special_item": 1
+			},
+			"permissions": {}
+		},
+		{
+			"id": "rank.yiti.cyan",
+			"faction_id": "yiti",
+			"tier_id": "cyan",
+			"tier_index": 1,
+			"display_name": "青",
+			"required_branches": 3,
+			"upgrade_cost": {
+				"money": 0
+			},
+			"permissions": {
+				"extra_slot_count": 1
+			}
+		},
+		{
+			"id": "rank.yiti.vermilion",
+			"faction_id": "yiti",
+			"tier_id": "vermilion",
+			"tier_index": 2,
+			"display_name": "朱",
+			"required_branches": 1,
+			"upgrade_cost": {
+				"money": 15
+			},
+			"permissions": {
+				"extra_person_hand_limit": 1,
+				"insert_contact": true
+			}
+		},
+		{
+			"id": "rank.yiti.black",
+			"faction_id": "yiti",
+			"tier_id": "black",
+			"tier_index": 3,
+			"display_name": "玄",
+			"required_branches": 3,
+			"upgrade_cost": {},
+			"permissions": {
+				"internal_intel": true,
+				"suppress_pollution": true
+			}
+		},
+		{
+			"id": "rank.jiulv.white",
+			"faction_id": "jiulv",
+			"tier_id": "white",
+			"tier_index": 0,
+			"display_name": "白",
+			"required_branches": 2,
+			"upgrade_cost": {
+				"money": 5,
+				"special_item": 1
+			},
+			"permissions": {}
+		},
+		{
+			"id": "rank.jiulv.cyan",
+			"faction_id": "jiulv",
+			"tier_id": "cyan",
+			"tier_index": 1,
+			"display_name": "青",
+			"required_branches": 3,
+			"upgrade_cost": {
+				"money": 0
+			},
+			"permissions": {
+				"extra_slot_count": 1
+			}
+		},
+		{
+			"id": "rank.jiulv.vermilion",
+			"faction_id": "jiulv",
+			"tier_id": "vermilion",
+			"tier_index": 2,
+			"display_name": "朱",
+			"required_branches": 1,
+			"upgrade_cost": {
+				"money": 15
+			},
+			"permissions": {
+				"extra_person_hand_limit": 1,
+				"insert_contact": true
+			}
+		},
+		{
+			"id": "rank.jiulv.black",
+			"faction_id": "jiulv",
+			"tier_id": "black",
+			"tier_index": 3,
+			"display_name": "玄",
+			"required_branches": 3,
+			"upgrade_cost": {},
+			"permissions": {
+				"internal_intel": true,
+				"suppress_pollution": true
+			}
+		},
+		{
+			"id": "rank.data_sanctum.white",
+			"faction_id": "data_sanctum",
+			"tier_id": "white",
+			"tier_index": 0,
+			"display_name": "白",
+			"required_branches": 2,
+			"upgrade_cost": {
+				"money": 5,
+				"special_item": 1
+			},
+			"permissions": {}
+		},
+		{
+			"id": "rank.data_sanctum.cyan",
+			"faction_id": "data_sanctum",
+			"tier_id": "cyan",
+			"tier_index": 1,
+			"display_name": "青",
+			"required_branches": 3,
+			"upgrade_cost": {
+				"money": 0
+			},
+			"permissions": {
+				"extra_slot_count": 1
+			}
+		},
+		{
+			"id": "rank.data_sanctum.vermilion",
+			"faction_id": "data_sanctum",
+			"tier_id": "vermilion",
+			"tier_index": 2,
+			"display_name": "朱",
+			"required_branches": 1,
+			"upgrade_cost": {
+				"money": 15
+			},
+			"permissions": {
+				"extra_person_hand_limit": 1,
+				"insert_contact": true
+			}
+		},
+		{
+			"id": "rank.data_sanctum.black",
+			"faction_id": "data_sanctum",
+			"tier_id": "black",
+			"tier_index": 3,
+			"display_name": "玄",
+			"required_branches": 3,
+			"upgrade_cost": {},
+			"permissions": {
+				"internal_intel": true,
+				"suppress_pollution": true
+			}
+		}
+	]
+}

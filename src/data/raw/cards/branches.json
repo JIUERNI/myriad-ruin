@@ -1,0 +1,603 @@
+{
+	"kind": "branches",
+	"branches": [
+		{
+			"id": "branch.yiti.white.1",
+			"faction_id": "yiti",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "追债",
+			"description": "三号柜有一笔账到期了，你去一趟。",
+			"condition": {
+				"min_month": 3
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.debt_note"
+			}
+		},
+		{
+			"id": "branch.yiti.white.2",
+			"faction_id": "yiti",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "黑色交易",
+			"description": "今晚有一车货，走不该走的路。",
+			"condition": {
+				"min_clues": 1,
+				"min_month": 3
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.road_pass"
+			}
+		},
+		{
+			"id": "branch.yiti.cyan.1",
+			"faction_id": "yiti",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "移占 · 宗门大比",
+			"description": "把你的名字递上去，然后站着下来——或者不。",
+			"condition": {
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"money": 5
+			}
+		},
+		{
+			"id": "branch.yiti.cyan.2",
+			"faction_id": "yiti",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "暗道",
+			"description": "在义体坊里，得有一条自己的路。",
+			"condition": {
+				"min_exposure": 10,
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"power": {
+					"faction_id": "yiti",
+					"amount": 3
+				}
+			}
+		},
+		{
+			"id": "branch.yiti.cyan.3",
+			"faction_id": "yiti",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "通吃",
+			"description": "你和你想要的那个东西之间，永远有一个中间人。",
+			"condition": {
+				"min_clues": 3,
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"permissions": [
+					"insert_contact"
+				]
+			}
+		},
+		{
+			"id": "branch.yiti.vermilion.1",
+			"faction_id": "yiti",
+			"tier_id": "vermilion",
+			"kind": "industry",
+			"display_name": "国营",
+			"description": "开一家自己的铺子，不是公司的。",
+			"condition": {
+				"min_month": 10,
+				"industry_active": [
+					"yiti"
+				],
+				"min_suppress": {
+					"yiti": 1
+				}
+			},
+			"completion": "auto",
+			"rewards": {
+				"permissions": [
+					"internal_intel",
+					"suppress_pollution"
+				]
+			}
+		},
+		{
+			"id": "branch.jiulv.white.1",
+			"faction_id": "jiulv",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "守山",
+			"description": "今夜山门缺一个人。",
+			"condition": {
+				"min_month": 3
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.waist_tag"
+			}
+		},
+		{
+			"id": "branch.jiulv.white.2",
+			"faction_id": "jiulv",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "抄经",
+			"description": "经堂缺人手，抄一夜。",
+			"condition": {
+				"min_clues": 1,
+				"min_month": 3
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.scripture"
+			}
+		},
+		{
+			"id": "branch.jiulv.cyan.1",
+			"faction_id": "jiulv",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "移占 · 宗门大比",
+			"description": "你自己家里，反而最难作假。",
+			"condition": {
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"money": 5
+			}
+		},
+		{
+			"id": "branch.jiulv.cyan.2",
+			"faction_id": "jiulv",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "暗道",
+			"description": "山门的暗道不是地道，是往别人堂口里塞一个人。",
+			"condition": {
+				"min_exposure": 10,
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"power": {
+					"faction_id": "jiulv",
+					"amount": 3
+				}
+			}
+		},
+		{
+			"id": "branch.jiulv.cyan.3",
+			"faction_id": "jiulv",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "通吃",
+			"description": "两个堂口之间，只剩你一个声音。",
+			"condition": {
+				"min_clues": 3,
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"permissions": [
+					"insert_contact"
+				]
+			}
+		},
+		{
+			"id": "branch.jiulv.vermilion.1",
+			"faction_id": "jiulv",
+			"tier_id": "vermilion",
+			"kind": "industry",
+			"display_name": "堂口",
+			"description": "立了堂口，你就是那一支的根。",
+			"condition": {
+				"min_month": 10,
+				"industry_active": [
+					"jiulv"
+				],
+				"min_suppress": {
+					"jiulv": 1
+				}
+			},
+			"completion": "auto",
+			"rewards": {
+				"permissions": [
+					"internal_intel",
+					"suppress_pollution"
+				]
+			}
+		},
+		{
+			"id": "branch.data_sanctum.white.1",
+			"faction_id": "data_sanctum",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "听讲",
+			"description": "今晚有一场，缺人坐满。",
+			"condition": {
+				"min_month": 3
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.hear_tag"
+			}
+		},
+		{
+			"id": "branch.data_sanctum.white.2",
+			"faction_id": "data_sanctum",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "抄录",
+			"description": "旧录要抄一份，别漏行。",
+			"condition": {
+				"min_clues": 1,
+				"min_month": 3
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.old_record"
+			}
+		},
+		{
+			"id": "branch.data_sanctum.cyan.1",
+			"faction_id": "data_sanctum",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "移占 · 宗门大比",
+			"description": "圣所的人来打大比，本来就是个笑话。",
+			"condition": {
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"money": 5
+			}
+		},
+		{
+			"id": "branch.data_sanctum.cyan.2",
+			"faction_id": "data_sanctum",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "暗道",
+			"description": "圣所的暗道，是往听者里塞一个人。",
+			"condition": {
+				"min_exposure": 10,
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"power": {
+					"faction_id": "data_sanctum",
+					"amount": 3
+				}
+			}
+		},
+		{
+			"id": "branch.data_sanctum.cyan.3",
+			"faction_id": "data_sanctum",
+			"tier_id": "cyan",
+			"kind": "professional",
+			"display_name": "通吃",
+			"description": "让两个课题变成同一个课题。",
+			"condition": {
+				"min_clues": 3,
+				"min_month": 6
+			},
+			"completion": "auto",
+			"rewards": {
+				"permissions": [
+					"insert_contact"
+				]
+			}
+		},
+		{
+			"id": "branch.data_sanctum.vermilion.1",
+			"faction_id": "data_sanctum",
+			"tier_id": "vermilion",
+			"kind": "industry",
+			"display_name": "课题",
+			"description": "课题是这里唯一的身份。",
+			"condition": {
+				"min_month": 10,
+				"industry_active": [
+					"data_sanctum"
+				],
+				"min_suppress": {
+					"data_sanctum": 1
+				}
+			},
+			"completion": "auto",
+			"rewards": {
+				"permissions": [
+					"internal_intel",
+					"suppress_pollution",
+					"sanctum_contract"
+				]
+			}
+		},
+		{
+			"id": "branch.yiti.black.night_well",
+			"faction_id": "yiti",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "关塔",
+			"description": "塔要关，只能关一样东西。",
+			"condition": {
+				"min_month": 14,
+				"min_evidence": 1
+			},
+			"completion": "claim",
+			"rewards": {
+				"money": 10,
+				"flags": {
+					"night_well_unlocked": true
+				}
+			}
+		},
+		{
+			"id": "branch.yiti.black.expand",
+			"faction_id": "yiti",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "扩张",
+			"description": "城里有七家小铺子，都在卖你能卖的东西。",
+			"condition": {
+				"min_month": 14
+			},
+			"completion": "claim",
+			"rewards": {
+				"power": {
+					"faction_id": "yiti",
+					"amount": 10
+				}
+			}
+		},
+		{
+			"id": "branch.yiti.black.wash_dragon",
+			"faction_id": "yiti",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "驯龙",
+			"description": "它在塔的最底下，比你想的更像人。",
+			"condition": {
+				"min_month": 14,
+				"min_attribute": {
+					"immortal_art": 5
+				}
+			},
+			"completion": "claim",
+			"rewards": {
+				"dragon_tamed": true
+			}
+		},
+		{
+			"id": "branch.yiti.black.expose",
+			"faction_id": "yiti",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "揭穿",
+			"description": "要揭穿一件事，你得有一份能给别人看的纸。",
+			"condition": {
+				"min_evidence": 3,
+				"min_month": 14
+			},
+			"completion": "claim",
+			"rewards": {
+				"truth_exposed": true,
+				"evidence": [
+					"truth_exposed:yiti"
+				]
+			}
+		},
+		{
+			"id": "branch.jiulv.black.night_well",
+			"faction_id": "jiulv",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "夜井",
+			"description": "井在山门后头，石沿上贴满了符。",
+			"condition": {
+				"min_month": 14,
+				"min_evidence": 1
+			},
+			"completion": "claim",
+			"rewards": {
+				"money": 10,
+				"flags": {
+					"night_well_unlocked": true
+				}
+			}
+		},
+		{
+			"id": "branch.jiulv.black.expand",
+			"faction_id": "jiulv",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "开山",
+			"description": "城外九座山，有人住的有三座。",
+			"condition": {
+				"min_month": 14
+			},
+			"completion": "claim",
+			"rewards": {
+				"power": {
+					"faction_id": "jiulv",
+					"amount": 10
+				}
+			}
+		},
+		{
+			"id": "branch.jiulv.black.wash_dragon",
+			"faction_id": "jiulv",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "洗龙蛇",
+			"description": "龙蛇是圣所最底下那层的东西。",
+			"condition": {
+				"min_month": 14,
+				"min_attribute": {
+					"immortal_art": 5
+				}
+			},
+			"completion": "claim",
+			"rewards": {
+				"dragon_tamed": true
+			}
+		},
+		{
+			"id": "branch.jiulv.black.expose",
+			"faction_id": "jiulv",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "放人",
+			"description": "城里三个地方关着人：工坊、井底、塔下。",
+			"condition": {
+				"min_evidence": 3,
+				"min_month": 14
+			},
+			"completion": "claim",
+			"rewards": {
+				"truth_exposed": true,
+				"evidence": [
+					"truth_exposed:jiulv"
+				]
+			}
+		},
+		{
+			"id": "branch.data_sanctum.black.night_well",
+			"faction_id": "data_sanctum",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "放人",
+			"description": "门开了，但出来的人不一定是你要的。",
+			"condition": {
+				"min_month": 14,
+				"min_evidence": 1
+			},
+			"completion": "claim",
+			"rewards": {
+				"money": 10,
+				"flags": {
+					"night_well_unlocked": true
+				}
+			}
+		},
+		{
+			"id": "branch.data_sanctum.black.expand",
+			"faction_id": "data_sanctum",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "扩张",
+			"description": "两个题，其实是一个题。",
+			"condition": {
+				"min_month": 14
+			},
+			"completion": "claim",
+			"rewards": {
+				"power": {
+					"faction_id": "data_sanctum",
+					"amount": 10
+				}
+			}
+		},
+		{
+			"id": "branch.data_sanctum.black.wash_dragon",
+			"faction_id": "data_sanctum",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "驯龙",
+			"description": "它不问你要什么，它只问你愿意给它什么。",
+			"condition": {
+				"min_month": 14,
+				"min_attribute": {
+					"immortal_art": 5
+				}
+			},
+			"completion": "claim",
+			"rewards": {
+				"dragon_tamed": true
+			}
+		},
+		{
+			"id": "branch.data_sanctum.black.expose",
+			"faction_id": "data_sanctum",
+			"tier_id": "black",
+			"kind": "endgame",
+			"display_name": "揭穿",
+			"description": "真相不是一个东西，是一件事。",
+			"condition": {
+				"min_evidence": 3,
+				"min_month": 14
+			},
+			"completion": "claim",
+			"rewards": {
+				"truth_exposed": true,
+				"evidence": [
+					"truth_exposed:data_sanctum"
+				]
+			}
+		},
+		{
+			"id": "branch.yiti.white.virtue",
+			"faction_id": "yiti",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "美德",
+			"description": "东头那户，上头说该清一清。",
+			"condition": {
+				"min_month": 3,
+				"min_attribute": {
+					"reputation": 1
+				}
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.good_name"
+			}
+		},
+		{
+			"id": "branch.jiulv.white.virtue",
+			"faction_id": "jiulv",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "送信",
+			"description": "一封信，送三个堂口。",
+			"condition": {
+				"min_month": 3,
+				"min_attribute": {
+					"reputation": 1
+				}
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.spoken_word"
+			}
+		},
+		{
+			"id": "branch.data_sanctum.white.virtue",
+			"faction_id": "data_sanctum",
+			"tier_id": "white",
+			"kind": "entry",
+			"display_name": "送水",
+			"description": "塔底排队，缺一个人占位。",
+			"condition": {
+				"min_month": 3,
+				"min_attribute": {
+					"reputation": 1
+				}
+			},
+			"completion": "auto",
+			"rewards": {
+				"special_item": "card.item.quest.queue_number"
+			}
+		}
+	]
+}

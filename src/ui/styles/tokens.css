@@ -1,0 +1,187 @@
+/* ============================================================================
+   繁生千相 · Design Tokens (tokens.css)
+   单色暗绢线刻 × 旧宣纸卷宗 × 唯一朱红焦点
+   严格 0px 直角 · 1px 嵌套双线框 · 思源宋体为主系统宋体兜底
+   ============================================================================ */
+
+/* Source: Noto Serif CJK SC (Source Han Serif SC), License: SIL OFL 1.1 */
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../fonts/NotoSerifSC-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Core Palette (Hex) ---- */
+  --fs-void: #121213;
+  --fs-void-deep: #0d0d0e;
+  --fs-panel-dark: #19191b;
+  --fs-panel-woven: #202024;
+  --fs-slot-gray: #807870;
+
+  --fs-silk: #d9d2c5;
+  --fs-silk-light: #e6dfd3;
+  --fs-silk-bright: #ece6da;
+  --fs-silk-aged: #ccc3b3;
+  --fs-silk-deep: #c5bcae;
+  --fs-silk-pressed: #a79f92;
+  --fs-paper-warm: #d8c6a2;
+
+  --fs-ink: #2b2724;
+  --fs-ink-deep: #1a1817;
+
+  --fs-ochre: #8c5a3c;
+  --fs-amber: #d4a96a;
+  --fs-vermilion: #a63b2a;
+  --fs-vermilion-dark: #7a2619;
+  --fs-vermilion-tint: #e2cfc8;
+  --fs-azurite: #4a6b72;
+  --fs-azurite-light: #6a8f97;
+  --fs-char: #2b180e;
+
+  /* ---- RGB Triplets (consolidating all scattered rgba values) ---- */
+  --fs-void-rgb: 18, 18, 20;
+  --fs-silk-rgb: 217, 210, 197;
+  --fs-ink-rgb: 43, 39, 36;
+  --fs-ochre-rgb: 140, 90, 60;
+  --fs-amber-rgb: 212, 169, 106;
+  --fs-vermilion-rgb: 166, 59, 42;
+  --fs-azurite-rgb: 74, 107, 114;
+
+  /* ---- Consolidated Alpha Ladders (Dark Material default) ---- */
+  --fs-text-primary: var(--fs-silk);
+  --fs-text-secondary: rgba(var(--fs-silk-rgb), 0.72);
+  --fs-text-muted: rgba(var(--fs-silk-rgb), 0.55);
+  --fs-text-disabled: rgba(var(--fs-silk-rgb), 0.36);
+
+  --fs-ink-primary: var(--fs-ink);
+  --fs-ink-secondary: rgba(var(--fs-ink-rgb), 0.78);
+  --fs-ink-muted: rgba(var(--fs-ink-rgb), 0.6);
+  --fs-ink-faint: rgba(var(--fs-ink-rgb), 0.4);
+
+  --fs-border-hairline: rgba(var(--fs-silk-rgb), 0.14);
+  --fs-border-inner: rgba(var(--fs-silk-rgb), 0.24);
+  --fs-border-subtle: rgba(var(--fs-silk-rgb), 0.36);
+  --fs-border-default: rgba(var(--fs-silk-rgb), 0.52);
+  --fs-border-strong: rgba(var(--fs-silk-rgb), 0.68);
+
+  --fs-border-ink-subtle: rgba(var(--fs-ink-rgb), 0.16);
+  --fs-border-ink-default: rgba(var(--fs-ink-rgb), 0.42);
+  --fs-border-ink-strong: rgba(var(--fs-ink-rgb), 0.65);
+
+  /* ---- Semantic Surface Defaults (overridden by [data-material]) ---- */
+  --fs-surface-bg: rgba(var(--fs-void-rgb), 0.85);
+  --fs-surface-bg-elevated: var(--fs-panel-woven);
+  --fs-surface-fg: var(--fs-text-primary);
+  --fs-surface-fg-muted: var(--fs-text-muted);
+  --fs-surface-border: var(--fs-border-default);
+  --fs-surface-border-inner: var(--fs-border-inner);
+  --fs-surface-hover-bg: var(--fs-silk);
+  --fs-surface-hover-fg: var(--fs-ink);
+
+  /* ---- State & Accent Tints ---- */
+  --fs-danger-bg: rgba(var(--fs-vermilion-rgb), 0.1);
+  --fs-danger-bg-strong: rgba(var(--fs-vermilion-rgb), 0.18);
+  --fs-danger-border: var(--fs-vermilion);
+  --fs-ochre-tint: rgba(var(--fs-ochre-rgb), 0.1);
+  --fs-ochre-glow: rgba(var(--fs-amber-rgb), 0.35);
+  --fs-azurite-tint: rgba(var(--fs-azurite-rgb), 0.16);
+  --fs-disabled-bg: rgba(95, 92, 88, 0.42);
+  --fs-locked-bg: rgba(160, 155, 148, 0.32);
+
+  /* ---- Typography ---- */
+  --fs-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --fs-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 7-Step Songti Hierarchy (40 / 26 / 22 / 18 / 16 / 14 / 12) */
+  --fs-text-ending: 2.5rem;    /* 40px 结局标题 */
+  --fs-text-page: 1.625rem;    /* 26px 页面标题 */
+  --fs-text-card: 1.375rem;    /* 22px 卡片标题 */
+  --fs-text-button: 1.125rem;  /* 18px 面板按钮 */
+  --fs-text-section: 1rem;     /* 16px 区块标题 */
+  --fs-text-body: 0.875rem;    /* 14px 正文内容 */
+  --fs-text-caption: 0.75rem;  /* 12px 辅助说明 */
+  --fs-text-micro: 0.6875rem;  /* 11px 胶囊/角标 */
+
+  /* Letter Spacing */
+  --fs-tracking-tight: 0.04em;
+  --fs-tracking-normal: 0.08em;
+  --fs-tracking-wide: 0.14em;
+  --fs-tracking-wider: 0.18em;
+  --fs-tracking-menu: 0.28em;
+
+  /* Line Heights */
+  --fs-leading-seal: 1.05;
+  --fs-leading-tight: 1.3;
+  --fs-leading-body: 1.6;
+  --fs-leading-relaxed: 1.72;
+
+  /* ---- Spacing Scale (4px step) ---- */
+  --fs-space-1: 4px;
+  --fs-space-2: 8px;
+  --fs-space-3: 12px;
+  --fs-space-4: 16px;
+  --fs-space-5: 20px;
+  --fs-space-6: 24px;
+  --fs-space-7: 32px;
+  --fs-space-8: 44px;
+
+  /* ---- Geometry & Borders ---- */
+  --fs-radius-none: 0px;
+  --fs-radius-round: 50%; /* 仅用于人物头像圆框 */
+  --fs-border-width: 1px;
+  --fs-frame-inset-sm: 3px;
+  --fs-frame-inset-md: 4px;
+  --fs-corner-size: 10px;
+  --fs-card-width: 150px;
+  --fs-card-height: 220px;
+
+  /* ---- Shadows (austere inset & single highlight glow) ---- */
+  --fs-shadow-btn-inset: inset 0 0 18px rgba(0, 0, 0, 0.65);
+  --fs-shadow-pressed: inset 0 1px 4px rgba(0, 0, 0, 0.32);
+  --fs-shadow-paper-inset: inset 0 0 22px rgba(var(--fs-ochre-rgb), 0.16);
+  --fs-shadow-card-select: 0 0 12px var(--fs-ochre-glow), inset 0 0 0 1px var(--fs-amber);
+  --fs-shadow-slot-place: inset 0 0 0 1px rgba(var(--fs-vermilion-rgb), 0.38);
+  --fs-shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  /* ---- Motion Durations & Easings ---- */
+  --fs-dur-instant: 90ms;
+  --fs-dur-fast: 160ms;
+  --fs-dur-normal: 240ms;
+  --fs-dur-slow: 420ms;
+  --fs-dur-ritual: 680ms;
+
+  --fs-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --fs-ease-ink: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --fs-ease-stamp: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --fs-ease-linear: linear;
+
+  /* ---- Z-Index Layers ---- */
+  --fs-z-base: 1;
+  --fs-z-sticky: 80;
+  --fs-z-overlay: 120;
+  --fs-z-modal: 200;
+  --fs-z-drag: 400;
+  --fs-z-toast: 500;
+}
+
+/* Legacy alias compatibility (mirrors fansheng_style.html) */
+:root {
+  --bg-void: var(--fs-void);
+  --bg-panel: var(--fs-panel-dark);
+  --bg-slot-gray: var(--fs-slot-gray);
+  --silk: var(--fs-silk);
+  --silk-light: var(--fs-silk-light);
+  --silk-pressed: var(--fs-silk-pressed);
+  --ink: var(--fs-ink);
+  --ochre: var(--fs-ochre);
+  --vermilion: var(--fs-vermilion);
+  --azurite: var(--fs-azurite);
+  --line-light: var(--fs-border-subtle);
+  --line-mid: var(--fs-border-default);
+  --line-dark: var(--fs-border-ink-default);
+  --font-serif: var(--fs-font-serif);
+  --font-mono: var(--fs-font-mono);
+}

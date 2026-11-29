@@ -1,0 +1,418 @@
+{
+  "id": "tutorial.first_run",
+  "lineage_id": "lineage.fallen",
+  "seed": 20261114,
+  "title": "第一次修正",
+  "steps": [
+    {
+      "id": "intro",
+      "chapter": "序章 · 校准",
+      "title": "先看清你手里的两样东西",
+      "body": "左边是代行者的四维属性与理智，右边是暴露。属性只用于检定；理智是另一条血条；暴露到 90，世界就开始找你。",
+      "why": "这不是两条命，是两条会同时逼近的死线。先学会看它们，再谈修正。",
+      "targets": [
+        "GameMap:HUD/HUDRoot/HUDFrame/Layout/StatusBar"
+      ],
+      "blocking": true,
+      "advance": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "m1_select",
+      "chapter": "第一月 · 落子",
+      "title": "每月只有三张行动牌",
+      "body": "它们不会留到下个月。先点一张牌，再决定把它放进哪个地点。",
+      "why": "三张牌永远不够用，取舍从选牌开始。",
+      "targets": [
+        "Hand:action"
+      ],
+      "blocking": true,
+      "advance": {
+        "type": "hand_selected"
+      }
+    },
+    {
+      "id": "m1_tavern",
+      "chapter": "第一月 · 落子",
+      "title": "先去酒馆听书",
+      "body": "酒馆的听书槽会给一条线索。线索不是即时情报：这个月放牌，下个月才拿到。",
+      "why": "你是在为下个月买眼睛。",
+      "targets": [
+        "MapWorld:CityZone/Body/Locations/Location1/LocationButton"
+      ],
+      "blocking": true,
+      "advance": {
+        "type": "location_open",
+        "location_id": "tavern"
+      }
+    },
+    {
+      "id": "m1_stage",
+      "chapter": "第一月 · 落子",
+      "title": "把牌拖进槽位",
+      "body": "把刚才选中的行动牌拖到左边的槽位。听书需要智力 2；没落家族智力 3，必过。",
+      "why": "拖放只是暂存；点提交后才会真正结算。",
+      "targets": [
+        "Hand:action",
+        "LocationDetail:Frame/Scroll/Content/Slots/SlotColumn1/Slot1"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "location_card_staged",
+        "location_id": "tavern",
+        "slot_index": 0
+      }
+    },
+    {
+      "id": "m1_submit",
+      "chapter": "第一月 · 落子",
+      "title": "提交，才会结算",
+      "body": "槽位下方写着检定与产出。点提交，让这一格真正发生。",
+      "why": "提交前的所有摆放都可以反悔；提交后才会写入本局。",
+      "targets": [
+        "LocationDetail:Frame/Scroll/Content/Slots/SlotColumn1/SubmitSlot"
+      ],
+      "blocking": true,
+      "advance": {
+        "type": "location_slot_occupied",
+        "location_id": "tavern",
+        "slot_index": 0
+      }
+    },
+    {
+      "id": "m1_back",
+      "chapter": "第一月 · 落子",
+      "title": "回到地图",
+      "body": "线索已经入队，下月月初交付。先回地图，再花第二张牌。",
+      "why": "地点详情只处理这一处；跨地点要看地图。",
+      "targets": [
+        "LocationDetail:%BackButton"
+      ],
+      "blocking": true,
+      "advance": {
+        "type": "page",
+        "page": "GameMap"
+      }
+    },
+    {
+      "id": "m1_escort",
+      "chapter": "第一月 · 落子",
+      "title": "再换一点钱",
+      "body": "去镖局接活，拿 1 钱。钱以后要用来维持视野、交利息、打点关系。",
+      "why": "行动牌换资源，资源再换视野和活路。",
+      "targets": [
+        "MapWorld:CityZone/Body/Locations/Location3/LocationButton"
+      ],
+      "blocking": true,
+      "advance": {
+        "type": "location_open",
+        "location_id": "escort"
+      }
+    },
+    {
+      "id": "m1_escort_stage",
+      "chapter": "第一月 · 落子",
+      "title": "把第二张牌放进去",
+      "body": "选中另一张行动牌，拖到接活的槽位。",
+      "why": "同一地点、同一回合可以放不同槽位。",
+      "targets": [
+        "Hand:action",
+        "LocationDetail:Frame/Scroll/Content/Slots/SlotColumn1/Slot1"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "location_card_staged",
+        "location_id": "escort",
+        "slot_index": 0
+      }
+    },
+    {
+      "id": "m1_escort_submit",
+      "chapter": "第一月 · 落子",
+      "title": "提交接活",
+      "body": "这次没有检定，提交后直接拿钱。",
+      "why": "不是所有行动都要掷骰；先看槽位写的是门槛、概率还是直接结算。",
+      "targets": [
+        "LocationDetail:Frame/Scroll/Content/Slots/SlotColumn1/SubmitSlot"
+      ],
+      "blocking": true,
+      "advance": {
+        "type": "location_slot_occupied",
+        "location_id": "escort",
+        "slot_index": 0
+      }
+    },
+    {
+      "id": "m1_escort_back",
+      "chapter": "第一月 · 落子",
+      "title": "回地图，结束本月",
+      "body": "第二张牌也结算完了。回地图，准备结束本月。",
+      "why": "地点页只处理当前地点，换地点或结束本月都要先回地图。",
+      "targets": [
+        "LocationDetail:%BackButton"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "page",
+        "page": "GameMap"
+      }
+    },
+    {
+      "id": "m1_end",
+      "chapter": "第一月 · 落子",
+      "title": "结束本月",
+      "body": "本月还剩一张行动牌。它会弃掉，不会留到二月。现在结束本月；月报里先看资源和污染，若出现事件再单独回应。",
+      "why": "三张牌的预算，用完就没了；留着不用也不会变多。",
+      "targets": [
+        "GameMap:HUD/HUDRoot/HUDFrame/Layout/BottomBar/EndMonth",
+        "MonthReport:Frame/Scroll/Content/Continue",
+        "MonthEvent:Frame/Scroll/Content/Responses"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "month_at_least",
+        "value": 2
+      }
+    },
+    {
+      "id": "m2_vision",
+      "chapter": "第二月 · 线索",
+      "title": "线索到了",
+      "body": "地图上多了一个能打开的势力。出身势力常亮；其他势力只能靠线索看见，而且会过期。",
+      "why": "势力不是永久解锁，你买的是这一段时间的视野。",
+      "targets": [
+        "WorldFaction:auto"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "m2_open",
+      "chapter": "第二月 · 线索",
+      "title": "打开它",
+      "body": "点开这个势力，先只看明牌与预告。",
+      "why": "明牌写着它这个月做了什么；预告写着如果你不管，下个月会怎样。",
+      "targets": [
+        "WorldFaction:auto/OpenFaction"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "faction_open"
+      }
+    },
+    {
+      "id": "m2_read",
+      "chapter": "第二月 · 线索",
+      "title": "明牌是判断依据",
+      "body": "看这张明牌：卡名、描述、不加干预的后果、干预后的后果。污染到 60 后，预告只会显示一半。",
+      "why": "每个月你都在做同一个判断：管，还是不管。",
+      "targets": [
+        "FactionDetail:%InfoContent"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "m2_maintain",
+      "chapter": "第二月 · 线索",
+      "title": "花牌和钱，把眼睛留住",
+      "body": "维持视野消耗 1 行动牌 + 1 钱。不做这件事，这个势力下月就重新变黑。",
+      "why": "线索 → 打开 → 花钱维持；断供就重新变黑。",
+      "targets": [
+        "FactionDetail:%MaintainVision"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "faction_vision_extended"
+      }
+    },
+    {
+      "id": "m2_back",
+      "chapter": "第二月 · 线索",
+      "title": "回到地图",
+      "body": "视野已经续到下月。回地图结束本月。",
+      "why": "记住：你花的是下个月的可见性，不是永久解锁。",
+      "targets": [
+        "FactionDetail:%BackButton"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "page",
+        "page": "GameMap"
+      }
+    },
+    {
+      "id": "m2_end",
+      "chapter": "第二月 · 线索",
+      "title": "结束第二月",
+      "body": "本月的牌已经用完。结束本月；月报和月末事件处理完后，进入第三月。",
+      "why": "月份推进后，待交付线索、利息和事件都会继续走。",
+      "targets": [
+        "GameMap:HUD/HUDRoot/HUDFrame/Layout/BottomBar/EndMonth",
+        "MonthReport:Frame/Scroll/Content/Continue",
+        "MonthEvent:Frame/Scroll/Content/Responses"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "month_at_least",
+        "value": 3
+      }
+    },
+    {
+      "id": "m3_wait",
+      "chapter": "第三月 · 等暗牌",
+      "title": "暗牌还没到能塞的时候",
+      "body": "机制案写明：暗牌从第 4 个月起加入。第三月先照常行动；结束本月，第四月再教你塞牌。",
+      "why": "不是每张手牌一开始都能用；先按月份解锁，再决定怎么用。",
+      "targets": [
+        "GameMap:HUD/HUDRoot/HUDFrame/Layout/BottomBar/EndMonth",
+        "MonthReport:Frame/Scroll/Content/Continue",
+        "MonthEvent:Frame/Scroll/Content/Responses"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "month_at_least",
+        "value": 4
+      }
+    },
+    {
+      "id": "m4_dark_intro",
+      "chapter": "第四月 · 塞牌",
+      "title": "家世留下的那张暗牌",
+      "body": "手牌里有一张暗牌。它不占行动牌预算，也不能放进地点槽；它只有一个去处：别人的势力牌堆。",
+      "why": "暗牌是这个游戏唯一真正重要的动作。其他事都是在为它做准备。",
+      "targets": [
+        "Hand:dark"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "m4_open_faction",
+      "chapter": "第四月 · 塞牌",
+      "title": "打开目标势力",
+      "body": "选一个你已看见的势力。塞牌不判定，但会固定扣 1 理智、加暴露。",
+      "why": "这是全游戏唯一的核心动作；其他事都是在为它做准备。",
+      "targets": [
+        "WorldFaction:auto/OpenFaction"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "faction_open"
+      }
+    },
+    {
+      "id": "m4_dark_entry",
+      "chapter": "第四月 · 塞牌",
+      "title": "进入暗牌植入",
+      "body": "在势力页打开“暗牌植入”。只接受暗牌，不接受行动牌。",
+      "why": "行动牌只能放自己的槽；人物走人事；只有暗牌进对方牌堆。",
+      "targets": [
+        "FactionDetail:%OpenDarkInsert"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "page",
+        "page": "DarkInsert"
+      }
+    },
+    {
+      "id": "m4_dark_stage",
+      "chapter": "第四月 · 塞牌",
+      "title": "把暗牌拖进暂存区",
+      "body": "选中暗牌，拖到暂存区。暗牌不检定；塞入只结算固定代价。",
+      "why": "你不会失败，只会留下痕迹。",
+      "targets": [
+        "Hand:dark",
+        "DarkInsert:Frame/Scroll/Content/PlayArea/DarkStaging"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "dark_card_staged"
+      }
+    },
+    {
+      "id": "m4_dark_submit",
+      "chapter": "第四月 · 塞牌",
+      "title": "选中可用塞位，提交",
+      "body": "优先中位；如果牌堆剩余太少只剩底位，就选底。顶位要求目标污染 60。塞位决定几回合后爆、污染多少。",
+      "why": "塞位决定几回合后爆、污染多少；它不加暴露，暴露只由牌本身和失手产生。",
+      "targets": [
+        "DarkInsert:Frame/Scroll/Content/PlayArea/Actions/Positions/PositionMiddle",
+        "DarkInsert:Frame/Scroll/Content/PlayArea/Actions/Positions/PositionBottom",
+        "DarkInsert:Frame/Scroll/Content/PlayArea/Actions/SubmitInsert"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "page",
+        "page": "ConfirmPanel"
+      }
+    },
+    {
+      "id": "m4_dark_confirm",
+      "chapter": "第四月 · 塞牌",
+      "title": "确认植入",
+      "body": "确认后会扣 1 理智、加 2 暴露。暗牌进入牌堆，等待它被抽到。",
+      "why": "你现在要等的不是判定，是它抽到那张牌。",
+      "targets": [
+        "ConfirmPanel:Frame/Scroll/Content/Center/ConfirmCard/Body/Actions/Confirm"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "dark_inserted"
+      }
+    },
+    {
+      "id": "m4_back_map",
+      "chapter": "第四月 · 塞牌",
+      "title": "回到地图",
+      "body": "暗牌已经进去了。回地图结束本月；它会在之后 2–3 个回合内被抽到。",
+      "why": "塞完不是立刻生效，时间也是代价。",
+      "targets": [
+        "FactionDetail:%BackButton"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "page",
+        "page": "GameMap"
+      }
+    },
+    {
+      "id": "m4_end",
+      "chapter": "第四月 · 塞牌",
+      "title": "结束第四月",
+      "body": "结束本月。下个月再看它有没有爆，以及污染到了哪一档；月报和事件照常处理。",
+      "why": "污染 30 起疑、60 病重、100 崩解；牌堆会随污染升级。",
+      "targets": [
+        "GameMap:HUD/HUDRoot/HUDFrame/Layout/BottomBar/EndMonth",
+        "MonthReport:Frame/Scroll/Content/Continue",
+        "MonthEvent:Frame/Scroll/Content/Responses"
+      ],
+      "blocking": false,
+      "advance": {
+        "type": "month_at_least",
+        "value": 5
+      }
+    },
+    {
+      "id": "coach_intro",
+      "chapter": "自由修正",
+      "title": "接下来，自己判断",
+      "body": "教程不再挡你。目标面板会提示当前局势；你可以继续推进、退休，或尝试非攻。任何结局都会进入复盘。",
+      "why": "真正的玩法不是照着按钮走，而是每个月判断：这三张牌，放哪里。",
+      "targets": [],
+      "blocking": false,
+      "advance": {
+        "type": "manual"
+      },
+      "coach_after": true
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+/* ============================================================================
+   繁生千相 · Surfaces & Dual Material System (surfaces.css)
+   支持 [data-material="dark"]（暗绢织纹）与 [data-material="paper"]（旧宣纸卷宗）
+   ============================================================================ */
+
+[data-material="dark"] {
+  --fs-surface-bg: rgba(var(--fs-void-rgb), 0.86);
+  --fs-surface-bg-elevated: var(--fs-panel-woven);
+  --fs-surface-fg: var(--fs-silk);
+  --fs-surface-fg-muted: rgba(var(--fs-silk-rgb), 0.58);
+  --fs-surface-border: rgba(var(--fs-silk-rgb), 0.5);
+  --fs-surface-border-inner: rgba(var(--fs-silk-rgb), 0.24);
+  --fs-surface-hover-bg: var(--fs-silk);
+  --fs-surface-hover-fg: var(--fs-ink);
+  color: var(--fs-surface-fg);
+}
+
+[data-material="paper"] {
+  --fs-surface-bg: var(--fs-silk);
+  --fs-surface-bg-elevated: var(--fs-silk-light);
+  --fs-surface-fg: var(--fs-ink);
+  --fs-surface-fg-muted: rgba(var(--fs-ink-rgb), 0.62);
+  --fs-surface-border: rgba(var(--fs-ink-rgb), 0.42);
+  --fs-surface-border-inner: rgba(var(--fs-ink-rgb), 0.16);
+  --fs-surface-hover-bg: rgba(var(--fs-ochre-rgb), 0.1);
+  --fs-surface-hover-fg: var(--fs-ink);
+  color: var(--fs-surface-fg);
+}
+
+/* ---- 暗绢织纹底板 ---- */
+.fs-surface-woven {
+  position: relative;
+  background-color: var(--fs-panel-woven);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(var(--fs-silk-rgb), 0.08), transparent 72%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  border: var(--fs-border-width) solid var(--fs-surface-border);
+  color: var(--fs-silk);
+}
+
+/* ---- 旧绢宣纸底板 ---- */
+.fs-surface-paper {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    var(--fs-silk-light) 0%,
+    var(--fs-silk) 68%,
+    var(--fs-silk-aged) 100%
+  );
+  color: var(--fs-ink);
+  border: var(--fs-border-width) solid rgba(var(--fs-ink-rgb), 0.38);
+  box-shadow: var(--fs-shadow-paper-inset);
+}
+
+/* ---- 1px 嵌套双线框 ---- */
+.fs-double-frame {
+  position: relative;
+}
+
+.fs-double-frame::before {
+  content: "";
+  position: absolute;
+  inset: var(--fs-frame-inset-md);
+  border: var(--fs-border-width) solid var(--fs-surface-border-inner);
+  pointer-events: none;
+}
+
+.fs-double-frame--tight::before {
+  inset: var(--fs-frame-inset-sm);
+}
+
+/* ---- 四角 L 形回纹角标 ---- */
+.fs-fret-corners {
+  position: relative;
+}
+
+.fs-fret-corner {
+  position: absolute;
+  width: var(--fs-corner-size);
+  height: var(--fs-corner-size);
+  pointer-events: none;
+  border-color: var(--fs-border-strong);
+  border-style: solid;
+  border-width: 0;
+}
+
+[data-material="paper"] .fs-fret-corner {
+  border-color: var(--fs-border-ink-strong);
+}
+
+.fs-fret-corner--tl {
+  top: 2px;
+  left: 2px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.fs-fret-corner--tr {
+  top: 2px;
+  right: 2px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.fs-fret-corner--bl {
+  bottom: 2px;
+  left: 2px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.fs-fret-corner--br {
+  bottom: 2px;
+  right: 2px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* ---- 居中菱结分隔线 ---- */
+.fs-divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  opacity: 0.78;
+}
+
+.fs-divider-ornament::before,
+.fs-divider-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.42;
+}
+
+/* ---- 基准灰褐结构槽 ---- */
+.fs-structural-slot {
+  position: relative;
+  min-height: 68px;
+  background: rgba(140, 132, 122, 0.58);
+  border: 1px solid rgba(var(--fs-silk-rgb), 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-text-body);
+  letter-spacing: var(--fs-tracking-wide);
+  color: rgba(25, 25, 27, 0.8);
+}
+
+.fs-structural-slot::before {
+  content: "";
+  position: absolute;
+  inset: var(--fs-frame-inset-sm);
+  border: 1px solid rgba(var(--fs-silk-rgb), 0.32);
+  pointer-events: none;
+}
+
+/* ---- 棋盘格透明底（用于精灵与素材检视） ---- */
+.fs-checker-bg {
+  background-color: #9e9e9e;
+  background-image:
+    linear-gradient(45deg, #b8b8b8 25%, transparent 25%),
+    linear-gradient(-45deg, #b8b8b8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #b8b8b8 75%),
+    linear-gradient(-45deg, transparent 75%, #b8b8b8 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}

@@ -1,0 +1,55 @@
+{
+	"kind": "targets",
+	"targets": [
+		{
+			"id": "target.deck.table",
+			"kind": "deck",
+			"label_key": "target.deck.table.label",
+			"owner_id": "",
+			"sub_id": "",
+			"capacity": 10,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "none",
+			"visibility": {
+				"visible": true
+			}
+		},
+		{
+			"id": "target.deck.table2",
+			"kind": "deck",
+			"label_key": "target.deck.table2.label",
+			"owner_id": "",
+			"sub_id": "",
+			"capacity": 10,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "none",
+			"visibility": {
+				"visible": true
+			}
+		}
+	]
+}

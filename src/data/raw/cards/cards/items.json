@@ -1,0 +1,352 @@
+{
+	"kind": "cards",
+	"cards": [
+		{
+			"id": "card.item.yiti.special",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.yiti.special.title",
+			"text_key": "card.item.yiti.special.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "yiti"
+			},
+			"metadata": {
+				"display_name": "义体坊信物",
+				"display_text": "白段支线产出的特殊道具，用于升入青段。"
+			}
+		},
+		{
+			"id": "card.item.jiulv.special",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.jiulv.special.title",
+			"text_key": "card.item.jiulv.special.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "jiulv"
+			},
+			"metadata": {
+				"display_name": "山门度牒",
+				"display_text": "白段支线产出的特殊道具，用于升入青段。"
+			}
+		},
+		{
+			"id": "card.item.data_sanctum.special",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.data_sanctum.special.title",
+			"text_key": "card.item.data_sanctum.special.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "data_sanctum"
+			},
+			"metadata": {
+				"display_name": "圣所见证物",
+				"display_text": "白段支线产出的特殊道具，用于升入青段。"
+			}
+		},
+		{
+			"id": "card.item.ancestral",
+			"type": "item",
+			"subtype": "ancestral",
+			"title_key": "card.item.ancestral.title",
+			"text_key": "card.item.ancestral.text",
+			"face_up": true,
+			"type_profile": {
+				"use_effects": [
+					"effect.item.ancestral.reputation"
+				],
+				"consumable": true
+			},
+			"metadata": {
+				"display_name": "祖传物",
+				"display_text": "旧东西，认得出你。"
+			}
+		},
+		{
+			"id": "card.item.yiti.tool",
+			"type": "item",
+			"subtype": "tool",
+			"title_key": "card.item.yiti.tool.title",
+			"text_key": "card.item.yiti.tool.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "yiti",
+				"use_effects": [
+					"effect.item.yiti.tool.power"
+				],
+				"consumable": true
+			},
+			"metadata": {
+				"display_name": "义体坊工具",
+				"display_text": "用一次就旧一分。"
+			}
+		},
+		{
+			"id": "card.item.jiulv.charm",
+			"type": "item",
+			"subtype": "charm",
+			"title_key": "card.item.jiulv.charm.title",
+			"text_key": "card.item.jiulv.charm.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "jiulv",
+				"use_effects": [
+					"effect.item.jiulv.charm.sanity"
+				],
+				"consumable": true
+			},
+			"metadata": {
+				"display_name": "山门护符",
+				"display_text": "捏在手里，心会静一点。"
+			}
+		},
+		{
+			"id": "card.item.data_sanctum.chip",
+			"type": "item",
+			"subtype": "chip",
+			"title_key": "card.item.data_sanctum.chip.title",
+			"text_key": "card.item.data_sanctum.chip.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "data_sanctum",
+				"use_effects": [
+					"effect.item.data_sanctum.chip.clue"
+				],
+				"consumable": true
+			},
+			"metadata": {
+				"display_name": "圣所芯片",
+				"display_text": "插进去，听见一段不该听的。"
+			}
+		},
+		{
+			"id": "card.item.quest.debt_note",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.debt_note.title",
+			"text_key": "card.item.quest.debt_note.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "yiti"
+			},
+			"metadata": {
+				"display_name": "债契",
+				"display_text": "一张纸，上面有他的名字和一个数。他还清了，纸还在你手上。"
+			}
+		},
+		{
+			"id": "card.item.quest.road_pass",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.road_pass.title",
+			"text_key": "card.item.quest.road_pass.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "yiti"
+			},
+			"metadata": {
+				"display_name": "路引",
+				"display_text": "边角被雨泡过。走不该走的路时，它比刀好用。"
+			}
+		},
+		{
+			"id": "card.item.quest.good_name",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.good_name.title",
+			"text_key": "card.item.quest.good_name.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "yiti"
+			},
+			"metadata": {
+				"display_name": "口碑",
+				"display_text": "没人知道你做过什么，但有人开始对你客气。"
+			}
+		},
+		{
+			"id": "card.item.quest.waist_tag",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.waist_tag.title",
+			"text_key": "card.item.quest.waist_tag.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "jiulv"
+			},
+			"metadata": {
+				"display_name": "腰牌",
+				"display_text": "堂口的牌子，磨得发亮。进任何堂口都不用通报。"
+			}
+		},
+		{
+			"id": "card.item.quest.scripture",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.scripture.title",
+			"text_key": "card.item.quest.scripture.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "jiulv"
+			},
+			"metadata": {
+				"display_name": "残经",
+				"display_text": "一页别的字。花一张牌「参悟」，能学成一门功法。"
+			}
+		},
+		{
+			"id": "card.item.quest.spoken_word",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.spoken_word.title",
+			"text_key": "card.item.quest.spoken_word.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "jiulv"
+			},
+			"metadata": {
+				"display_name": "口信",
+				"display_text": "一句没头没尾的话。说给对的人听，就是钥匙。"
+			}
+		},
+		{
+			"id": "card.item.quest.hear_tag",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.hear_tag.title",
+			"text_key": "card.item.quest.hear_tag.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "data_sanctum"
+			},
+			"metadata": {
+				"display_name": "听牌",
+				"display_text": "圣所发的牌子。有它，才坐得进前排。"
+			}
+		},
+		{
+			"id": "card.item.quest.old_record",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.old_record.title",
+			"text_key": "card.item.quest.old_record.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "data_sanctum"
+			},
+			"metadata": {
+				"display_name": "旧录",
+				"display_text": "一页抄下来的记录。上面有别人的名字。"
+			}
+		},
+		{
+			"id": "card.item.quest.queue_number",
+			"type": "item",
+			"subtype": "special",
+			"title_key": "card.item.quest.queue_number.title",
+			"text_key": "card.item.quest.queue_number.text",
+			"face_up": true,
+			"type_profile": {
+				"faction_id": "data_sanctum"
+			},
+			"metadata": {
+				"display_name": "号",
+				"display_text": "塔底排队用的号。它买的是一个月的命。"
+			}
+		},
+		{
+			"id": "card.item.pill.calm",
+			"type": "item",
+			"subtype": "pill",
+			"face_up": true,
+			"tags": [
+				"item",
+				"pill"
+			],
+			"type_profile": {
+				"kind": "pill"
+			},
+			"metadata": {
+				"display_name": "养神丹",
+				"display_text": "理智 +2。药是苦的，第二天嘴里还是苦的。"
+			},
+			"effect_refs": [
+				"effect.pill.calm.sanity"
+			],
+			"title_key": "card.item.pill.calm.title",
+			"text_key": "card.item.pill.calm.text",
+			"art_key": "card.item.pill.calm.art"
+		},
+		{
+			"id": "card.item.pill.marrow_body",
+			"type": "item",
+			"subtype": "pill",
+			"face_up": true,
+			"tags": [
+				"item",
+				"pill"
+			],
+			"type_profile": {
+				"kind": "pill"
+			},
+			"metadata": {
+				"display_name": "洗髓丹·体",
+				"display_text": "体魄 +1。只此一次。"
+			},
+			"effect_refs": [
+				"effect.pill.marrow.body"
+			],
+			"title_key": "card.item.pill.marrow_body.title",
+			"text_key": "card.item.pill.marrow_body.text",
+			"art_key": "card.item.pill.marrow_body.art"
+		},
+		{
+			"id": "card.item.pill.marrow_mind",
+			"type": "item",
+			"subtype": "pill",
+			"face_up": true,
+			"tags": [
+				"item",
+				"pill"
+			],
+			"type_profile": {
+				"kind": "pill"
+			},
+			"metadata": {
+				"display_name": "洗髓丹·心",
+				"display_text": "智力 +1。只此一次。"
+			},
+			"effect_refs": [
+				"effect.pill.marrow.mind"
+			],
+			"title_key": "card.item.pill.marrow_mind.title",
+			"text_key": "card.item.pill.marrow_mind.text",
+			"art_key": "card.item.pill.marrow_mind.art"
+		},
+		{
+			"id": "card.item.pill.marrow_art",
+			"type": "item",
+			"subtype": "pill",
+			"face_up": true,
+			"tags": [
+				"item",
+				"pill"
+			],
+			"type_profile": {
+				"kind": "pill"
+			},
+			"metadata": {
+				"display_name": "洗髓丹·术",
+				"display_text": "仙术 +1。只此一次。"
+			},
+			"effect_refs": [
+				"effect.pill.marrow.art"
+			],
+			"title_key": "card.item.pill.marrow_art.title",
+			"text_key": "card.item.pill.marrow_art.text",
+			"art_key": "card.item.pill.marrow_art.art"
+		}
+	]
+}

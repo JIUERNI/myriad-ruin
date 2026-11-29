@@ -1,0 +1,281 @@
+{
+	"kind": "faction_decks",
+	"decks": [
+		{
+			"faction_id": "yiti",
+			"schema_version": 2,
+			"draw_per_month": 2,
+			"refill_on_empty": false,
+			"initial_composition": {
+				"common": 5,
+				"special": 2,
+				"empty": 3
+			},
+			"initial_entries": [
+				{
+					"entry_id": "yiti.entry.common.conscript",
+					"card_id": "card.faction.common.conscript",
+					"role": "common"
+				},
+				{
+					"entry_id": "yiti.entry.common.tax",
+					"card_id": "card.faction.common.tax",
+					"role": "common"
+				},
+				{
+					"entry_id": "yiti.entry.common.trade",
+					"card_id": "card.faction.common.trade",
+					"role": "common"
+				},
+				{
+					"entry_id": "yiti.entry.common.ally",
+					"card_id": "card.faction.common.ally",
+					"role": "common"
+				},
+				{
+					"entry_id": "yiti.entry.common.audit",
+					"card_id": "card.faction.common.audit",
+					"role": "common"
+				},
+				{
+					"entry_id": "yiti.entry.special.cut_supply",
+					"card_id": "card.faction.yiti.cut_supply",
+					"role": "special"
+				},
+				{
+					"entry_id": "yiti.entry.special.poach",
+					"card_id": "card.faction.yiti.poach",
+					"role": "special"
+				},
+				{
+					"entry_id": "yiti.entry.empty.1",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "yiti.entry.empty.2",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "yiti.entry.empty.3",
+					"card_id": "card.empty",
+					"role": "empty"
+				}
+			],
+			"upgrade_special_pool": [
+				"card.faction.yiti.recruit",
+				"card.faction.yiti.contract",
+				"card.faction.yiti.blockade",
+				"card.faction.yiti.bribe"
+			]
+		},
+		{
+			"faction_id": "jiulv",
+			"schema_version": 2,
+			"draw_per_month": 2,
+			"refill_on_empty": false,
+			"initial_composition": {
+				"common": 5,
+				"special": 2,
+				"empty": 3
+			},
+			"initial_entries": [
+				{
+					"entry_id": "jiulv.entry.common.conscript",
+					"card_id": "card.faction.common.conscript",
+					"role": "common"
+				},
+				{
+					"entry_id": "jiulv.entry.common.tax",
+					"card_id": "card.faction.common.tax",
+					"role": "common"
+				},
+				{
+					"entry_id": "jiulv.entry.common.trade",
+					"card_id": "card.faction.common.trade",
+					"role": "common"
+				},
+				{
+					"entry_id": "jiulv.entry.common.ally",
+					"card_id": "card.faction.common.ally",
+					"role": "common"
+				},
+				{
+					"entry_id": "jiulv.entry.common.audit",
+					"card_id": "card.faction.common.audit",
+					"role": "common"
+				},
+				{
+					"entry_id": "jiulv.entry.special.purge",
+					"card_id": "card.faction.jiulv.purge",
+					"role": "special"
+				},
+				{
+					"entry_id": "jiulv.entry.special.seclusion",
+					"card_id": "card.faction.jiulv.seclusion",
+					"role": "special"
+				},
+				{
+					"entry_id": "jiulv.entry.empty.1",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "jiulv.entry.empty.2",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "jiulv.entry.empty.3",
+					"card_id": "card.empty",
+					"role": "empty"
+				}
+			],
+			"upgrade_special_pool": [
+				"card.faction.jiulv.open_altar",
+				"card.faction.jiulv.recruit_disciple",
+				"card.faction.jiulv.interrogate",
+				"card.faction.jiulv.ally"
+			]
+		},
+		{
+			"faction_id": "data_sanctum",
+			"schema_version": 2,
+			"draw_per_month": 2,
+			"refill_on_empty": false,
+			"initial_composition": {
+				"common": 5,
+				"special": 2,
+				"empty": 3
+			},
+			"initial_entries": [
+				{
+					"entry_id": "data_sanctum.entry.common.conscript",
+					"card_id": "card.faction.common.conscript",
+					"role": "common"
+				},
+				{
+					"entry_id": "data_sanctum.entry.common.tax",
+					"card_id": "card.faction.common.tax",
+					"role": "common"
+				},
+				{
+					"entry_id": "data_sanctum.entry.common.trade",
+					"card_id": "card.faction.common.trade",
+					"role": "common"
+				},
+				{
+					"entry_id": "data_sanctum.entry.common.ally",
+					"card_id": "card.faction.common.ally",
+					"role": "common"
+				},
+				{
+					"entry_id": "data_sanctum.entry.common.audit",
+					"card_id": "card.faction.common.audit",
+					"role": "common"
+				},
+				{
+					"entry_id": "data_sanctum.entry.special.prophecy",
+					"card_id": "card.faction.data_sanctum.prophecy",
+					"role": "special"
+				},
+				{
+					"entry_id": "data_sanctum.entry.special.miracle",
+					"card_id": "card.faction.data_sanctum.miracle",
+					"role": "special"
+				},
+				{
+					"entry_id": "data_sanctum.entry.empty.1",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "data_sanctum.entry.empty.2",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "data_sanctum.entry.empty.3",
+					"card_id": "card.empty",
+					"role": "empty"
+				}
+			],
+			"upgrade_special_pool": [
+				"card.faction.data_sanctum.preach",
+				"card.faction.data_sanctum.donate",
+				"card.faction.data_sanctum.trial",
+				"card.faction.data_sanctum.retire"
+			]
+		},
+		{
+			"faction_id": "nantianmen",
+			"schema_version": 2,
+			"draw_per_month": 2,
+			"refill_on_empty": false,
+			"initial_composition": {
+				"common": 5,
+				"special": 2,
+				"empty": 3
+			},
+			"initial_entries": [
+				{
+					"entry_id": "nantianmen.entry.common.conscript",
+					"card_id": "card.faction.common.conscript",
+					"role": "common"
+				},
+				{
+					"entry_id": "nantianmen.entry.common.tax",
+					"card_id": "card.faction.common.tax",
+					"role": "common"
+				},
+				{
+					"entry_id": "nantianmen.entry.common.trade",
+					"card_id": "card.faction.common.trade",
+					"role": "common"
+				},
+				{
+					"entry_id": "nantianmen.entry.common.ally",
+					"card_id": "card.faction.common.ally",
+					"role": "common"
+				},
+				{
+					"entry_id": "nantianmen.entry.common.audit",
+					"card_id": "card.faction.common.audit",
+					"role": "common"
+				},
+				{
+					"entry_id": "nantianmen.entry.special.check_registry",
+					"card_id": "card.faction.nantianmen.check_registry",
+					"role": "special"
+				},
+				{
+					"entry_id": "nantianmen.entry.special.cut_cultivation",
+					"card_id": "card.faction.nantianmen.cut_cultivation",
+					"role": "special"
+				},
+				{
+					"entry_id": "nantianmen.entry.empty.1",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "nantianmen.entry.empty.2",
+					"card_id": "card.empty",
+					"role": "empty"
+				},
+				{
+					"entry_id": "nantianmen.entry.empty.3",
+					"card_id": "card.empty",
+					"role": "empty"
+				}
+			],
+			"upgrade_special_pool": [
+				"card.faction.nantianmen.issue_license",
+				"card.faction.nantianmen.notice",
+				"card.faction.nantianmen.exam",
+				"card.faction.nantianmen.seal_gate"
+			]
+		}
+	]
+}

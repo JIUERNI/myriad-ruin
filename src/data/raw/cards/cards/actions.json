@@ -1,0 +1,55 @@
+{
+	"kind": "cards",
+	"cards": [
+		{
+			"id": "card.action.generic",
+			"title_key": "card.action.generic.title",
+			"text_key": "card.action.generic.text",
+			"art_key": "card.action.generic.art",
+			"type": "action",
+			"subtype": "generic",
+			"tags": [
+				"action"
+			],
+			"allowed_target_kinds": [
+				"slot",
+				"deck"
+			],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 1,
+			"action_slot_cost": 1,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [
+				{
+					"channel": "starter",
+					"unlock_month": 1,
+					"max_count": 0
+				}
+			],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"kind": "generic_action"
+			},
+			"metadata": {
+				"display_name": "行动牌",
+				"display_text": "放入任意节点的槽位，按槽位结算。"
+			}
+		}
+	]
+}

@@ -1,0 +1,1211 @@
+{
+	"kind": "cards",
+	"cards": [
+		{
+			"id": "card.person.yiti.tie_shou",
+			"type": "person",
+			"subtype": "follower",
+			"title_key": "card.person.yiti.tie_shou.title",
+			"text_key": "card.person.yiti.tie_shou.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "none",
+				"craft": "hand",
+				"guarantor": "",
+				"expires_month": -1,
+				"attributes": {
+					"physique": 4,
+					"intelligence": 2,
+					"immortal_art": 1,
+					"reputation": 2
+				},
+				"demand": {
+					"money": 3,
+					"description": "把他欠的赌债还清"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "替他还债",
+						"origin": "artisan",
+						"craft": "hand",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"physique": 1,
+							"intelligence": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "债主找上门，他替你把最后一笔认了",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他蹲在镖局门口数铜钱，数到第六遍还是不抬头。你站了很久，他才说：这不是给你的。"
+							},
+							{
+								"stage": 2,
+								"text": "这月第三次来。「六钱。」他说，「差一文都不行。」他知道你拿不出，还是说了。"
+							},
+							{
+								"stage": 3,
+								"text": "债主来了。他把刀横在膝上，没站起来。你可以替他把钱付了，也可以看着他被人抬走。"
+							},
+							{
+								"stage": 4,
+								"text": "他年轻时走过一趟不该走的镖。那趟货里有一个孩子，是他自己的。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "让他继续走镖",
+						"origin": "merchant",
+						"craft": "hand",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"reputation": 1,
+							"intelligence": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "走镖没回来，货回来了",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他问你有没有门路。「我还走得动。」他说，「别让我在这儿烂掉。」"
+							},
+							{
+								"stage": 2,
+								"text": "他要一张路引。你能弄到，但要有人替他担着。"
+							},
+							{
+								"stage": 3,
+								"text": "他接了单，回来时少了一只耳朵，货一件没少。"
+							},
+							{
+								"stage": 4,
+								"text": "他早知道路上有人等他。他还是去了，因为不去，就真的老了。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "卖去南天门",
+						"origin": "none",
+						"craft": "hand",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"physique": 2,
+							"reputation": -1
+						},
+						"monthly_resource": {
+							"money": 2
+						},
+						"death_trigger": "南天门把他做成一件东西",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "南天门的人在镖局后院站了半个时辰，没敲门。"
+							},
+							{
+								"stage": 2,
+								"text": "他们开价，你没接。第二次来，价翻了一倍。"
+							},
+							{
+								"stage": 3,
+								"text": "老周问你是不是他看错了人。你没答。他就是那时候明白的。"
+							},
+							{
+								"stage": 4,
+								"text": "他被带走时把刀留下了。刀柄上刻着一个名字，不是他的。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "老周",
+				"display_text": "镖局 · 老镖头，走了三十年镖，欠了一身赌债",
+				"paths": [
+					"替他还债",
+					"让他继续走镖",
+					"卖去南天门"
+				]
+			}
+		},
+		{
+			"id": "card.person.yiti.a_ling",
+			"type": "person",
+			"subtype": "follower",
+			"title_key": "card.person.yiti.a_ling.title",
+			"text_key": "card.person.yiti.a_ling.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "merchant",
+				"craft": "hand",
+				"guarantor": "",
+				"expires_month": 8,
+				"attributes": {
+					"physique": 1,
+					"intelligence": 4,
+					"immortal_art": 1,
+					"reputation": 3
+				},
+				"demand": {
+					"money": 4,
+					"description": "要一个能写在纸上的名字"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "给她一个身份",
+						"origin": "merchant",
+						"craft": "witness",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"intelligence": 1,
+							"reputation": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "哥哥没找到，她自己成了材料",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "她收东西时不看人脸，只看手。她说手不会骗人。"
+							},
+							{
+								"stage": 2,
+								"text": "她要一个名字。「随便什么名字。」她说，「能写在纸上就行。」"
+							},
+							{
+								"stage": 3,
+								"text": "衙门的档要改一处，得有人去。她自己去，回来时罩布湿了。"
+							},
+							{
+								"stage": 4,
+								"text": "她原来的名字在义体坊的账上，编号三十一。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "让她继续收",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"intelligence": 2,
+							"reputation": -1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "你让她盯的人先动手",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "她的刀很快。收完会替人把眼睛合上。"
+							},
+							{
+								"stage": 2,
+								"text": "她要多一个买家。「有人出双倍，但不问来路。」她看着你。"
+							},
+							{
+								"stage": 3,
+								"text": "买家是义体坊的人。她知道，还是去了。"
+							},
+							{
+								"stage": 4,
+								"text": "她收的第一件东西是自己弟弟的。那年她十四。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "把她当材料",
+						"origin": "artisan",
+						"craft": "hand",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"physique": 1,
+							"intelligence": 1
+						},
+						"monthly_resource": {
+							"money": 2
+						},
+						"death_trigger": "义体坊把她当零件用完",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "她说过一句话：「迟早轮到我。」说完就笑了。"
+							},
+							{
+								"stage": 2,
+								"text": "这次要的是活体。她问是不是她。"
+							},
+							{
+								"stage": 3,
+								"text": "你说不是。她点头，把罩布解下来。"
+							},
+							{
+								"stage": 4,
+								"text": "秤上写着她的编号。三十一号，和账上一样。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "阿蛮",
+				"display_text": "黑市 · 收器官的，无名无姓，罩布遮着半张脸",
+				"paths": [
+					"给她一个身份",
+					"让她继续收",
+					"把她当材料"
+				]
+			}
+		},
+		{
+			"id": "card.person.yiti.lao_ya",
+			"type": "person",
+			"subtype": "key",
+			"title_key": "card.person.yiti.lao_ya.title",
+			"text_key": "card.person.yiti.lao_ya.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "none",
+				"craft": "hand",
+				"guarantor": "person.yiti.tie_shou",
+				"expires_month": 12,
+				"attributes": {
+					"physique": 3,
+					"intelligence": 3,
+					"immortal_art": 1,
+					"reputation": 3
+				},
+				"demand": {
+					"money": 5,
+					"description": "再坐回赌桌，赢一把大的"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "替他还账",
+						"origin": "clerk",
+						"craft": "clerk",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"reputation": 1,
+							"intelligence": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "查账查到你这儿，他先被压死",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他坐在赌场后巷，用右手数左手的空处。"
+							},
+							{
+								"stage": 2,
+								"text": "「四钱。」他说，「这次真的只有四钱。」上次也说四钱。"
+							},
+							{
+								"stage": 3,
+								"text": "庄家把桌子掀了。他还坐着，伸手去捡牌。"
+							},
+							{
+								"stage": 4,
+								"text": "他少的三根手指，是替你挡的那一刀。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "用他出千",
+						"origin": "merchant",
+						"craft": "hand",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"reputation": 2
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "出千被抓，供了你",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他能从任何一副牌里抽出想要的那张。他说这不是本事，是习惯。"
+							},
+							{
+								"stage": 2,
+								"text": "他要一副新牌。「旧的都认得我。」"
+							},
+							{
+								"stage": 3,
+								"text": "他赢了太多，被人围住。他看你，意思是走不走。"
+							},
+							{
+								"stage": 4,
+								"text": "他出千是为了让某个人输。那个人是他自己。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "抵债给义体坊",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "yiti",
+						"attribute_deltas": {
+							"intelligence": 2,
+							"immortal_art": 1
+						},
+						"monthly_resource": {
+							"money": 2
+						},
+						"death_trigger": "义体坊抵债只收手，不收人",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "义体坊的人来看过他两次，量了手。"
+							},
+							{
+								"stage": 2,
+								"text": "他没拒绝，只问疼不疼。那人说不疼。"
+							},
+							{
+								"stage": 3,
+								"text": "他最后一把赢了，把钱推给你。"
+							},
+							{
+								"stage": 4,
+								"text": "拆下来的手比他的手新。他看了很久，没说话。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "铁嘴张",
+				"display_text": "赌场 · 赌徒，左手少了三根手指",
+				"paths": [
+					"替他还账",
+					"用他出千",
+					"抵债给义体坊"
+				]
+			}
+		},
+		{
+			"id": "card.person.jiulv.qing_chen",
+			"type": "person",
+			"subtype": "follower",
+			"title_key": "card.person.jiulv.qing_chen.title",
+			"text_key": "card.person.jiulv.qing_chen.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "dao",
+				"craft": "copy",
+				"guarantor": "",
+				"expires_month": -1,
+				"attributes": {
+					"physique": 1,
+					"intelligence": 3,
+					"immortal_art": 4,
+					"reputation": 2
+				},
+				"demand": {
+					"money": 2,
+					"description": "弄一个能报考的名分"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "弄一个假名",
+						"origin": "dao",
+						"craft": "copy",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"intelligence": 1,
+							"immortal_art": 2
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "假名被查穿，他顶了你的罪",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他抄书的时候会把不认识的字空着，不瞎写。一页上常常空着五六个。"
+							},
+							{
+								"stage": 2,
+								"text": "他求你弄一个假名。「有名字就能考。」他说，「考不上也认。」"
+							},
+							{
+								"stage": 3,
+								"text": "假名要过衙门的档。沈娘子看过一眼，问这是谁的字。"
+							},
+							{
+								"stage": 4,
+								"text": "他第三次落榜那年，卷子上的名字已经是对的。他没去查分。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "让他抄禁书",
+						"origin": "merchant",
+						"craft": "witness",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"physique": 1,
+							"reputation": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "禁书从他手里出去，署名是他的",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "书斋后面有一柜书，锁着，钥匙在掌柜腰上。"
+							},
+							{
+								"stage": 2,
+								"text": "他说他能抄，但抄错一个字，两个人一起完。"
+							},
+							{
+								"stage": 3,
+								"text": "他抄了三夜，抄完把手指按在最后一页上，说这里少一句。"
+							},
+							{
+								"stage": 4,
+								"text": "少的那句是书名。他早知道自己抄的是什么。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "送给圣所当见证",
+						"origin": "dao",
+						"craft": "copy",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"reputation": 2,
+							"immortal_art": -1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "圣所收下这份见证，人就不还了",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "圣所的人来书斋挑人，挑走了他抄的一卷。"
+							},
+							{
+								"stage": 2,
+								"text": "他问你他们为什么单挑这一卷。你没答。"
+							},
+							{
+								"stage": 3,
+								"text": "他跟着去了。走的时候把笔留下，插在墨里，像还会回来。"
+							},
+							{
+								"stage": 4,
+								"text": "圣所收见证只收一次。他的名字被念过一遍，就不再有第二次。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "小满",
+				"display_text": "书斋 · 抄书匠，二十岁，考了三次名分都没中",
+				"paths": [
+					"弄一个假名",
+					"让他抄禁书",
+					"送给圣所当见证"
+				]
+			}
+		},
+		{
+			"id": "card.person.jiulv.shou_zhuo",
+			"type": "person",
+			"subtype": "follower",
+			"title_key": "card.person.jiulv.shou_zhuo.title",
+			"text_key": "card.person.jiulv.shou_zhuo.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "dao",
+				"craft": "copy",
+				"guarantor": "person.jiulv.qing_chen",
+				"expires_month": 10,
+				"attributes": {
+					"physique": 2,
+					"intelligence": 3,
+					"immortal_art": 4,
+					"reputation": 2
+				},
+				"demand": {
+					"money": 3,
+					"description": "把改过的档都抹平"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "保她",
+						"origin": "dao",
+						"craft": "copy",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"intelligence": 1,
+							"immortal_art": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "保她保到你自己被查",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "她在衙门最里面那张桌子，灯总是她最后关。"
+							},
+							{
+								"stage": 2,
+								"text": "有人开始查旧档。她说：「查到我这儿，要三个月。」"
+							},
+							{
+								"stage": 3,
+								"text": "查的人来了两次。第二次带走了一本册子。"
+							},
+							{
+								"stage": 4,
+								"text": "她改的第一份档是自己家的。那年她十六，改的是她父亲的死因。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "用她改档",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"intelligence": 2,
+							"reputation": -1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "改档留下旧痕，她先被问",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "她改档从不多问，只问改哪一处。"
+							},
+							{
+								"stage": 2,
+								"text": "你要改的名字在第三卷。她说那卷不能动，动了会有两个人知道。"
+							},
+							{
+								"stage": 3,
+								"text": "她还是动了。第二天，一个她不认识的人来衙门，坐了一整天。"
+							},
+							{
+								"stage": 4,
+								"text": "她改了那两个名字。一个是你的，另一个是她自己的。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "揭发她",
+						"origin": "dao",
+						"craft": "clerk",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"intelligence": 1,
+							"reputation": 1
+						},
+						"monthly_resource": {
+							"money": 2
+						},
+						"death_trigger": "你揭发她那天，名单上也有你",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "她把改档的钱记在一本小册子上，页页都对得上。"
+							},
+							{
+								"stage": 2,
+								"text": "你说有人查她。她笑了一下，说早该来。"
+							},
+							{
+								"stage": 3,
+								"text": "你递了那本册子，署了名。"
+							},
+							{
+								"stage": 4,
+								"text": "册子最后一页有一行小字：若我出事，请照看西街那个孩子。那孩子是你。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "沈娘子",
+				"display_text": "衙门 · 书吏，能改档，改一次收一次钱",
+				"paths": [
+					"保她",
+					"用她改档",
+					"揭发她"
+				]
+			}
+		},
+		{
+			"id": "card.person.jiulv.ming_jing",
+			"type": "person",
+			"subtype": "key",
+			"title_key": "card.person.jiulv.ming_jing.title",
+			"text_key": "card.person.jiulv.ming_jing.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "dao",
+				"craft": "copy",
+				"guarantor": "",
+				"expires_month": 12,
+				"attributes": {
+					"physique": 3,
+					"intelligence": 4,
+					"immortal_art": 3,
+					"reputation": 4
+				},
+				"demand": {
+					"money": 4,
+					"description": "治好眼睛，再看一次天"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "替他治眼",
+						"origin": "dao",
+						"craft": "clerk",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"intelligence": 1,
+							"reputation": 2
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "治眼治到一半，他看见了不该看的",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他坐在听席上，眼睛是睁着的，看不见。"
+							},
+							{
+								"stage": 2,
+								"text": "治眼要四钱。他问值不值，你说值。他没再问。"
+							},
+							{
+								"stage": 3,
+								"text": "手术后他第一次看见光，先抬头看天，看了很久。"
+							},
+							{
+								"stage": 4,
+								"text": "山门给他的口信写的是一行暗语。他看见那行字的时候，脸上的血色退了一半。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "让他继续听",
+						"origin": "dao",
+						"craft": "copy",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"reputation": 1,
+							"physique": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "听得太多，成了别人要清的那只耳",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他一天听六个时辰。听的时候不说话，也不动。"
+							},
+							{
+								"stage": 2,
+								"text": "他问能不能少听一个时辰。你说不能。"
+							},
+							{
+								"stage": 3,
+								"text": "他开始咳。咳的时候用手帕接着，帕子上有黑色。"
+							},
+							{
+								"stage": 4,
+								"text": "他听见的第一件事，是山门的人说「这条线可以断了」。断的就是他。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "送进内院",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "jiulv",
+						"attribute_deltas": {
+							"intelligence": 2,
+							"reputation": -2
+						},
+						"monthly_resource": {
+							"money": 2
+						},
+						"death_trigger": "内院进去容易，出来要换个人",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "内院的门一年只开两次。今年这两次，他都等在那儿。"
+							},
+							{
+								"stage": 2,
+								"text": "他说进了内院就不用再听了。你不知道这是好事还是坏事。"
+							},
+							{
+								"stage": 3,
+								"text": "临走前他把听席擦了一遍，擦得很干净。"
+							},
+							{
+								"stage": 4,
+								"text": "内院出来的人不会再说话。他们只是听，一直听。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "老瞎子",
+				"display_text": "圣所 · 七位听者之一；山门埋在他身上的线，他自己不知道",
+				"paths": [
+					"替他治眼",
+					"让他继续听",
+					"送进内院"
+				]
+			}
+		},
+		{
+			"id": "card.person.data_sanctum.ting_feng",
+			"type": "person",
+			"subtype": "follower",
+			"title_key": "card.person.data_sanctum.ting_feng.title",
+			"text_key": "card.person.data_sanctum.ting_feng.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "none",
+				"craft": "witness",
+				"guarantor": "",
+				"expires_month": -1,
+				"attributes": {
+					"physique": 1,
+					"intelligence": 3,
+					"immortal_art": 2,
+					"reputation": 2
+				},
+				"demand": {
+					"money": 3,
+					"description": "把那个故事讲完"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "护着他",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"intelligence": 2,
+							"immortal_art": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "护他一次，你就成了他的人",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他说的书，前半段是老的，后半段是他自己编的。"
+							},
+							{
+								"stage": 2,
+								"text": "有人来问是谁教他这么说的。他答不上来。"
+							},
+							{
+								"stage": 3,
+								"text": "护他要得罪一桌客人。那桌人你知道是谁。"
+							},
+							{
+								"stage": 4,
+								"text": "他说过一句真话，混在故事里。三年后有人照着那句真话死了。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "让他继续讲",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"immortal_art": 2,
+							"reputation": -1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "讲到第三年，故事里有了你的名字",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "酒馆的客人越来越爱听他讲。讲什么，后面就传什么。"
+							},
+							{
+								"stage": 2,
+								"text": "他要一个不出事的承诺。你给了他一半。"
+							},
+							{
+								"stage": 3,
+								"text": "他讲到第三夜，台下多了一个从不喝酒的人。"
+							},
+							{
+								"stage": 4,
+								"text": "他讲的那个故事，是他父亲留下的。他父亲后来被抹掉了名字。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "交出去",
+						"origin": "merchant",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"intelligence": 1,
+							"reputation": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "交出去那天，他还在替你说书",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他问你信不信他说的是真的。你说这不重要。"
+							},
+							{
+								"stage": 2,
+								"text": "他们来人只问一句：他讲到第几夜了。"
+							},
+							{
+								"stage": 3,
+								"text": "你把他交出去。他走的时候还在念下一段的开头。"
+							},
+							{
+								"stage": 4,
+								"text": "那段开头是留给你的。他早知道会有这一天。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "阿罗",
+				"display_text": "酒馆 · 说书人的徒弟，知道的事比该知道的多",
+				"paths": [
+					"护着他",
+					"让他继续讲",
+					"交出去"
+				]
+			}
+		},
+		{
+			"id": "card.person.data_sanctum.wu_ming",
+			"type": "person",
+			"subtype": "follower",
+			"title_key": "card.person.data_sanctum.wu_ming.title",
+			"text_key": "card.person.data_sanctum.wu_ming.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "none",
+				"craft": "witness",
+				"guarantor": "person.data_sanctum.ting_feng",
+				"expires_month": 9,
+				"attributes": {
+					"physique": 2,
+					"intelligence": 4,
+					"immortal_art": 2,
+					"reputation": 1
+				},
+				"demand": {
+					"money": 2,
+					"description": "一条出城的路"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "给他一条出城的路",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"reputation": 2
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "出城的路被人先走了",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他在后院劈柴，斧头落得比人响。"
+							},
+							{
+								"stage": 2,
+								"text": "他要一条出城的路。「走一次，就一条。」他说，「以后再不敢。」"
+							},
+							{
+								"stage": 3,
+								"text": "城门查得紧。你看他把领口往上拉了拉。"
+							},
+							{
+								"stage": 4,
+								"text": "出城的路通了。他在城外站了一会儿，又回来了——剑宗的人已经在南天门。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "让他替你守一夜",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"intelligence": 2,
+							"immortal_art": 1,
+							"physique": -1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "守到天亮，他没等到你",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "他能守。他说守夜的人最重要的事是别睡着。"
+							},
+							{
+								"stage": 2,
+								"text": "守到半夜，后院有人翻墙。他没动。"
+							},
+							{
+								"stage": 3,
+								"text": "他问你会不会把他交回去。你说不会。"
+							},
+							{
+								"stage": 4,
+								"text": "那晚翻墙的是他师兄。他放走了他，这是第二次放走。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "交回剑宗",
+						"origin": "registered",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"intelligence": 1,
+							"reputation": 1
+						},
+						"monthly_resource": {
+							"money": 2
+						},
+						"death_trigger": "交回剑宗，剑宗不认逃兵",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "剑宗来的人没带兵器，只带了一卷旧名册。"
+							},
+							{
+								"stage": 2,
+								"text": "他说他不怕。他摸了摸脖子上的痕。"
+							},
+							{
+								"stage": 3,
+								"text": "走之前他把斧头放回原位，摆得很正。"
+							},
+							{
+								"stage": 4,
+								"text": "剑宗不认逃兵。名册上他的名字下面，早就画好了那一笔。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "陈九",
+				"display_text": "镖局后院 · 剑宗逃兵，脖子上有一圈旧痕",
+				"paths": [
+					"给他一条出城的路",
+					"让他替你守一夜",
+					"交回剑宗"
+				]
+			}
+		},
+		{
+			"id": "card.person.data_sanctum.bai_zao",
+			"type": "person",
+			"subtype": "key",
+			"title_key": "card.person.data_sanctum.bai_zao.title",
+			"text_key": "card.person.data_sanctum.bai_zao.text",
+			"face_up": true,
+			"type_profile": {
+				"origin": "none",
+				"craft": "witness",
+				"guarantor": "",
+				"expires_month": 12,
+				"attributes": {
+					"physique": 2,
+					"intelligence": 3,
+					"immortal_art": 3,
+					"reputation": 4
+				},
+				"demand": {
+					"money": 5,
+					"description": "赎身，用自己的名字活"
+				},
+				"path_branches": [
+					{
+						"path_index": 0,
+						"name": "血色罗裙",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"immortal_art": 2,
+							"reputation": 1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "她被人堵在房里，你没去",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "她写字给你看，写的是「等」，写得很慢。"
+							},
+							{
+								"stage": 2,
+								"text": "「血色罗裙」——她要你杀一个人。那个人是她的狂热追求者。限三回合。"
+							},
+							{
+								"stage": 3,
+								"text": "这次她递过来的是一张画，画的是那个人的背影，和你的背影并排。"
+							},
+							{
+								"stage": 4,
+								"text": "她画了两个一样的背影。她说她分不清哪一个才是要走的人。"
+							}
+						]
+					},
+					{
+						"path_index": 1,
+						"name": "老大嫁作商人妇",
+						"origin": "none",
+						"craft": "witness",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"intelligence": 2,
+							"immortal_art": -1
+						},
+						"monthly_resource": {
+							"money": 1
+						},
+						"death_trigger": "商人把她买走，名字换成别人的",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "一个商人想把她买走，来问你。"
+							},
+							{
+								"stage": 2,
+								"text": "你可以在纸上按一个手印。按了，她就是别人的。"
+							},
+							{
+								"stage": 3,
+								"text": "商人第二次来，带了一匹很红的布。她没抬头。"
+							},
+							{
+								"stage": 4,
+								"text": "她早就写过一封信，信里只有一句：我不想出去。她一直没说出口。"
+							}
+						]
+					},
+					{
+						"path_index": 2,
+						"name": "你不是哑姑",
+						"origin": "none",
+						"craft": "clerk",
+						"target_faction": "data_sanctum",
+						"attribute_deltas": {
+							"reputation": 2,
+							"intelligence": 1
+						},
+						"monthly_resource": {
+							"money": 2
+						},
+						"death_trigger": "她说出「玉淑兰」那天，你就该知道",
+						"steps": [
+							{
+								"stage": 1,
+								"text": "你越来越觉得她写字的样子不像一个青楼的人。"
+							},
+							{
+								"stage": 2,
+								"text": "她去了一趟义体坊，办一件叫「空船」的事。"
+							},
+							{
+								"stage": 3,
+								"text": "你要交一样东西才能见她：路引、口信、旧录，任一件，加五钱。"
+							},
+							{
+								"stage": 4,
+								"text": "她不是哑姑。她的名字是玉淑兰，南天门的间谍。"
+							}
+						]
+					}
+				]
+			},
+			"metadata": {
+				"display_name": "哑姑",
+				"display_text": "青楼 · 不属任何一家；老大嫁作商人妇，她没走成",
+				"paths": [
+					"血色罗裙",
+					"老大嫁作商人妇",
+					"你不是哑姑"
+				],
+				"independent": true
+			}
+		}
+	]
+}

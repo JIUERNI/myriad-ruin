@@ -1,0 +1,541 @@
+{
+	"kind": "targets",
+	"targets": [
+		{
+			"id": "target.slot.tavern.listen",
+			"kind": "slot",
+			"label_key": "target.slot.tavern.listen.label",
+			"owner_id": "node.tavern",
+			"sub_id": "tavern.listen",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {
+				"type": "threshold",
+				"attribute": "intelligence",
+				"difficulty": 2
+			},
+			"effect_refs": [
+				"effect.tavern.listen.clue",
+				"effect.tavern.listen.false_info",
+				"effect.tavern.listen.person"
+			]
+		},
+		{
+			"id": "target.slot.tavern.talk",
+			"kind": "slot",
+			"label_key": "target.slot.tavern.talk.label",
+			"owner_id": "node.tavern",
+			"sub_id": "tavern.talk",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.tavern.talk.contact"
+			]
+		},
+		{
+			"id": "target.slot.brothel.inquire",
+			"kind": "slot",
+			"label_key": "target.slot.brothel.inquire.label",
+			"owner_id": "node.brothel",
+			"sub_id": "brothel.inquire",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {
+				"type": "threshold",
+				"attribute": "intelligence",
+				"difficulty": 3
+			},
+			"effect_refs": [
+				"effect.brothel.inquire.stance",
+				"effect.brothel.inquire.clue"
+			]
+		},
+		{
+			"id": "target.slot.brothel.befriend",
+			"kind": "slot",
+			"label_key": "target.slot.brothel.befriend.label",
+			"owner_id": "node.brothel",
+			"sub_id": "brothel.befriend",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {
+				"min_month": 2
+			},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {
+				"type": "threshold",
+				"attribute": "reputation",
+				"difficulty": 3
+			},
+			"effect_refs": [
+				"effect.brothel.befriend.person"
+			]
+		},
+		{
+			"id": "target.slot.escort.work",
+			"kind": "slot",
+			"label_key": "target.slot.escort.work.label",
+			"owner_id": "node.escort",
+			"sub_id": "escort.work",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.escort.work.money"
+			]
+		},
+		{
+			"id": "target.slot.escort.guard",
+			"kind": "slot",
+			"label_key": "target.slot.escort.guard.label",
+			"owner_id": "node.escort",
+			"sub_id": "escort.guard",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {
+				"type": "threshold",
+				"attribute": "physique",
+				"difficulty": 3
+			},
+			"effect_refs": [
+				"effect.escort.guard.success.reputation",
+				"effect.escort.guard.success.clue",
+				"effect.escort.guard.failure.reputation",
+				"effect.escort.guard.failure.physique",
+				"effect.escort.guard.person"
+			]
+		},
+		{
+			"id": "target.slot.yamen.submit",
+			"kind": "slot",
+			"label_key": "target.slot.yamen.submit.label",
+			"owner_id": "node.yamen",
+			"sub_id": "yamen.submit",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.yamen.submit.clue",
+				"effect.yamen.file.person"
+			]
+		},
+		{
+			"id": "target.slot.yamen.bribe",
+			"kind": "slot",
+			"label_key": "target.slot.yamen.bribe.label",
+			"owner_id": "node.yamen",
+			"sub_id": "yamen.bribe",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {
+				"resource": "money",
+				"min": 2,
+				"timing": "resolution"
+			},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.yamen.bribe.success.money",
+				"effect.yamen.bribe.success.exposure",
+				"effect.yamen.bribe.failure.exposure"
+			]
+		},
+		{
+			"id": "target.slot.study.read",
+			"kind": "slot",
+			"label_key": "target.slot.study.read.label",
+			"owner_id": "node.study",
+			"sub_id": "study.read",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.study.read.intelligence",
+				"effect.study.read.clue"
+			]
+		},
+		{
+			"id": "target.slot.study.copy",
+			"kind": "slot",
+			"label_key": "target.slot.study.copy.label",
+			"owner_id": "node.study",
+			"sub_id": "study.copy",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {
+				"month_interval": {
+					"type": "month_interval",
+					"flag_key": "study_dark_copy",
+					"interval": 1
+				}
+			},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {
+				"type": "threshold",
+				"attribute": "intelligence",
+				"difficulty": 3
+			},
+			"effect_refs": [
+				"effect.study.copy.dark_card"
+			]
+		},
+		{
+			"id": "target.slot.casino.bet",
+			"kind": "slot",
+			"label_key": "target.slot.casino.bet.label",
+			"owner_id": "node.casino",
+			"sub_id": "casino.bet",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {
+				"type": "probability",
+				"chance_percent": 50
+			},
+			"effect_refs": [
+				"effect.casino.bet.success.money",
+				"effect.casino.bet.failure.money"
+			]
+		},
+		{
+			"id": "target.slot.casino.cheat",
+			"kind": "slot",
+			"label_key": "target.slot.casino.cheat.label",
+			"owner_id": "node.casino",
+			"sub_id": "casino.cheat",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {
+				"type": "probability",
+				"chance_percent": 60
+			},
+			"effect_refs": [
+				"effect.casino.cheat.success.money",
+				"effect.casino.cheat.success.exposure",
+				"effect.casino.cheat.failure.money",
+				"effect.casino.cheat.failure.exposure",
+				"effect.casino.cheat.failure.close"
+			]
+		},
+		{
+			"id": "target.slot.black_market.trade",
+			"kind": "slot",
+			"label_key": "target.slot.black_market.trade.label",
+			"owner_id": "node.black_market",
+			"sub_id": "black_market.trade",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {
+				"resource": "money",
+				"min": 2
+			},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.black_market.trade.money",
+				"effect.black_market.trade.dark_card"
+			]
+		},
+		{
+			"id": "target.slot.black_market.buy_info",
+			"kind": "slot",
+			"label_key": "target.slot.black_market.buy_info.label",
+			"owner_id": "node.black_market",
+			"sub_id": "black_market.buy_info",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {
+				"resource": "money",
+				"min": 3
+			},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.black_market.buy_info.money",
+				"effect.black_market.buy_info.dark_card"
+			]
+		},
+		{
+			"id": "target.slot.black_market.consort",
+			"kind": "slot",
+			"label_key": "target.slot.black_market.consort.label",
+			"owner_id": "node.black_market",
+			"sub_id": "black_market.consort",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {
+				"resource": "money",
+				"min": 3,
+				"min_month": 3
+			},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.black_market.consort.money",
+				"effect.black_market.consort.person"
+			]
+		},
+		{
+			"id": "target.slot.black_market.henchman",
+			"kind": "slot",
+			"label_key": "target.slot.black_market.henchman.label",
+			"owner_id": "node.black_market",
+			"sub_id": "black_market.henchman",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {
+				"resource": "money",
+				"min": 2,
+				"min_month": 3
+			},
+			"cost_policy": {
+				"uses_action_budget": true,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.black_market.henchman.money",
+				"effect.black_market.henchman.person"
+			]
+		}
+	]
+}

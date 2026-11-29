@@ -1,0 +1,71 @@
+{
+	"kind": "lineages",
+	"lineages": [
+		{
+			"id": "lineage.noble",
+			"display_name": "富贵人家",
+			"attributes": {
+				"physique": 4,
+				"intelligence": 4,
+				"immortal_art": 2,
+				"reputation": 3
+			},
+			"initial_unlocked_faction": "yiti",
+			"initial_stance": {},
+			"opening_text": "你看到的第一样东西，是一扇门。门里的人把茶推到你面前，没问你叫什么。你端起茶，才发现自己已经坐在了主位上。",
+			"opening_dark_card": true,
+			"trait_text": "家里把路铺好了：体魄 4、智力 4、声望 3，开局还带着一张暗牌。义体坊的门，你生来就能进。",
+			"drawback_text": "你花的每一文钱都记在族里的账上。声望高，摔下来也响——失信一次，全城都知道你是谁家的。"
+		},
+		{
+			"id": "lineage.fallen",
+			"display_name": "没落家族",
+			"attributes": {
+				"physique": 5,
+				"intelligence": 3,
+				"immortal_art": 1,
+				"reputation": 1
+			},
+			"initial_unlocked_faction": "yiti",
+			"initial_stance": {},
+			"opening_text": "你看到一张欠条。落款是你父亲的名字，日子是他死的那天。",
+			"opening_dark_card": true,
+			"trait_text": "你从小在镖局和赌坊里长大：体魄 5，比同龄人耐打，也更会看人脸色。",
+			"drawback_text": "声望只有 1。旧家的债主记得你，旧家的朋友不记得。"
+		},
+		{
+			"id": "lineage.humble",
+			"display_name": "寒门",
+			"attributes": {
+				"physique": 5,
+				"intelligence": 3,
+				"immortal_art": 0,
+				"reputation": 0
+			},
+			"initial_unlocked_faction": "yiti",
+			"initial_stance": {},
+			"opening_text": "你看到了黑色的水。它在井里，不动，也没有味道。你喝了三口。",
+			"opening_dark_card": false,
+			"trait_text": "寒门出身：体魄 5，能干活、能熬夜。开局身上没有暗牌——你干净。",
+			"drawback_text": "仙术 0、声望 0。庙里的门、衙门的门，都得先递点东西才开。"
+		},
+		{
+			"id": "lineage.outcast",
+			"display_name": "弃徒",
+			"attributes": {
+				"physique": 6,
+				"intelligence": 2,
+				"immortal_art": 1,
+				"reputation": 0
+			},
+			"initial_unlocked_faction": "yiti",
+			"initial_stance": {
+				"jiulv": "hostile"
+			},
+			"opening_text": "你看到谁背上的字。那个字烙在皮肉上，被刀刮过，还看得清。",
+			"opening_dark_card": false,
+			"trait_text": "能被逐出来的都不弱：体魄 6，动手时你从不先退。",
+			"drawback_text": "九律山门见你就翻脸（初始敌对）。智力 2、声望 0，说话没人听。"
+		}
+	]
+}

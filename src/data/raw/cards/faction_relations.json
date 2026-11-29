@@ -1,0 +1,10 @@
+{
+	"kind": "faction_relations",
+	"edges": [
+		{"faction_a": "yiti", "faction_b": "jiulv"},
+		{"faction_a": "yiti", "faction_b": "data_sanctum"},
+		{"faction_a": "yiti", "faction_b": "nantianmen"},
+		{"faction_a": "jiulv", "faction_b": "data_sanctum"},
+		{"faction_a": "data_sanctum", "faction_b": "nantianmen"}
+	]
+}

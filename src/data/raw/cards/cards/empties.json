@@ -1,0 +1,46 @@
+{
+	"kind": "cards",
+	"cards": [
+		{
+			"id": "card.empty",
+			"title_key": "card.empty.title",
+			"text_key": "card.empty.text",
+			"art_key": "card.empty.art",
+			"type": "empty",
+			"subtype": "empty",
+			"tags": [
+				"faction_card.empty"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"handler_id": "empty"
+			},
+			"metadata": {
+				"display_name": "空牌",
+				"display_text": "这个月它什么都没干。"
+			}
+		}
+	]
+}

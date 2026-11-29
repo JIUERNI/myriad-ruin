@@ -1,0 +1,342 @@
+{
+	"kind": "cards",
+	"cards": [
+		{
+			"id": "card.dark.shadow",
+			"title_key": "card.dark.shadow.title",
+			"text_key": "card.dark.shadow.text",
+			"art_key": "card.dark.shadow.art",
+			"type": "dark",
+			"subtype": "detonation",
+			"tags": [
+				"dark",
+				"faction_deck"
+			],
+			"allowed_target_kinds": [
+				"faction_deck"
+			],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 4,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [
+				{
+					"channel": "black_market",
+					"unlock_month": 4,
+					"max_count": 0
+				}
+			],
+			"face_up": false,
+			"reveal_rule": "hidden",
+			"type_profile": {
+				"handler_id": "dark_shadow",
+				"pollution_on_detonate": 15,
+				"effect_text": "污染 +15；写入下回合查账标记",
+				"effect_text_en": "Pollution +15; sets an audit marker for next turn"
+			},
+			"metadata": {
+				"display_name": "影",
+				"display_text": "你听见有人在你身后翻纸。",
+				"effect": "污染 +15；写入下回合查账标记",
+				"effect_en": "Pollution +15; sets an audit marker for next turn"
+			},
+			"collapse_text": "账本上多出一个不存在的名字——是你的。"
+		},
+		{
+			"id": "card.dark.silence",
+			"title_key": "card.dark.silence.title",
+			"text_key": "card.dark.silence.text",
+			"art_key": "card.dark.silence.art",
+			"type": "dark",
+			"subtype": "detonation",
+			"tags": [
+				"dark",
+				"faction_deck"
+			],
+			"allowed_target_kinds": [
+				"faction_deck"
+			],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 3,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [
+				{
+					"channel": "black_market",
+					"unlock_month": 4,
+					"max_count": 0
+				}
+			],
+			"face_up": false,
+			"reveal_rule": "hidden",
+			"type_profile": {
+				"handler_id": "dark_silence",
+				"pollution_on_detonate": 10,
+				"effect_text": "污染 +10；本月明牌失效",
+				"effect_text_en": "Pollution +10; this month's face-up card is void"
+			},
+			"metadata": {
+				"display_name": "静",
+				"display_text": "周围安静了三天。",
+				"effect": "污染 +10；本月明牌失效",
+				"effect_en": "Pollution +10; this month's face-up card is void"
+			},
+			"collapse_text": "那三天没人记得发生过什么，包括你。"
+		},
+		{
+			"id": "card.dark.seed",
+			"title_key": "card.dark.seed.title",
+			"text_key": "card.dark.seed.text",
+			"art_key": "card.dark.seed.art",
+			"type": "dark",
+			"subtype": "detonation",
+			"tags": [
+				"dark",
+				"faction_deck"
+			],
+			"allowed_target_kinds": [
+				"faction_deck"
+			],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [
+				{
+					"channel": "black_market",
+					"unlock_month": 4,
+					"max_count": 0
+				}
+			],
+			"face_up": false,
+			"reveal_rule": "hidden",
+			"type_profile": {
+				"handler_id": "dark_seed",
+				"pollution_on_detonate": 20,
+				"effect_text": "污染 +20；3 个月后未崩解则暴露 +10",
+				"effect_text_en": "Pollution +20; if not collapsed within 3 months, Exposure +10"
+			},
+			"metadata": {
+				"display_name": "种",
+				"display_text": "你把它放进土里，它没有立刻长。",
+				"effect": "污染 +20；3 个月后未崩解则暴露 +10",
+				"effect_en": "Pollution +20; if not collapsed within 3 months, Exposure +10"
+			},
+			"collapse_text": "它长出来了。谁先看见它，它就长成谁的样子。"
+		},
+		{
+			"id": "card.dark.echo",
+			"title_key": "card.dark.echo.title",
+			"text_key": "card.dark.echo.text",
+			"art_key": "card.dark.echo.art",
+			"type": "dark",
+			"subtype": "detonation",
+			"tags": [
+				"dark",
+				"faction_deck"
+			],
+			"allowed_target_kinds": [
+				"faction_deck"
+			],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 4,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [
+				{
+					"channel": "black_market",
+					"unlock_month": 4,
+					"max_count": 0
+				}
+			],
+			"face_up": false,
+			"reveal_rule": "hidden",
+			"type_profile": {
+				"handler_id": "dark_echo",
+				"pollution_on_detonate": 10,
+				"effect_text": "污染 +10；两势力关系 −1（待结算）",
+				"effect_text_en": "Pollution +10; relations between two factions -1 (pending)"
+			},
+			"metadata": {
+				"display_name": "回声",
+				"display_text": "你听见自己说了一遍刚才的话。",
+				"effect": "污染 +10；两势力关系 −1（待结算）",
+				"effect_en": "Pollution +10; relations between two factions -1 (pending)"
+			},
+			"collapse_text": "同一件事在这一天发生了两次。第二次没有人觉得奇怪。"
+		},
+		{
+			"id": "card.dark.shell",
+			"title_key": "card.dark.shell.title",
+			"text_key": "card.dark.shell.text",
+			"art_key": "card.dark.shell.art",
+			"type": "dark",
+			"subtype": "detonation",
+			"tags": [
+				"dark",
+				"faction_deck"
+			],
+			"allowed_target_kinds": [
+				"faction_deck"
+			],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 6,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [
+				{
+					"channel": "black_market",
+					"unlock_month": 4,
+					"max_count": 0
+				}
+			],
+			"face_up": false,
+			"reveal_rule": "hidden",
+			"type_profile": {
+				"handler_id": "dark_shell",
+				"pollution_on_detonate": 25,
+				"effect_text": "污染 +25；移除一张特殊牌，无牌可移时污染 +40",
+				"effect_text_en": "Pollution +25; remove one special card; if none, Pollution +40 instead"
+			},
+			"metadata": {
+				"display_name": "壳",
+				"display_text": "你听见有人在里面换衣服。",
+				"effect": "污染 +25；移除一张特殊牌，无牌可移时污染 +40",
+				"effect_en": "Pollution +25; remove one special card; if none, Pollution +40 instead"
+			},
+			"collapse_text": "它里面的一个人被换掉了。还是他，只是不再是他。"
+		},
+		{
+			"id": "card.dark.name",
+			"title_key": "card.dark.name.title",
+			"text_key": "card.dark.name.text",
+			"art_key": "card.dark.name.art",
+			"type": "dark",
+			"subtype": "detonation",
+			"tags": [
+				"dark",
+				"faction_deck"
+			],
+			"allowed_target_kinds": [
+				"faction_deck"
+			],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 2,
+			"exposure_on_detonate": -5,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [
+				{
+					"channel": "black_market",
+					"unlock_month": 4,
+					"max_count": 0
+				}
+			],
+			"face_up": false,
+			"reveal_rule": "hidden",
+			"type_profile": {
+				"handler_id": "dark_name",
+				"pollution_on_detonate": 15,
+				"effect_text": "污染 +15；爆发时暴露 −5",
+				"exposure_on_detonate": -5,
+				"effect_text_en": "Pollution +15; Exposure -5 when it bursts"
+			},
+			"metadata": {
+				"display_name": "名",
+				"display_text": "你写下一个名字，笔尖没有墨。",
+				"effect": "污染 +15；爆发时暴露 −5",
+				"effect_en": "Pollution +15; Exposure -5 when it bursts"
+			},
+			"collapse_text": "写下的那一刻，那个人开始不存在。"
+		}
+	]
+}

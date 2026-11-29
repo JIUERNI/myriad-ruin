@@ -1,0 +1,27 @@
+{
+	"pack_id": "core.cards.mvp",
+	"content_revision": 14,
+	"default_locale": "zh_CN",
+	"files": [
+		"rules.json",
+		"cards/actions.json",
+		"cards/darks.json",
+		"cards/faction_face_up.json",
+		"cards/empties.json",
+		"cards/people_placeholders.json",
+		"cards/people.json",
+		"cards/items.json",
+		"decks/faction_decks.json",
+		"targets/decks.json",
+		"targets/slots.json",
+		"targets/faction_decks.json",
+		"targets/faction_nodes.json",
+		"effects.json",
+		"events.json",
+		"lineages.json",
+		"faction_relations.json",
+		"endings.json",
+		"ranks.json",
+		"branches.json"
+	]
+}

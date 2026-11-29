@@ -1,0 +1,1434 @@
+{
+	"kind": "cards",
+	"cards": [
+		{
+			"id": "card.faction.yiti.recruit",
+			"title_key": "card.faction.yiti.recruit.title",
+			"text_key": "card.faction.yiti.recruit.text",
+			"art_key": "card.faction.yiti.recruit.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.yiti"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "yiti",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.recruit.power"
+				]
+			},
+			"metadata": {
+				"display_name": "招收",
+				"display_text": "柜面前排起了队。队里的人穿得都不错，只有最前面那个是光脚的。",
+				"forecast": "下月义体坊势 +5",
+				"faction": "义体坊",
+				"forecast_en": "Yiti Workshop Power +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.yiti.contract",
+			"title_key": "card.faction.yiti.contract.title",
+			"text_key": "card.faction.yiti.contract.text",
+			"art_key": "card.faction.yiti.contract.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.yiti"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "yiti",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.contract.money"
+				]
+			},
+			"metadata": {
+				"display_name": "接单",
+				"display_text": "工坊的灯亮到后半夜。第二天早上，门口多了七辆空车。",
+				"forecast": "下月你 +2 钱",
+				"faction": "义体坊",
+				"forecast_en": "You gain +2 cash next month"
+			}
+		},
+		{
+			"id": "card.faction.yiti.cut_supply",
+			"title_key": "card.faction.yiti.cut_supply.title",
+			"text_key": "card.faction.yiti.cut_supply.text",
+			"art_key": "card.faction.yiti.cut_supply.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.yiti"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "yiti",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.cut_supply.pollution"
+				]
+			},
+			"metadata": {
+				"display_name": "断供",
+				"display_text": "零件不发，理由是上游检修。半条街的铺子当天就关了。",
+				"forecast": "下月义体坊污染 +5",
+				"faction": "义体坊",
+				"forecast_en": "Yiti Workshop Pollution +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.yiti.poach",
+			"title_key": "card.faction.yiti.poach.title",
+			"text_key": "card.faction.yiti.poach.text",
+			"art_key": "card.faction.yiti.poach.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.yiti"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "yiti",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.poach.remove_contact"
+				]
+			},
+			"metadata": {
+				"display_name": "挖人",
+				"display_text": "山门弟子被请去吃饭，桌上没人提修行。回来时腰上多了东西。",
+				"forecast": "下月你少一个人脉",
+				"faction": "义体坊",
+				"forecast_en": "You lose one connection next month"
+			}
+		},
+		{
+			"id": "card.faction.yiti.blockade",
+			"title_key": "card.faction.yiti.blockade.title",
+			"text_key": "card.faction.yiti.blockade.text",
+			"art_key": "card.faction.yiti.blockade.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.yiti"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "yiti",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.blockade.remove_action"
+				]
+			},
+			"metadata": {
+				"display_name": "封锁",
+				"display_text": "三条街的铺面同时关了，说整顿。没人说整顿到哪天。",
+				"forecast": "下月你少一张卡",
+				"faction": "义体坊",
+				"forecast_en": "You lose one card next month"
+			}
+		},
+		{
+			"id": "card.faction.yiti.bribe",
+			"title_key": "card.faction.yiti.bribe.title",
+			"text_key": "card.faction.yiti.bribe.text",
+			"art_key": "card.faction.yiti.bribe.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.yiti"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "yiti",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.bribe.exposure"
+				]
+			},
+			"metadata": {
+				"display_name": "行贿",
+				"display_text": "一箱东西进了后门，出来时箱子是空的。抬箱子的人换了两个。",
+				"forecast": "下月你的暴露 −5",
+				"faction": "义体坊",
+				"forecast_en": "Your Exposure -5 next month"
+			}
+		},
+		{
+			"id": "card.faction.jiulv.open_altar",
+			"title_key": "card.faction.jiulv.open_altar.title",
+			"text_key": "card.faction.jiulv.open_altar.text",
+			"art_key": "card.faction.jiulv.open_altar.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.jiulv"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "jiulv",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.open_altar.power"
+				]
+			},
+			"metadata": {
+				"display_name": "开坛",
+				"display_text": "半山起雾，钟响三下。山下都听见了，没有一个人上山。",
+				"forecast": "下月旧律山门势 +5",
+				"faction": "旧律山门",
+				"forecast_en": "Old Law Sect Power +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.jiulv.recruit_disciple",
+			"title_key": "card.faction.jiulv.recruit_disciple.title",
+			"text_key": "card.faction.jiulv.recruit_disciple.text",
+			"art_key": "card.faction.jiulv.recruit_disciple.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.jiulv"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "jiulv",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.recruit_disciple.power"
+				]
+			},
+			"metadata": {
+				"display_name": "收徒",
+				"display_text": "石阶上跪了四十个人。他们跪了一天，没有人给他们水。",
+				"forecast": "下月旧律山门势 +5",
+				"faction": "旧律山门",
+				"forecast_en": "Old Law Sect Power +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.jiulv.purge",
+			"title_key": "card.faction.jiulv.purge.title",
+			"text_key": "card.faction.jiulv.purge.text",
+			"art_key": "card.faction.jiulv.purge.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.jiulv"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "jiulv",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.purge.pollution"
+				]
+			},
+			"metadata": {
+				"display_name": "清理门户",
+				"display_text": "戒律堂的门关了三天。三天里，门外的石阶被人擦得很干净。",
+				"forecast": "下月旧律山门污染 −10",
+				"faction": "旧律山门",
+				"forecast_en": "Old Law Sect Pollution -10 next month"
+			}
+		},
+		{
+			"id": "card.faction.jiulv.interrogate",
+			"title_key": "card.faction.jiulv.interrogate.title",
+			"text_key": "card.faction.jiulv.interrogate.text",
+			"art_key": "card.faction.jiulv.interrogate.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.jiulv"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "jiulv",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.interrogation.face_up.exposure"
+				]
+			},
+			"metadata": {
+				"display_name": "问罪",
+				"display_text": "有人被带到后山，回来时话变少了。他看人的时候眼睛先动。",
+				"forecast": "下月它查你的人",
+				"faction": "旧律山门",
+				"forecast_en": "It investigates your people next month"
+			}
+		},
+		{
+			"id": "card.faction.jiulv.ally",
+			"title_key": "card.faction.jiulv.ally.title",
+			"text_key": "card.faction.jiulv.ally.text",
+			"art_key": "card.faction.jiulv.ally.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.jiulv"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "jiulv",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.ally.power"
+				]
+			},
+			"metadata": {
+				"display_name": "结盟",
+				"display_text": "山门的人第一次下山，穿的是新衣服。走得很慢，像在量这条街。",
+				"forecast": "下月旧律山门势 +5",
+				"faction": "旧律山门",
+				"forecast_en": "Old Law Sect Power +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.jiulv.seclusion",
+			"title_key": "card.faction.jiulv.seclusion.title",
+			"text_key": "card.faction.jiulv.seclusion.text",
+			"art_key": "card.faction.jiulv.seclusion.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.jiulv"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "jiulv",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.seclusion.power"
+				]
+			},
+			"metadata": {
+				"display_name": "闭关",
+				"display_text": "掌门又闭关了，没说何时出关。山门里的人开始互相看。",
+				"forecast": "下月旧律山门势 +3",
+				"faction": "旧律山门",
+				"forecast_en": "Old Law Sect Power +3 next month"
+			}
+		},
+		{
+			"id": "card.faction.data_sanctum.preach",
+			"title_key": "card.faction.data_sanctum.preach.title",
+			"text_key": "card.faction.data_sanctum.preach.text",
+			"art_key": "card.faction.data_sanctum.preach.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.data_sanctum"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "data_sanctum",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.preach.power"
+				]
+			},
+			"metadata": {
+				"display_name": "布道",
+				"display_text": "水塔底下摆了张桌子。排队的人比上香的多，手里都拿着东西。",
+				"forecast": "下月数据圣所势 +3",
+				"faction": "数据圣所",
+				"forecast_en": "Data Sanctum Power +3 next month"
+			}
+		},
+		{
+			"id": "card.faction.data_sanctum.prophecy",
+			"title_key": "card.faction.data_sanctum.prophecy.title",
+			"text_key": "card.faction.data_sanctum.prophecy.text",
+			"art_key": "card.faction.data_sanctum.prophecy.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.data_sanctum"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "data_sanctum",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.prophecy.exposure"
+				]
+			},
+			"metadata": {
+				"display_name": "预言",
+				"display_text": "有人当街说了一件事，三天后应验。第四天他还在那条街上。",
+				"forecast": "下月你的暴露 +5",
+				"faction": "数据圣所",
+				"forecast_en": "Your Exposure +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.data_sanctum.donate",
+			"title_key": "card.faction.data_sanctum.donate.title",
+			"text_key": "card.faction.data_sanctum.donate.text",
+			"art_key": "card.faction.data_sanctum.donate.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.data_sanctum"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "data_sanctum",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.donate.money"
+				]
+			},
+			"metadata": {
+				"display_name": "募捐",
+				"display_text": "铜钱倒进箱子的声音，响了一夜。第二天箱子换了个更大的。",
+				"forecast": "下月你 +2 钱",
+				"faction": "数据圣所",
+				"forecast_en": "You gain +2 cash next month"
+			}
+		},
+		{
+			"id": "card.faction.data_sanctum.trial",
+			"title_key": "card.faction.data_sanctum.trial.title",
+			"text_key": "card.faction.data_sanctum.trial.text",
+			"art_key": "card.faction.data_sanctum.trial.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.data_sanctum"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "data_sanctum",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.trial.pollution"
+				]
+			},
+			"metadata": {
+				"display_name": "审判",
+				"display_text": "广场围了一圈人，中间那个一直没抬头。念了很久，念的都是他的名字。",
+				"forecast": "下月数据圣所污染 +10",
+				"faction": "数据圣所",
+				"forecast_en": "Data Sanctum Pollution +10 next month"
+			}
+		},
+		{
+			"id": "card.faction.data_sanctum.miracle",
+			"title_key": "card.faction.data_sanctum.miracle.title",
+			"text_key": "card.faction.data_sanctum.miracle.text",
+			"art_key": "card.faction.data_sanctum.miracle.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.data_sanctum"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "data_sanctum",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.miracle.self_pollution"
+				],
+				"intervention_effects": [
+					"effect.miracle.accept.pollution"
+				]
+			},
+			"metadata": {
+				"display_name": "显圣",
+				"display_text": "灯灭半炷香。再亮起来时，已经有人跪下了。",
+				"forecast": "下月它污染 −10",
+				"faction": "数据圣所",
+				"forecast_en": "Its Pollution -10 next month"
+			}
+		},
+		{
+			"id": "card.faction.data_sanctum.retire",
+			"title_key": "card.faction.data_sanctum.retire.title",
+			"text_key": "card.faction.data_sanctum.retire.text",
+			"art_key": "card.faction.data_sanctum.retire.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.data_sanctum"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "data_sanctum",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.retire.power"
+				]
+			},
+			"metadata": {
+				"display_name": "退隐",
+				"display_text": "七位听者一个都没出来。塔门关着，门口没有守卫。",
+				"forecast": "下月旧律山门势 +3",
+				"faction": "数据圣所",
+				"forecast_en": "Old Law Sect Power +3 next month"
+			}
+		},
+		{
+			"id": "card.faction.nantianmen.issue_license",
+			"title_key": "card.faction.nantianmen.issue_license.title",
+			"text_key": "card.faction.nantianmen.issue_license.text",
+			"art_key": "card.faction.nantianmen.issue_license.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.nantianmen"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "nantianmen",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.issue_license.power"
+				]
+			},
+			"metadata": {
+				"display_name": "发牌",
+				"display_text": "窗口开了一条缝，递出来一张纸。纸上的字是新的，墨还没干。",
+				"forecast": "下月南天门势 +3",
+				"faction": "南天门",
+				"forecast_en": "Nantianmen Power +3 next month"
+			}
+		},
+		{
+			"id": "card.faction.nantianmen.notice",
+			"title_key": "card.faction.nantianmen.notice.title",
+			"text_key": "card.faction.nantianmen.notice.text",
+			"art_key": "card.faction.nantianmen.notice.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.nantianmen"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "nantianmen",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.notice.face_up.exposure"
+				]
+			},
+			"metadata": {
+				"display_name": "告示",
+				"display_text": "城门口贴了新纸，浆糊还没干。字很大，不用走近就能看清。",
+				"forecast": "下月全城知道你",
+				"faction": "南天门",
+				"forecast_en": "The whole city knows you next month"
+			}
+		},
+		{
+			"id": "card.faction.nantianmen.check_registry",
+			"title_key": "card.faction.nantianmen.check_registry.title",
+			"text_key": "card.faction.nantianmen.check_registry.text",
+			"art_key": "card.faction.nantianmen.check_registry.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.nantianmen"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "nantianmen",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.registry_check.face_up.exposure"
+				]
+			},
+			"metadata": {
+				"display_name": "查名字",
+				"display_text": "有人挨家挨户敲门，问的是名字，不是人。到你家时没有敲。",
+				"forecast": "下月它查你的名字",
+				"faction": "南天门",
+				"forecast_en": "It looks into your name next month"
+			}
+		},
+		{
+			"id": "card.faction.nantianmen.cut_cultivation",
+			"title_key": "card.faction.nantianmen.cut_cultivation.title",
+			"text_key": "card.faction.nantianmen.cut_cultivation.text",
+			"art_key": "card.faction.nantianmen.cut_cultivation.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.nantianmen"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "nantianmen",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.cut_cultivation.power"
+				]
+			},
+			"metadata": {
+				"display_name": "断修",
+				"display_text": "灵压表被动过，动完没有复原。街上的人今天走得比平时慢。",
+				"forecast": "下月南天门势 −5",
+				"faction": "南天门",
+				"forecast_en": "Nantianmen Power -5 next month"
+			}
+		},
+		{
+			"id": "card.faction.nantianmen.exam",
+			"title_key": "card.faction.nantianmen.exam.title",
+			"text_key": "card.faction.nantianmen.exam.text",
+			"art_key": "card.faction.nantianmen.exam.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.nantianmen"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "nantianmen",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.exam.power"
+				]
+			},
+			"metadata": {
+				"display_name": "开考",
+				"display_text": "考场设在衙门后院，天没亮就排到街上。排队的都拿着同一本书。",
+				"forecast": "下月南天门势 +3",
+				"faction": "南天门",
+				"forecast_en": "Nantianmen Power +3 next month"
+			}
+		},
+		{
+			"id": "card.faction.nantianmen.seal_gate",
+			"title_key": "card.faction.nantianmen.seal_gate.title",
+			"text_key": "card.faction.nantianmen.seal_gate.text",
+			"art_key": "card.faction.nantianmen.seal_gate.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.nantianmen"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "nantianmen",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.seal_gate.power"
+				]
+			},
+			"metadata": {
+				"display_name": "封门",
+				"display_text": "地下二层的窗关了，只留一道缝递纸。递进去的纸没有出来过。",
+				"forecast": "下月南天门势 +10",
+				"faction": "南天门",
+				"forecast_en": "Nantianmen Power +10 next month"
+			}
+		},
+		{
+			"id": "card.faction.common.conscript",
+			"title_key": "card.faction.common.conscript.title",
+			"text_key": "card.faction.common.conscript.text",
+			"art_key": "card.faction.common.conscript.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.common"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "common",
+				"deck_owner": "shared",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.conscript.face_up.self_pollution"
+				]
+			},
+			"metadata": {
+				"display_name": "征兵",
+				"display_text": "扩充武力，抓人。",
+				"forecast": "下月该势力污染 +5",
+				"faction": "通用",
+				"forecast_en": "This faction's Pollution +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.common.tax",
+			"title_key": "card.faction.common.tax.title",
+			"text_key": "card.faction.common.tax.text",
+			"art_key": "card.faction.common.tax.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.common"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "common",
+				"deck_owner": "shared",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.tax.face_up.self_pollution"
+				]
+			},
+			"metadata": {
+				"display_name": "征税",
+				"display_text": "加税收钱。",
+				"forecast": "下月该势力污染 +5",
+				"faction": "通用",
+				"forecast_en": "This faction's Pollution +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.common.trade",
+			"title_key": "card.faction.common.trade.title",
+			"text_key": "card.faction.common.trade.text",
+			"art_key": "card.faction.common.trade.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.common"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "common",
+				"deck_owner": "shared",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.trade.money"
+				]
+			},
+			"metadata": {
+				"display_name": "交易",
+				"display_text": "买卖、放贷、结款。",
+				"forecast": "下月你 +2 钱",
+				"faction": "通用",
+				"forecast_en": "You gain +2 cash next month"
+			}
+		},
+		{
+			"id": "card.faction.common.ally",
+			"title_key": "card.faction.common.ally.title",
+			"text_key": "card.faction.common.ally.text",
+			"art_key": "card.faction.common.ally.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.common"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "common",
+				"deck_owner": "shared",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.face_up.ally.power"
+				]
+			},
+			"metadata": {
+				"display_name": "结盟",
+				"display_text": "山门的人第一次下山，穿的是新衣服。走得很慢，像在量这条街。",
+				"forecast": "下月旧律山门势 +5",
+				"faction": "通用",
+				"forecast_en": "Old Law Sect Power +5 next month"
+			}
+		},
+		{
+			"id": "card.faction.common.audit",
+			"title_key": "card.faction.common.audit.title",
+			"text_key": "card.faction.common.audit.text",
+			"art_key": "card.faction.common.audit.art",
+			"type": "faction_face_up",
+			"subtype": "face_up",
+			"tags": [
+				"faction_face_up",
+				"faction.common"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "public",
+			"type_profile": {
+				"faction_id": "common",
+				"deck_owner": "shared",
+				"role": "face_up",
+				"next_month_effects": [
+					"effect.audit.face_up.exposure"
+				]
+			},
+			"metadata": {
+				"display_name": "查账",
+				"display_text": "查内鬼、查名字、查线人。",
+				"forecast": "下月你的暴露 +5",
+				"faction": "通用",
+				"forecast_en": "Your Exposure +5 next month"
+			}
+		}
+	]
+}

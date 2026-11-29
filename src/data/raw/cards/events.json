@@ -1,0 +1,1356 @@
+{
+	"kind": "events",
+	"events": [
+		{
+			"id": "event.toll_hike",
+			"display_name": "加征三成",
+			"category": "麻烦",
+			"display_text": "柜面上多贴了一张纸，纸上只有一个数。比上个月多了三成。柜面的人不看你，只看那张纸。",
+			"trigger": {
+				"min_pollution": {
+					"yiti": 20
+				}
+			},
+			"accept_cost": {
+				"money": 2
+			},
+			"accept_effects": [
+				"effect.toll_hike.accept.contact"
+			],
+			"decline_effects": [
+				"effect.toll_hike.decline.pollution"
+			],
+			"attribute_check": {
+				"attribute": "physique",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：商会按义体坊 yiti 处理。"
+		},
+		{
+			"id": "event.scavenge",
+			"display_name": "拾荒",
+			"category": "机会",
+			"display_text": "义体坟场有人在拆零件，拆完装回自己身上。他们不看你，也不躲。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.scavenge.accept.money"
+			],
+			"decline_effects": [],
+			"decline_text": "错过",
+			"attribute_check": {
+				"attribute": "physique",
+				"difficulty": 1
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：任意时刻触发；跟着拆按钱 +2 落地，错过无效果。"
+		},
+		{
+			"id": "event.wanted_poster",
+			"display_name": "悬赏令",
+			"category": "麻烦",
+			"display_text": "城门贴了张纸。你的名字被墨盖住了——不是抹掉，是盖上去的。盖得很用力。",
+			"trigger": {
+				"min_exposure": 30
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.wanted_poster.accept.exposure"
+			],
+			"decline_effects": [
+				"effect.wanted_poster.decline.exposure"
+			],
+			"attribute_check": {
+				"attribute": "physique",
+				"difficulty": 4
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 简化：“线人死”以暴露 +5 表示，线人系统未实现。"
+		},
+		{
+			"id": "event.conscript",
+			"display_name": "抓壮丁",
+			"category": "麻烦",
+			"display_text": "山下在抓人。名单一天换三次。今天第三次，最后一个名字是你手下的。",
+			"trigger": {
+				"min_pollution": {
+					"jiulv": 20
+				}
+			},
+			"accept_cost": {
+				"hand_type": "contact",
+				"count": 1
+			},
+			"accept_effects": [
+				"effect.conscript.accept.person"
+			],
+			"decline_effects": [],
+			"decline_text": "民怨 +1",
+			"attribute_check": {
+				"attribute": "physique",
+				"difficulty": 2
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：人 1 消耗一张人脉卡；得兵以人物占位卡表示；民怨系统未实现，拒绝效果留空。"
+		},
+		{
+			"id": "event.private_trade",
+			"display_name": "私下交易",
+			"category": "机会",
+			"display_text": "巷子里有人等你，货用布盖着。他说：不问你从哪来，你也别问我从哪来。",
+			"trigger": {},
+			"accept_cost": {
+				"money": 1
+			},
+			"accept_effects": [
+				"effect.private_trade.accept.dark_card"
+			],
+			"decline_effects": [],
+			"decline_text": "错过",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 3
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：原触发“两力友好”待关系系统。"
+		},
+		{
+			"id": "event.granary_fire",
+			"display_name": "粮仓失火",
+			"category": "干扰",
+			"display_text": "火是从里面烧起来的，没人报官。烧了半夜，天亮只剩黑架子。",
+			"trigger": {
+				"min_pollution": {
+					"yiti": 40
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.granary_fire.accept.contact"
+			],
+			"decline_effects": [
+				"effect.granary_fire.decline.pollution"
+			],
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：商会按义体坊 yiti 处理；商会人情以人脉占位卡表示。"
+		},
+		{
+			"id": "event.purge",
+			"display_name": "清洗",
+			"category": "麻烦",
+			"display_text": "戒律堂要清三个人，名单在你手上。三个人里有一个人，上个月还给你送过东西。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 50
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.purge.accept.attribute"
+			],
+			"decline_effects": [],
+			"decline_text": "死一个线人",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 4
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：需求秘 1 待数值系统；长老会按 data_sanctum 映射；死线人没有 MVP 数值后果。"
+		},
+		{
+			"id": "event.revolt",
+			"display_name": "民变",
+			"category": "麻烦",
+			"display_text": "下城的人堵了灵脉管的阀门。他们没有喊，只是坐着，坐满了三条街。",
+			"trigger": {},
+			"accept_cost": {
+				"hand_type": "contact",
+				"count": 1
+			},
+			"accept_effects": [
+				"effect.revolt.accept.exposure"
+			],
+			"decline_effects": [],
+			"decline_text": "切片失控",
+			"attribute_check": {
+				"attribute": "physique",
+				"difficulty": 4
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：任意污染 ≥70 的 OR 触发与切片失控均待专项系统；人 1 映射为联系人脉卡成本。"
+		},
+		{
+			"id": "event.ledger_audit",
+			"display_name": "查账",
+			"category": "麻烦",
+			"display_text": "有人开始对账。对到第三本，那本是你经手的。",
+			"trigger": {
+				"min_exposure": 40
+			},
+			"accept_cost": {},
+			"accept_effects": [],
+			"accept_text": "压下去",
+			"decline_effects": [
+				"effect.ledger_audit.decline.exposure"
+			],
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 4
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：需求秘 1 待数值系统；压下去无已定数值效果。"
+		},
+		{
+			"id": "event.marriage",
+			"display_name": "联姻",
+			"category": "机会",
+			"display_text": "两家要结亲，缺一个中间人。他们都说：不麻烦你，只是请您到场。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"accept_text": "结盟，共享明牌",
+			"decline_effects": [],
+			"decline_text": "少一条缝",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 3
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：两力友好触发、位 1 成本及关系/明牌共享效果待系统。"
+		},
+		{
+			"id": "event.mutiny",
+			"display_name": "哗变",
+			"category": "麻烦",
+			"display_text": "兵三个月没发饷。营里没人喊操。早上有个人站在台上，一直站到中午。",
+			"trigger": {
+				"min_pollution": {
+					"jiulv": 80
+				}
+			},
+			"accept_cost": {
+				"hand_type": "contact",
+				"count": 1
+			},
+			"accept_effects": [
+				"effect.mutiny.accept.attribute"
+			],
+			"decline_effects": [],
+			"decline_text": "兵变",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 4
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：剑宗按 jiulv；人 1 消耗一张人脉卡；兵变后果待系统。"
+		},
+		{
+			"id": "event.proselytize",
+			"display_name": "传教",
+			"category": "干扰",
+			"display_text": "水塔底下摆了张桌子。排队的人很多，队尾拐过了两条街。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.proselytize.accept.clue"
+			],
+			"decline_effects": [
+				"effect.proselytize.decline.pollution"
+			],
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 2
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：教团在场按 data_sanctum 牌堆存在且未崩解处理。"
+		},
+		{
+			"id": "event.disaster",
+			"display_name": "天灾",
+			"category": "干扰",
+			"display_text": "柱子响了一夜。没有人敢抬头看。第二天早上，地上的裂缝宽了一指。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"accept_text": "提前出城",
+			"decline_effects": [],
+			"decline_text": "切片受损，污染 +5",
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 3
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：裂缝触发、切片效果及未指定污染目标待裂缝/切片系统；不猜势力。"
+		},
+		{
+			"id": "event.supply_cut",
+			"display_name": "断供",
+			"category": "麻烦",
+			"display_text": "零件不发，半条街的铺子关了。你的铺子还开着，因为你的存货还够。",
+			"trigger": {},
+			"accept_cost": {
+				"money": 2
+			},
+			"accept_effects": [
+				"effect.supply_cut.accept.money"
+			],
+			"decline_effects": [],
+			"decline_text": "两城开战",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 3
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：商路被切断触发和两城开战后果待路线/战争系统。"
+		},
+		{
+			"id": "event.poaching",
+			"display_name": "挖人",
+			"category": "干扰",
+			"display_text": "山门弟子被请去吃饭，桌上没人提修行。回来的时候，他们腰上多了东西。",
+			"trigger": {
+				"min_pollution": {
+					"yiti": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.poaching.accept.contact"
+			],
+			"decline_effects": [],
+			"decline_text": "少一个人脉",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 3
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：义体坊在场按 yiti；位 1 成本与人脉移除语义待数值系统。"
+		},
+		{
+			"id": "event.blockade",
+			"display_name": "封锁",
+			"category": "麻烦",
+			"display_text": "三条街的铺面同时关，说是整顿。整顿的人没说是哪一天结束。",
+			"trigger": {
+				"min_pollution": {
+					"yiti": 40
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.blockade.accept.dark_card"
+			],
+			"decline_effects": [],
+			"decline_text": "下月少一张卡",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：义体坊污染阈值按 yiti；下月少一张卡效果待卡牌流系统。"
+		},
+		{
+			"id": "event.bribery",
+			"display_name": "行贿",
+			"category": "干扰",
+			"display_text": "一箱东西进了后门，出来时箱子是空的。抬箱子的人换了两个。",
+			"trigger": {
+				"min_pollution": {
+					"nantianmen": 0
+				}
+			},
+			"accept_cost": {
+				"money": 2
+			},
+			"accept_effects": [
+				"effect.bribery.accept.clue"
+			],
+			"decline_effects": [],
+			"decline_text": "官面不理你",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 2
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：南天门在场按 nantianmen 牌堆存在且未崩解。"
+		},
+		{
+			"id": "event.open_altar",
+			"display_name": "开坛",
+			"category": "机会",
+			"display_text": "半山起雾，钟响三下。山下都听见了，没有一个人上山。",
+			"trigger": {
+				"min_pollution": {
+					"jiulv": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.open_altar.accept.clue"
+			],
+			"decline_effects": [],
+			"decline_text": "收徒 +1",
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：山门在场按 jiulv 牌堆存在且未崩解；收徒数值效果待系统。"
+		},
+		{
+			"id": "event.recruit_disciple",
+			"display_name": "收徒",
+			"category": "干扰",
+			"display_text": "石阶上跪了四十个人。他们跪了一天，没有人给他们水。",
+			"trigger": {
+				"min_pollution": {
+					"jiulv": 0
+				},
+				"min_month": 2
+			},
+			"accept_cost": {
+				"hand_type": "contact",
+				"count": 1
+			},
+			"accept_effects": [
+				"effect.recruit_disciple.accept.person"
+			],
+			"decline_effects": [],
+			"decline_text": "规模 +1",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 2
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：人 1 消耗一张人脉卡；人物卡以占位人物表示；规模变化待系统。"
+		},
+		{
+			"id": "event.interrogation",
+			"display_name": "问罪",
+			"category": "麻烦",
+			"display_text": "有人被带到后山，回来时话变少了。他看人的时候，眼睛先动。",
+			"trigger": {
+				"min_pollution": {
+					"jiulv": 50
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.interrogation.accept.attribute"
+			],
+			"decline_effects": [],
+			"decline_text": "查你的人",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 4
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：需求秘 1 待数值系统；查人的后果待搜查系统。"
+		},
+		{
+			"id": "event.alliance",
+			"display_name": "结盟",
+			"category": "干扰",
+			"display_text": "山门的人第一次下山，穿的是新衣服。他们走得很慢，像在量这条街。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"accept_text": "挑拨，双方污染 +5",
+			"decline_effects": [],
+			"decline_text": "两力共享明牌",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 3
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：两力友好触发、位 1 成本及双方 faction_id 均待关系系统；不猜具体两方。"
+		},
+		{
+			"id": "event.seclusion",
+			"display_name": "闭关",
+			"category": "机会",
+			"display_text": "掌门又闭关了。这次没说何时出关。山门里的人开始互相看。",
+			"trigger": {
+				"min_pollution": {
+					"jiulv": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.seclusion.accept.dark_card"
+			],
+			"decline_effects": [],
+			"decline_text": "下月它不出牌",
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：山门在场按 jiulv 牌堆存在且未崩解；下月停牌效果待牌堆系统。"
+		},
+		{
+			"id": "event.preaching",
+			"display_name": "布道",
+			"category": "干扰",
+			"display_text": "水塔底下排队的人比上香的多。他们手里都拿着东西，没人知道要交给谁。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.preaching.accept.clue"
+			],
+			"decline_effects": [],
+			"decline_text": "信众 +1",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 2
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：圣所在场按 data_sanctum 牌堆存在且未崩解；信众规模待系统。"
+		},
+		{
+			"id": "event.prophecy",
+			"display_name": "预言",
+			"category": "机会",
+			"display_text": "有人当街说了一件事，三天后应验。第四天他还在那条街上，等下一个听的人。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 0
+				}
+			},
+			"accept_cost": {
+				"money": 1
+			},
+			"accept_effects": [
+				"effect.prophecy.accept.dark_card"
+			],
+			"decline_effects": [],
+			"decline_text": "它公开一件事",
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：圣所在场按 data_sanctum 牌堆存在且未崩解；公开事件效果待系统。"
+		},
+		{
+			"id": "event.donation",
+			"display_name": "募捐",
+			"category": "干扰",
+			"display_text": "铜钱倒进箱子的声音，响了一夜。第二天箱子换了一个更大的。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 0
+				}
+			},
+			"accept_cost": {
+				"money": 2
+			},
+			"accept_effects": [
+				"effect.donation.accept.attribute"
+			],
+			"decline_effects": [],
+			"decline_text": "它钱更多",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 2
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：圣所在场按 data_sanctum 牌堆存在且未崩解；拒绝方钱量未定，不增加资源。"
+		},
+		{
+			"id": "event.trial",
+			"display_name": "审判",
+			"category": "麻烦",
+			"display_text": "广场围了一圈人，中间那个一直没抬头。审判的人念了很久，念的都是他的名字。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 50
+				},
+				"min_month": 8
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trial.accept.person"
+			],
+			"decline_effects": [],
+			"decline_text": "民心崩",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 4
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：需求秘 1 待数值系统；人物卡用占位人物表示；民心系统未实现。"
+		},
+		{
+			"id": "event.miracle",
+			"display_name": "显圣",
+			"category": "干扰",
+			"display_text": "灯灭半炷香。再亮起来时，已经有人跪下了。跪下的人不知道自己为什么跪。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 60
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.miracle.accept.pollution"
+			],
+			"decline_effects": [
+				"effect.miracle.decline.pollution"
+			],
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 4
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：文案“教团”按 data_sanctum 处理。"
+		},
+		{
+			"id": "event.withdrawal",
+			"display_name": "退隐",
+			"category": "机会",
+			"display_text": "七位听者一个都没出来。塔门关着，门口没有守卫——守卫就是没有守卫这件事本身。",
+			"trigger": {
+				"min_pollution": {
+					"data_sanctum": 40
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.withdrawal.accept.dark_card"
+			],
+			"decline_effects": [],
+			"decline_text": "它不出牌",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 3
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：需求秘 1 待数值系统；拒绝方停牌效果待牌堆系统。"
+		},
+		{
+			"id": "event.issue_license",
+			"display_name": "发牌",
+			"category": "机会",
+			"display_text": "窗口开了一条缝，递出来一张纸。纸上的字是新的，墨还是湿的。",
+			"trigger": {
+				"min_pollution": {
+					"nantianmen": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [],
+			"decline_effects": [],
+			"decline_text": "多一张牌照",
+			"attribute_check": {
+				"attribute": "reputation",
+				"difficulty": 1
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：南天门在场按牌堆存在表示；位 1 成本与牌照数量待数值系统。"
+		},
+		{
+			"id": "event.notice",
+			"display_name": "告示",
+			"category": "干扰",
+			"display_text": "城门口贴了新纸，浆糊还没干。纸上的字很大，大到不用走近就能看清。",
+			"trigger": {
+				"min_pollution": {
+					"nantianmen": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.notice.accept.exposure"
+			],
+			"decline_effects": [],
+			"decline_text": "全城知道你",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 2
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：南天门在场按 nantianmen 牌堆存在且未崩解；全城知情后果待系统。"
+		},
+		{
+			"id": "event.registry_check",
+			"display_name": "点名",
+			"category": "麻烦",
+			"display_text": "有人挨家挨户敲门，问的是名字，不是人。问到你家的时候，他没有敲。",
+			"trigger": {
+				"min_exposure": 50
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.registry_check.accept.clue"
+			],
+			"decline_effects": [],
+			"decline_text": "它查你的名字",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 4
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：需求秘 1 待数值系统；持续查名字后果待搜查系统。"
+		},
+		{
+			"id": "event.cultivation_repair",
+			"display_name": "断修",
+			"category": "麻烦",
+			"display_text": "灵压表被人动过，动完没有复原。街上的人今天都走得比平时慢一点。",
+			"trigger": {
+				"min_pollution": {
+					"nantianmen": 40
+				}
+			},
+			"accept_cost": {
+				"money": 1
+			},
+			"accept_effects": [],
+			"accept_text": "修回来",
+			"decline_effects": [],
+			"decline_text": "下月检定 −1",
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "修复及下月检定修正未接入，效果留空，不臆造数值。"
+		},
+		{
+			"id": "event.exam",
+			"display_name": "开考",
+			"category": "机会",
+			"display_text": "考场设在衙门后院，天没亮就排到街上。排队的人手里都拿着同一本书。",
+			"trigger": {
+				"min_pollution": {
+					"nantianmen": 0
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.exam.accept.attribute"
+			],
+			"decline_effects": [],
+			"decline_text": "一堆人排队",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 4
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：位 1 成本待数值系统；南天门在场按 nantianmen 牌堆存在表示。"
+		},
+		{
+			"id": "event.gate_seal",
+			"display_name": "封门",
+			"category": "麻烦",
+			"display_text": "地下二层的窗关了，只留一道缝递纸。递进去的纸，没有出来过。",
+			"trigger": {
+				"min_pollution": {
+					"nantianmen": 60
+				}
+			},
+			"accept_cost": {
+				"hand_type": "contact",
+				"count": 1
+			},
+			"accept_effects": [
+				"effect.gate_seal.accept.clue"
+			],
+			"decline_effects": [],
+			"decline_text": "谁也上不去",
+			"attribute_check": {
+				"attribute": "physique",
+				"difficulty": 3
+			},
+			"per_month_weight": 1,
+			"notes": "MVP 映射：人 1 消耗一张人脉卡；拒绝方通行后果待系统。"
+		},
+		{
+			"id": "event.asthma",
+			"display_name": "哮喘",
+			"category": "干扰",
+			"display_text": "下城咳成一片，没人当病。药铺的门开着，柜台后面没有人在。",
+			"trigger": {},
+			"accept_cost": {
+				"money": 1
+			},
+			"accept_effects": [
+				"effect.asthma.accept.money",
+				"effect.asthma.accept.attribute"
+			],
+			"decline_effects": [],
+			"decline_text": "民怨 +2",
+			"attribute_check": {
+				"attribute": "intelligence",
+				"difficulty": 2
+			},
+			"per_month_weight": 0,
+			"notes": "不出现：民怨 ≥2 触发及民怨变化待民怨系统；卖药效果可表达。"
+		},
+		{
+			"id": "event.column_rumbles",
+			"display_name": "柱子响",
+			"category": "干扰",
+			"display_text": "半夜柱子响了一整夜。响的不是木头，是更下面的东西。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"accept_text": "抬头，见隐藏剧情",
+			"decline_effects": [],
+			"decline_text": "无事",
+			"attribute_check": {
+				"attribute": "immortal_art",
+				"difficulty": 2
+			},
+			"per_month_weight": 0,
+			"notes": "隐藏剧情 T 系列，待实现；原触发为第 8 月起。"
+		},
+		{
+			"id": "event.hidden.return_to_mountain",
+			"display_name": "回山",
+			"category": "隐藏剧情",
+			"display_text": "后山有条路，只有被逐的人知道。你走上去的时候，没有人拦。",
+			"trigger": {
+				"lineage_id": "lineage.outcast",
+				"min_attribute": {
+					"reputation": 5
+				},
+				"min_pollution": {
+					"jiulv": 60
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.hidden.return_to_mountain.pollution",
+				"effect.hidden.return_to_mountain.exposure"
+			],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "隐藏剧情：弃徒 + 声望≥5 + 山门污染≥60；山门内部倒戈、污染+40。",
+			"accept_text": "回山，煽动旧部",
+			"decline_text": "不回去",
+			"one_shot": true
+		},
+		{
+			"id": "event.hidden.door_sealing_night",
+			"dark_override_effects": [
+				"effect.hidden.door_sealing_night.yiti",
+				"effect.hidden.door_sealing_night.jiulv"
+			],
+			"requires_counterattack": true,
+			"collapse_text": "被催眠者眼神空洞，他已不再是他，但事情办成了。",
+			"display_name": "灭门之夜",
+			"category": "隐藏剧情",
+			"display_text": "那一夜城里没有打更。鸡叫的时候，两家的门都开着。",
+			"trigger": {
+				"min_pollution": {
+					"yiti": 70,
+					"jiulv": 70
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.hidden.door_sealing_night.yiti",
+				"effect.hidden.door_sealing_night.jiulv",
+				"effect.hidden.door_sealing_night.exposure"
+			],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "隐藏剧情：同回合两势力≥70；双方污染+25、暴露+10。",
+			"accept_text": "趁夜动手",
+			"decline_text": "不掺和",
+			"one_shot": true
+		},
+		{
+			"id": "event.hidden.cybernetic_backlash",
+			"display_name": "义体反噬",
+			"category": "隐藏剧情",
+			"display_text": "全城的义体在同一刻停了。街上的人站着，不动，像在等一句话。",
+			"trigger": {
+				"min_pollution": {
+					"yiti": 80
+				},
+				"min_dark_inserts_by_faction": {
+					"yiti": 3
+				}
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.hidden.cybernetic_backlash.pollution"
+			],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "隐藏剧情：义体坊≥80 且对义体坊塞过 3 张；污染补满。",
+			"accept_text": "看着它停摆",
+			"decline_text": "躲远点",
+			"one_shot": true
+		},
+		{
+			"id": "event.hidden.divine_appearance",
+			"display_name": "神迹显现",
+			"category": "隐藏剧情",
+			"display_text": "有人开始说，城里来了一位不说话的先生。",
+			"trigger": {
+				"min_months_without_dark": 3
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.hidden.divine_appearance.reputation",
+				"effect.hidden.divine_appearance.exposure"
+			],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "隐藏剧情：连续三个月未用暗牌；声望+3、暴露−10。",
+			"accept_text": "接受这份神迹",
+			"decline_text": "不露面",
+			"one_shot": true
+		},
+		{
+			"id": "event.sanity_crisis.1",
+			"display_name": "他三天没合眼了",
+			"category": "危机",
+			"display_text": "他三天没合眼了。夜里他坐在床边，不看门。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 0,
+			"dark_override_effects": [],
+			"requires_counterattack": false,
+			"collapse_text": "",
+			"notes": "P2-03 危机链专用；由生成器按理智/侵蚀状态插入，不参与加权抽取。"
+		},
+		{
+			"id": "event.sanity_crisis.2",
+			"display_name": "我是不是已经死了",
+			"category": "危机",
+			"display_text": "他第一次问你：我是不是已经死了。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 0,
+			"dark_override_effects": [],
+			"requires_counterattack": false,
+			"collapse_text": "",
+			"notes": "P2-03 危机链专用；由生成器按理智/侵蚀状态插入，不参与加权抽取。"
+		},
+		{
+			"id": "event.sanity_crisis.3",
+			"display_name": "镜子里少了一个",
+			"category": "危机",
+			"display_text": "镜子里少了一个。他数了三遍。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 0,
+			"dark_override_effects": [],
+			"requires_counterattack": false,
+			"collapse_text": "",
+			"notes": "P2-03 危机链专用；由生成器按理智/侵蚀状态插入，不参与加权抽取。"
+		},
+		{
+			"id": "event.erosion_crisis.witness",
+			"display_name": "他看见了",
+			"category": "危机",
+			"display_text": "他看见了。镜子里的那个人，先你一步转过头。",
+			"trigger": {},
+			"accept_cost": {},
+			"accept_effects": [],
+			"decline_effects": [],
+			"attribute_check": null,
+			"per_month_weight": 0,
+			"dark_override_effects": [],
+			"requires_counterattack": false,
+			"collapse_text": "",
+			"notes": "P2-03 危机链专用；由生成器按理智/侵蚀状态插入，不参与加权抽取。"
+		},
+		{
+			"id": "event.trouble.yiti.assassin",
+			"display_name": "义体坊·刺杀",
+			"category": "麻烦",
+			"display_text": "义体坊的产业门口躺着一个不该出现的人。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"yiti"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.yiti"
+			],
+			"accept_text": "关门处理",
+			"decline_effects": [
+				"effect.trouble.exposure_up"
+			],
+			"decline_text": "装作没看见",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：刺杀。"
+		},
+		{
+			"id": "event.trouble.yiti.black_eye",
+			"display_name": "义体坊·黑目",
+			"category": "麻烦",
+			"display_text": "义体坊的账上多了一双眼睛。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"yiti"
+				]
+			},
+			"accept_cost": {
+				"money": 3
+			},
+			"accept_effects": [
+				"effect.trouble.reputation_down"
+			],
+			"accept_text": "花钱平账",
+			"decline_effects": [
+				"effect.trouble.pollution.yiti"
+			],
+			"decline_text": "不理",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：黑目。"
+		},
+		{
+			"id": "event.trouble.yiti.fish",
+			"display_name": "义体坊·游鱼",
+			"category": "麻烦",
+			"display_text": "义体坊的货里混进了一条不该有的鱼。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"yiti"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.yiti"
+			],
+			"accept_text": "清货",
+			"decline_effects": [
+				"effect.trouble.sanity_down"
+			],
+			"decline_text": "让它游",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：游鱼。"
+		},
+		{
+			"id": "event.trouble.jiulv.assassin",
+			"display_name": "旧律山门·刺杀",
+			"category": "麻烦",
+			"display_text": "旧律山门的产业门口躺着一个不该出现的人。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"jiulv"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.jiulv"
+			],
+			"accept_text": "关门处理",
+			"decline_effects": [
+				"effect.trouble.exposure_up"
+			],
+			"decline_text": "装作没看见",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：刺杀。"
+		},
+		{
+			"id": "event.trouble.jiulv.black_eye",
+			"display_name": "旧律山门·黑目",
+			"category": "麻烦",
+			"display_text": "旧律山门的账上多了一双眼睛。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"jiulv"
+				]
+			},
+			"accept_cost": {
+				"money": 3
+			},
+			"accept_effects": [
+				"effect.trouble.reputation_down"
+			],
+			"accept_text": "花钱平账",
+			"decline_effects": [
+				"effect.trouble.pollution.jiulv"
+			],
+			"decline_text": "不理",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：黑目。"
+		},
+		{
+			"id": "event.trouble.jiulv.fish",
+			"display_name": "旧律山门·游鱼",
+			"category": "麻烦",
+			"display_text": "旧律山门的货里混进了一条不该有的鱼。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"jiulv"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.jiulv"
+			],
+			"accept_text": "清货",
+			"decline_effects": [
+				"effect.trouble.sanity_down"
+			],
+			"decline_text": "让它游",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：游鱼。"
+		},
+		{
+			"id": "event.trouble.data_sanctum.assassin",
+			"display_name": "数据圣所·刺杀",
+			"category": "麻烦",
+			"display_text": "数据圣所的产业门口躺着一个不该出现的人。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"data_sanctum"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.data_sanctum"
+			],
+			"accept_text": "关门处理",
+			"decline_effects": [
+				"effect.trouble.exposure_up"
+			],
+			"decline_text": "装作没看见",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：刺杀。"
+		},
+		{
+			"id": "event.trouble.data_sanctum.black_eye",
+			"display_name": "数据圣所·黑目",
+			"category": "麻烦",
+			"display_text": "数据圣所的账上多了一双眼睛。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"data_sanctum"
+				]
+			},
+			"accept_cost": {
+				"money": 3
+			},
+			"accept_effects": [
+				"effect.trouble.reputation_down"
+			],
+			"accept_text": "花钱平账",
+			"decline_effects": [
+				"effect.trouble.pollution.data_sanctum"
+			],
+			"decline_text": "不理",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：黑目。"
+		},
+		{
+			"id": "event.trouble.data_sanctum.fish",
+			"display_name": "数据圣所·游鱼",
+			"category": "麻烦",
+			"display_text": "数据圣所的货里混进了一条不该有的鱼。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"data_sanctum"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.data_sanctum"
+			],
+			"accept_text": "清货",
+			"decline_effects": [
+				"effect.trouble.sanity_down"
+			],
+			"decline_text": "让它游",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：游鱼。"
+		},
+		{
+			"id": "event.trouble.nantianmen.assassin",
+			"display_name": "南天门·刺杀",
+			"category": "麻烦",
+			"display_text": "南天门的产业门口躺着一个不该出现的人。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"nantianmen"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.nantianmen"
+			],
+			"accept_text": "关门处理",
+			"decline_effects": [
+				"effect.trouble.exposure_up"
+			],
+			"decline_text": "装作没看见",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：刺杀。"
+		},
+		{
+			"id": "event.trouble.nantianmen.black_eye",
+			"display_name": "南天门·黑目",
+			"category": "麻烦",
+			"display_text": "南天门的账上多了一双眼睛。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"nantianmen"
+				]
+			},
+			"accept_cost": {
+				"money": 3
+			},
+			"accept_effects": [
+				"effect.trouble.reputation_down"
+			],
+			"accept_text": "花钱平账",
+			"decline_effects": [
+				"effect.trouble.pollution.nantianmen"
+			],
+			"decline_text": "不理",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：黑目。"
+		},
+		{
+			"id": "event.trouble.nantianmen.fish",
+			"display_name": "南天门·游鱼",
+			"category": "麻烦",
+			"display_text": "南天门的货里混进了一条不该有的鱼。",
+			"trigger": {
+				"min_month": 6,
+				"industry_active": [
+					"nantianmen"
+				]
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.industry_raid.nantianmen"
+			],
+			"accept_text": "清货",
+			"decline_effects": [
+				"effect.trouble.sanity_down"
+			],
+			"decline_text": "让它游",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"notes": "朱段产业麻烦事件：游鱼。"
+		},
+		{
+			"id": "event.b_line.takeover.warning",
+			"display_name": "替代程序",
+			"category": "麻烦",
+			"display_text": "系统发来一条没有署名的进度提醒。",
+			"trigger": {
+				"min_month": 6,
+				"min_takeover_pressure": 1
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.exposure_up"
+			],
+			"accept_text": "回一句「收到」",
+			"decline_effects": [
+				"effect.trouble.sanity_down"
+			],
+			"decline_text": "不回",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"one_shot": true,
+			"notes": "B 线接管事件：第一次提醒。"
+		},
+		{
+			"id": "event.b_line.takeover.replacement",
+			"display_name": "接管者",
+			"category": "麻烦",
+			"display_text": "有人开始替你做你做过的事。",
+			"trigger": {
+				"min_month": 6,
+				"min_takeover_pressure": 2
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.exposure_up"
+			],
+			"accept_text": "看着它做",
+			"decline_effects": [
+				"effect.trouble.sanity_down"
+			],
+			"decline_text": "赶它走",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"one_shot": true,
+			"notes": "B 线接管事件：替代者出现。"
+		},
+		{
+			"id": "event.b_line.takeover.final",
+			"display_name": "注销通知",
+			"category": "麻烦",
+			"display_text": "系统已经准备好一份没有你名字的结案报告。",
+			"trigger": {
+				"min_month": 6,
+				"min_takeover_pressure": 3
+			},
+			"accept_cost": {},
+			"accept_effects": [
+				"effect.trouble.exposure_up"
+			],
+			"accept_text": "签字",
+			"decline_effects": [
+				"effect.trouble.sanity_down_2"
+			],
+			"decline_text": "不签",
+			"attribute_check": null,
+			"per_month_weight": 1,
+			"one_shot": true,
+			"notes": "B 线接管事件：接管完成。"
+		}
+	]
+}

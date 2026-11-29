@@ -1,0 +1,241 @@
+{
+	"kind": "targets",
+	"targets": [
+		{
+			"id": "target.faction_intel.yiti",
+			"kind": "faction_intel",
+			"label_key": "target.faction_intel.yiti.label",
+			"owner_id": "faction.yiti",
+			"sub_id": "faction_intel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_intel.gather"
+			]
+		},
+		{
+			"id": "target.faction_personnel.yiti",
+			"kind": "faction_personnel",
+			"label_key": "target.faction_personnel.yiti.label",
+			"owner_id": "faction.yiti",
+			"sub_id": "faction_personnel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"person",
+					"contact"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": true,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_personnel.assign"
+			]
+		},
+		{
+			"id": "target.faction_intel.jiulv",
+			"kind": "faction_intel",
+			"label_key": "target.faction_intel.jiulv.label",
+			"owner_id": "faction.jiulv",
+			"sub_id": "faction_intel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_intel.gather"
+			]
+		},
+		{
+			"id": "target.faction_personnel.jiulv",
+			"kind": "faction_personnel",
+			"label_key": "target.faction_personnel.jiulv.label",
+			"owner_id": "faction.jiulv",
+			"sub_id": "faction_personnel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"person",
+					"contact"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": true,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_personnel.assign"
+			]
+		},
+		{
+			"id": "target.faction_intel.data_sanctum",
+			"kind": "faction_intel",
+			"label_key": "target.faction_intel.data_sanctum.label",
+			"owner_id": "faction.data_sanctum",
+			"sub_id": "faction_intel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_intel.gather"
+			]
+		},
+		{
+			"id": "target.faction_personnel.data_sanctum",
+			"kind": "faction_personnel",
+			"label_key": "target.faction_personnel.data_sanctum.label",
+			"owner_id": "faction.data_sanctum",
+			"sub_id": "faction_personnel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"person",
+					"contact"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": true,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_personnel.assign"
+			]
+		},
+		{
+			"id": "target.faction_intel.nantianmen",
+			"kind": "faction_intel",
+			"label_key": "target.faction_intel.nantianmen.label",
+			"owner_id": "faction.nantianmen",
+			"sub_id": "faction_intel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"action"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_intel.gather"
+			]
+		},
+		{
+			"id": "target.faction_personnel.nantianmen",
+			"kind": "faction_personnel",
+			"label_key": "target.faction_personnel.nantianmen.label",
+			"owner_id": "faction.nantianmen",
+			"sub_id": "faction_personnel",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"person",
+					"contact"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": true,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_commit",
+			"visibility": {
+				"visible": true
+			},
+			"check_spec": {},
+			"effect_refs": [
+				"effect.faction_personnel.assign"
+			]
+		}
+	]
+}

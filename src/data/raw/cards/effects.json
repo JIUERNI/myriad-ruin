@@ -1,0 +1,1249 @@
+{
+	"kind": "effects",
+	"effects": [
+		{
+			"id": "effect.miracle.self_pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "",
+				"amount": -10
+			},
+			"when": "always",
+			"display_text": "数据圣所污染 −10"
+		},
+		{
+			"id": "effect.toll_hike.accept.contact",
+			"type": "contact",
+			"params": {
+				"card_id": "card.contact.placeholder",
+				"global_limit": 3
+			},
+			"when": "always",
+			"display_text": "得商户"
+		},
+		{
+			"id": "effect.toll_hike.decline.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "商会污染 +5"
+		},
+		{
+			"id": "effect.scavenge.accept.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 2
+			},
+			"when": "always",
+			"display_text": "跟着拆，钱 +2"
+		},
+		{
+			"id": "effect.wanted_poster.accept.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": -5
+			},
+			"when": "always",
+			"display_text": "暴露 −5"
+		},
+		{
+			"id": "effect.wanted_poster.decline.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "线人死",
+			"notes": "MVP 简化：线人系统未实现"
+		},
+		{
+			"id": "effect.conscript.accept.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.yiti.tie_shou",
+				"once_only": true
+			},
+			"when": "always",
+			"display_text": "得兵",
+			"notes": "MVP 简化：人物占位卡代表兵。"
+		},
+		{
+			"id": "effect.private_trade.accept.dark_card",
+			"type": "dark_card",
+			"params": {},
+			"when": "always",
+			"display_text": "得一张暗牌"
+		},
+		{
+			"id": "effect.granary_fire.accept.contact",
+			"type": "contact",
+			"params": {
+				"card_id": "card.contact.placeholder",
+				"global_limit": 3
+			},
+			"when": "always",
+			"display_text": "得商会人情",
+			"notes": "MVP 简化：商会人情以人脉占位卡表示。"
+		},
+		{
+			"id": "effect.granary_fire.decline.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 10
+			},
+			"when": "always",
+			"display_text": "商会污染 +10"
+		},
+		{
+			"id": "effect.purge.accept.attribute",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "保人，声望 +1"
+		},
+		{
+			"id": "effect.revolt.accept.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 10
+			},
+			"when": "always",
+			"display_text": "镇压，暴露 +10"
+		},
+		{
+			"id": "effect.ledger_audit.decline.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 15
+			},
+			"when": "always",
+			"display_text": "暴露 +15"
+		},
+		{
+			"id": "effect.notice.face_up.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "告示：全城知道你，暴露 +5",
+			"notes": "Phase 1 暂定值。"
+		},
+		{
+			"id": "effect.interrogation.face_up.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "问罪：它查你的人，暴露 +5",
+			"notes": "Phase 1 暂定值；调查/警觉系统未接入前的近似。"
+		},
+		{
+			"id": "effect.registry_check.face_up.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "查籍：它查你的籍，暴露 +5",
+			"notes": "Phase 1 暂定值；调查/警觉系统未接入前的近似。"
+		},
+		{
+			"id": "effect.tax.face_up.self_pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "征税：自身污染 +5",
+			"notes": "Phase 2 暂定值；空 faction_id 使用明牌所属势力。"
+		},
+		{
+			"id": "effect.audit.face_up.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "查账：暴露 +5",
+			"notes": "Phase 2 暂定值。"
+		},
+		{
+			"id": "effect.conscript.face_up.self_pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "征兵：自身污染 +5",
+			"notes": "Phase 2 暂定值；邻接势力削弱待后续效果类型。"
+		},
+		{
+			"id": "effect.poach.remove_contact",
+			"type": "hand_card_remove",
+			"params": {
+				"card_type": "contact",
+				"count": 1
+			},
+			"when": "always",
+			"display_text": "挖人：少一个人脉"
+		},
+		{
+			"id": "effect.blockade.remove_action",
+			"type": "hand_card_remove",
+			"params": {
+				"card_type": "action",
+				"count": 1
+			},
+			"when": "always",
+			"display_text": "封锁：少一张行动牌"
+		},
+		{
+			"id": "effect.mutiny.accept.attribute",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "安抚，声望 +1"
+		},
+		{
+			"id": "effect.proselytize.accept.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "得一条线索"
+		},
+		{
+			"id": "effect.proselytize.decline.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "data_sanctum",
+				"amount": -10
+			},
+			"when": "always",
+			"display_text": "教团污染 −10（自救）",
+			"notes": "MVP 映射：教团按数据圣所 data_sanctum 处理。"
+		},
+		{
+			"id": "effect.supply_cut.accept.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 2
+			},
+			"when": "always",
+			"display_text": "囤货，钱 +2"
+		},
+		{
+			"id": "effect.poaching.accept.contact",
+			"type": "contact",
+			"params": {
+				"card_id": "card.contact.placeholder",
+				"global_limit": 3
+			},
+			"when": "always",
+			"display_text": "得一张人脉卡"
+		},
+		{
+			"id": "effect.blockade.accept.dark_card",
+			"type": "dark_card",
+			"params": {},
+			"when": "always",
+			"display_text": "借机进场，得暗牌"
+		},
+		{
+			"id": "effect.bribery.accept.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "记下来，得线索"
+		},
+		{
+			"id": "effect.open_altar.accept.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "混进去，得线索"
+		},
+		{
+			"id": "effect.recruit_disciple.accept.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.jiulv.qing_chen",
+				"once_only": true
+			},
+			"when": "always",
+			"display_text": "挑一个，得人物卡",
+			"notes": "MVP 简化：人物占位卡代表人物卡。"
+		},
+		{
+			"id": "effect.interrogation.accept.attribute",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "递消息，声望 +1"
+		},
+		{
+			"id": "effect.seclusion.accept.dark_card",
+			"type": "dark_card",
+			"params": {},
+			"when": "always",
+			"display_text": "趁机进山，得暗牌"
+		},
+		{
+			"id": "effect.preaching.accept.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "混在人群里，得线索"
+		},
+		{
+			"id": "effect.prophecy.accept.dark_card",
+			"type": "dark_card",
+			"params": {},
+			"when": "always",
+			"display_text": "买下一条，得暗牌"
+		},
+		{
+			"id": "effect.donation.accept.attribute",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "捐一笔，声望 +1"
+		},
+		{
+			"id": "effect.trial.accept.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.jiulv.ming_jing",
+				"once_only": true
+			},
+			"when": "always",
+			"display_text": "救人，得人物卡",
+			"notes": "MVP 简化：人物占位卡代表人物卡。"
+		},
+		{
+			"id": "effect.miracle.accept.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "data_sanctum",
+				"amount": 10
+			},
+			"when": "always",
+			"display_text": "泼水，教团污染 +10",
+			"notes": "MVP 映射：教团按数据圣所 data_sanctum 处理。"
+		},
+		{
+			"id": "effect.miracle.decline.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "data_sanctum",
+				"amount": -10
+			},
+			"when": "always",
+			"display_text": "跟着跪，教团污染 −10",
+			"notes": "MVP 映射：教团按数据圣所 data_sanctum 处理。"
+		},
+		{
+			"id": "effect.withdrawal.accept.dark_card",
+			"type": "dark_card",
+			"params": {},
+			"when": "always",
+			"display_text": "摸进去，得暗牌"
+		},
+		{
+			"id": "effect.notice.accept.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "撕了，暴露 +5"
+		},
+		{
+			"id": "effect.registry_check.accept.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "递假籍，得线索"
+		},
+		{
+			"id": "effect.exam.accept.attribute",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 2
+			},
+			"when": "always",
+			"display_text": "报名，声望 +2"
+		},
+		{
+			"id": "effect.gate_seal.accept.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "提前送信，得线索"
+		},
+		{
+			"id": "effect.asthma.accept.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "卖药，钱 +3 声望 −1"
+		},
+		{
+			"id": "effect.asthma.accept.attribute",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": -1
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.tavern.listen.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "success",
+			"display_text": "得到一条线索"
+		},
+		{
+			"id": "effect.tavern.listen.false_info",
+			"type": "clue",
+			"params": {
+				"op": "false_info"
+			},
+			"when": "failure"
+		},
+		{
+			"id": "effect.tavern.talk.contact",
+			"type": "contact",
+			"params": {
+				"card_id": "card.contact.placeholder",
+				"global_limit": 3
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.brothel.inquire.stance",
+			"type": "faction_stance",
+			"params": {
+				"requires_faction": true
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.brothel.befriend.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.data_sanctum.bai_zao",
+				"once_only": true
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.escort.work.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 2
+			},
+			"when": "always",
+			"display_text": "钱 +2"
+		},
+		{
+			"id": "effect.escort.guard.success.reputation",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 1
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.escort.guard.success.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.escort.guard.failure.reputation",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": -1
+			},
+			"when": "failure"
+		},
+		{
+			"id": "effect.escort.guard.failure.physique",
+			"type": "attribute",
+			"params": {
+				"attribute": "physique",
+				"amount": -1
+			},
+			"when": "failure"
+		},
+		{
+			"id": "effect.yamen.bribe.success.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": -2
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.yamen.bribe.success.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": -3
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.yamen.bribe.failure.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 2
+			},
+			"when": "failure"
+		},
+		{
+			"id": "effect.study.read.intelligence",
+			"type": "attribute",
+			"params": {
+				"attribute": "intelligence",
+				"amount": 1
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.study.copy.dark_card",
+			"type": "dark_card",
+			"params": {
+				"to_vault": true
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.casino.bet.success.money",
+			"type": "money",
+			"params": {
+				"op": "multiply",
+				"factor": 2
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.casino.bet.failure.money",
+			"type": "money",
+			"params": {
+				"op": "multiply",
+				"factor": 0
+			},
+			"when": "failure"
+		},
+		{
+			"id": "effect.casino.cheat.success.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 4
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.casino.cheat.success.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 2
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.casino.cheat.failure.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": -2
+			},
+			"when": "failure"
+		},
+		{
+			"id": "effect.casino.cheat.failure.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 6
+			},
+			"when": "failure"
+		},
+		{
+			"id": "effect.black_market.trade.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": -2
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.black_market.trade.dark_card",
+			"type": "dark_card",
+			"params": {},
+			"when": "always"
+		},
+		{
+			"id": "effect.black_market.buy_info.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": -3
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.black_market.buy_info.dark_card",
+			"type": "dark_card",
+			"params": {},
+			"when": "always"
+		},
+		{
+			"id": "effect.yamen.submit.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "得到一条线索"
+		},
+		{
+			"id": "effect.black_market.consort.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": -3
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.black_market.consort.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.yiti.a_ling",
+				"once_only": true
+			},
+			"when": "always",
+			"display_text": "得人物卡"
+		},
+		{
+			"id": "effect.black_market.henchman.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": -2
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.black_market.henchman.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.yiti.lao_ya",
+				"once_only": true
+			},
+			"when": "always",
+			"display_text": "得人物卡"
+		},
+		{
+			"id": "effect.counterattack.reputation",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": -2
+			},
+			"when": "always",
+			"display_text": "未回击：声望 −2"
+		},
+		{
+			"id": "effect.counterattack.sanity",
+			"type": "sanity",
+			"params": {
+				"amount": -2
+			},
+			"when": "always",
+			"display_text": "未回击：理智 −2"
+		},
+		{
+			"id": "effect.hidden.return_to_mountain.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": 40
+			},
+			"when": "always",
+			"display_text": "山门内部倒戈，污染 +40"
+		},
+		{
+			"id": "effect.hidden.return_to_mountain.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 10
+			},
+			"when": "always",
+			"display_text": "暴露 +10"
+		},
+		{
+			"id": "effect.hidden.door_sealing_night.yiti",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 25
+			},
+			"when": "always",
+			"display_text": "义体坊污染 +25"
+		},
+		{
+			"id": "effect.hidden.door_sealing_night.jiulv",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": 25
+			},
+			"when": "always",
+			"display_text": "旧律山门污染 +25"
+		},
+		{
+			"id": "effect.hidden.door_sealing_night.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 10
+			},
+			"when": "always",
+			"display_text": "暴露 +10"
+		},
+		{
+			"id": "effect.hidden.cybernetic_backlash.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 100
+			},
+			"when": "always",
+			"display_text": "义体坊污染补满"
+		},
+		{
+			"id": "effect.hidden.divine_appearance.reputation",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "声望 +3"
+		},
+		{
+			"id": "effect.hidden.divine_appearance.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": -10
+			},
+			"when": "always",
+			"display_text": "暴露 −10"
+		},
+		{
+			"id": "effect.trouble.exposure_up",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "暴露 +5"
+		},
+		{
+			"id": "effect.trouble.sanity_down",
+			"type": "sanity",
+			"params": {
+				"amount": -1
+			},
+			"when": "always",
+			"display_text": "理智 −1"
+		},
+		{
+			"id": "effect.trouble.reputation_down",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": -1
+			},
+			"when": "always",
+			"display_text": "声望 −1"
+		},
+		{
+			"id": "effect.trouble.industry_raid.yiti",
+			"type": "industry_raid",
+			"params": {
+				"faction_id": "yiti"
+			},
+			"when": "always",
+			"display_text": "yiti 产业被抢"
+		},
+		{
+			"id": "effect.trouble.pollution.yiti",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "yiti 污染 +5"
+		},
+		{
+			"id": "effect.trouble.industry_raid.jiulv",
+			"type": "industry_raid",
+			"params": {
+				"faction_id": "jiulv"
+			},
+			"when": "always",
+			"display_text": "jiulv 产业被抢"
+		},
+		{
+			"id": "effect.trouble.pollution.jiulv",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "jiulv 污染 +5"
+		},
+		{
+			"id": "effect.trouble.industry_raid.data_sanctum",
+			"type": "industry_raid",
+			"params": {
+				"faction_id": "data_sanctum"
+			},
+			"when": "always",
+			"display_text": "data_sanctum 产业被抢"
+		},
+		{
+			"id": "effect.trouble.pollution.data_sanctum",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "data_sanctum",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "data_sanctum 污染 +5"
+		},
+		{
+			"id": "effect.trouble.industry_raid.nantianmen",
+			"type": "industry_raid",
+			"params": {
+				"faction_id": "nantianmen"
+			},
+			"when": "always",
+			"display_text": "nantianmen 产业被抢"
+		},
+		{
+			"id": "effect.trouble.pollution.nantianmen",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "nantianmen",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "nantianmen 污染 +5"
+		},
+		{
+			"id": "effect.casino.cheat.failure.close",
+			"type": "location_close",
+			"params": {
+				"location_id": "casino",
+				"months": 1
+			},
+			"when": "failure",
+			"display_text": "赌场关门一个月"
+		},
+		{
+			"id": "effect.face_up.recruit.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 5,
+				"amount_config": "faction_power_face_up_recruit_bonus"
+			},
+			"when": "always",
+			"display_text": "yiti 势 +5"
+		},
+		{
+			"id": "effect.face_up.contract.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 2
+			},
+			"when": "always",
+			"display_text": "钱 +2"
+		},
+		{
+			"id": "effect.face_up.cut_supply.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "yiti 污染 +5"
+		},
+		{
+			"id": "effect.face_up.bribe.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": -5
+			},
+			"when": "always",
+			"display_text": "暴露 -5"
+		},
+		{
+			"id": "effect.face_up.open_altar.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "jiulv 势 +5"
+		},
+		{
+			"id": "effect.face_up.recruit_disciple.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": 5,
+				"amount_config": "faction_power_face_up_recruit_bonus"
+			},
+			"when": "always",
+			"display_text": "jiulv 势 +5"
+		},
+		{
+			"id": "effect.face_up.purge.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": -10
+			},
+			"when": "always",
+			"display_text": "jiulv 污染 -10"
+		},
+		{
+			"id": "effect.face_up.ally.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "jiulv 势 +5"
+		},
+		{
+			"id": "effect.face_up.seclusion.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "jiulv",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "jiulv 势 +3"
+		},
+		{
+			"id": "effect.face_up.preach.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "data_sanctum",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "data_sanctum 势 +3"
+		},
+		{
+			"id": "effect.face_up.prophecy.exposure",
+			"type": "exposure",
+			"params": {
+				"amount": 5
+			},
+			"when": "always",
+			"display_text": "暴露 +5"
+		},
+		{
+			"id": "effect.face_up.donate.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "钱 +3"
+		},
+		{
+			"id": "effect.face_up.trial.pollution",
+			"type": "faction_pollution",
+			"params": {
+				"faction_id": "data_sanctum",
+				"amount": 10
+			},
+			"when": "always",
+			"display_text": "data_sanctum 污染 +10"
+		},
+		{
+			"id": "effect.face_up.retire.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "data_sanctum",
+				"amount": -5
+			},
+			"when": "always",
+			"display_text": "data_sanctum 势 -5"
+		},
+		{
+			"id": "effect.face_up.issue_license.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "nantianmen",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "nantianmen 势 +3"
+		},
+		{
+			"id": "effect.face_up.cut_cultivation.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "nantianmen",
+				"amount": -5
+			},
+			"when": "always",
+			"display_text": "nantianmen 势 -5"
+		},
+		{
+			"id": "effect.face_up.exam.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "nantianmen",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "nantianmen 势 +3"
+		},
+		{
+			"id": "effect.face_up.seal_gate.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "nantianmen",
+				"amount": 10
+			},
+			"when": "always",
+			"display_text": "nantianmen 势 +10"
+		},
+		{
+			"id": "effect.face_up.trade.money",
+			"type": "money",
+			"params": {
+				"op": "add",
+				"amount": 2
+			},
+			"when": "always",
+			"display_text": "钱 +2"
+		},
+		{
+			"id": "effect.trouble.sanity_down_2",
+			"type": "sanity",
+			"params": {
+				"amount": -2
+			},
+			"when": "always",
+			"display_text": "理智 −2"
+		},
+		{
+			"id": "effect.item.ancestral.reputation",
+			"type": "attribute",
+			"params": {
+				"attribute": "reputation",
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "祖传物：声望 +1"
+		},
+		{
+			"id": "effect.item.yiti.tool.power",
+			"type": "faction_power",
+			"params": {
+				"faction_id": "yiti",
+				"amount": 3
+			},
+			"when": "always",
+			"display_text": "义体坊工具：义体坊势 +3"
+		},
+		{
+			"id": "effect.item.jiulv.charm.sanity",
+			"type": "sanity",
+			"params": {
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "山门护符：理智 +1"
+		},
+		{
+			"id": "effect.item.data_sanctum.chip.clue",
+			"type": "clue",
+			"params": {
+				"amount": 1
+			},
+			"when": "always",
+			"display_text": "圣所芯片：线索 +1"
+		},
+		{
+			"id": "effect.brothel.inquire.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "success",
+			"display_text": "得到一条线索（下月揭示一个势力）"
+		},
+		{
+			"id": "effect.study.read.clue",
+			"type": "clue",
+			"params": {
+				"op": "add",
+				"amount": 1
+			},
+			"when": "success",
+			"display_text": "得到一条线索（下月揭示一个势力）"
+		},
+		{
+			"id": "effect.faction_intel.gather",
+			"type": "faction_intel",
+			"params": {},
+			"when": "always",
+			"display_text": "势力节点·打听：查看明牌、预告与立场"
+		},
+		{
+			"id": "effect.faction_personnel.assign",
+			"type": "faction_personnel",
+			"params": {},
+			"when": "always",
+			"display_text": "势力节点·人事：按三问判定派人入势力"
+		},
+		{
+			"id": "effect.yamen.file.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.jiulv.shou_zhuo",
+				"once_only": true
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.tavern.listen.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.data_sanctum.ting_feng",
+				"once_only": true
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.escort.guard.person",
+			"type": "person",
+			"params": {
+				"card_id": "card.person.data_sanctum.wu_ming",
+				"once_only": true
+			},
+			"when": "success"
+		},
+		{
+			"id": "effect.pill.calm.sanity",
+			"type": "sanity",
+			"params": {
+				"amount": 2
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.pill.marrow.body",
+			"type": "attribute",
+			"params": {
+				"attribute": "physique",
+				"amount": 1
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.pill.marrow.mind",
+			"type": "attribute",
+			"params": {
+				"attribute": "intelligence",
+				"amount": 1
+			},
+			"when": "always"
+		},
+		{
+			"id": "effect.pill.marrow.art",
+			"type": "attribute",
+			"params": {
+				"attribute": "immortal_art",
+				"amount": 1
+			},
+			"when": "always"
+		}
+	]
+}

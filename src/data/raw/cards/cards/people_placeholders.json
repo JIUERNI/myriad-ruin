@@ -1,0 +1,95 @@
+{
+	"kind": "cards",
+	"cards": [
+		{
+			"id": "card.person.placeholder",
+			"type": "person",
+			"title_key": "card.person.placeholder.title",
+			"text_key": "card.person.placeholder.text",
+			"art_key": "",
+			"subtype": "placeholder",
+			"tags": [
+				"placeholder"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "",
+			"type_profile": {"origin": "", "craft": "", "guarantor": "", "expires_month": -1},
+			"metadata": {
+				"placeholder": true,
+				"display_name": "待定人物",
+				"display_text": "占位人物卡；待策划正式人物内容替换。",
+				"attributes": {
+					"origin": "unknown",
+					"craft": 0,
+					"background": "unknown"
+				}
+			}
+		},
+		{
+			"id": "card.contact.placeholder",
+			"type": "contact",
+			"title_key": "card.contact.placeholder.title",
+			"text_key": "card.contact.placeholder.text",
+			"art_key": "",
+			"subtype": "placeholder",
+			"tags": [
+				"placeholder"
+			],
+			"allowed_target_kinds": [],
+			"allowed_target_refs": [],
+			"required_tags": [],
+			"slot_hint": "",
+			"action_card_cost": 0,
+			"action_slot_cost": 0,
+			"money_cost": 0,
+			"exposure_on_insert": 0,
+			"exposure_on_detonate": 0,
+			"exposure_on_discover": 0,
+			"exposure_on_resolve": 0,
+			"requirements": {},
+			"check_spec": {},
+			"effect_refs": [],
+			"trigger_refs": [],
+			"unique": false,
+			"per_month_limit": 0,
+			"limit_scope": "",
+			"global_limit": 0,
+			"hand_limit_group": "",
+			"acquisition_rules": [],
+			"face_up": true,
+			"reveal_rule": "",
+			"type_profile": {"origin": "", "craft": "", "guarantor": "", "expires_month": -1},
+			"metadata": {
+				"placeholder": true,
+				"display_name": "待定人脉",
+				"display_text": "占位人脉卡；待策划正式人脉内容替换。",
+				"attributes": {
+					"influence": 0,
+					"reliability": 0,
+					"access": 0
+				}
+			}
+		}
+	]
+}

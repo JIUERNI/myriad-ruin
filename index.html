@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>繁生千相 · Myriad Ruin</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #121213;
+        color: #d9d2c5;
+        font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+      }
+      #fs-boot-error {
+        display: none;
+        max-width: 680px;
+        margin: 10vh auto;
+        padding: 24px 28px;
+        border: 1px solid #a63b2a;
+        background: #19191b;
+        line-height: 1.7;
+      }
+      #fs-boot-error pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: #0d0d0e;
+        padding: 12px;
+        border: 1px solid rgba(217, 210, 197, 0.24);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="fs-boot-error" role="alert">
+      <h2 style="margin:0 0 8px;color:#d4a96a;">页面未能正常启动 / Failed to Launch</h2>
+      <p style="margin:0 0 12px;">
+        若您是从压缩包内直接双击打开 index.html，请先将整个压缩包完整解压到同一文件夹（保持 js/、css/、fonts/ 同级存在）再打开。<br />
+        If you opened index.html inside an archive preview, please extract the full zip folder first before opening.
+      </p>
+      <pre id="fs-boot-error-detail"></pre>
+    </div>
+    <noscript>
+      <div style="max-width:680px;margin:10vh auto;padding:24px;border:1px solid #a63b2a;background:#19191b;">
+        请启用浏览器的 JavaScript 后重新打开本页面。/ Please enable JavaScript to play Myriad Ruin.
+      </div>
+    </noscript>
+    <script>
+      (function () {
+        function showBootError(msg) {
+          var box = document.getElementById('fs-boot-error');
+          var detail = document.getElementById('fs-boot-error-detail');
+          var root = document.getElementById('root');
+          if (root && root.childNodes.length > 0) return;
+          if (detail && !detail.textContent) detail.textContent = msg;
+          if (box) box.style.display = 'block';
+        }
+        window.addEventListener('error', function (ev) {
+          var target = ev && ev.target;
+          if (target && target.tagName === 'SCRIPT') {
+            showBootError('Script load failed: ' + (target.getAttribute('src') || 'app.js'));
+            return;
+          }
+          var msg = ev && ev.error && ev.error.stack ? ev.error.stack : (ev && ev.message ? ev.message : 'Unknown startup error');
+          showBootError(String(msg));
+        }, true);
+        window.addEventListener('unhandledrejection', function (ev) {
+          var reason = ev && ev.reason;
+          var msg = reason && reason.stack ? reason.stack : String(reason || 'Unhandled rejection');
+          showBootError(msg);
+        });
+        window.addEventListener('load', function () {
+          var root = document.getElementById('root');
+          if (!root || root.childNodes.length === 0) {
+            showBootError('Root element remained empty after document load (check missing ./js/app.js or blocked script execution).');
+          }
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

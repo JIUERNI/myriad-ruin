@@ -1,0 +1,105 @@
+{
+	"kind": "targets",
+	"targets": [
+		{
+			"id": "target.faction_deck.yiti",
+			"kind": "faction_deck",
+			"label_key": "target.faction_deck.yiti.label",
+			"owner_id": "faction.yiti",
+			"sub_id": "",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"dark"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_draw",
+			"visibility": {
+				"visible": true
+			}
+		},
+		{
+			"id": "target.faction_deck.jiulv",
+			"kind": "faction_deck",
+			"label_key": "target.faction_deck.jiulv.label",
+			"owner_id": "faction.jiulv",
+			"sub_id": "",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"dark"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_draw",
+			"visibility": {
+				"visible": true
+			}
+		},
+		{
+			"id": "target.faction_deck.data_sanctum",
+			"kind": "faction_deck",
+			"label_key": "target.faction_deck.data_sanctum.label",
+			"owner_id": "faction.data_sanctum",
+			"sub_id": "",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"dark"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_draw",
+			"visibility": {
+				"visible": true
+			}
+		},
+		{
+			"id": "target.faction_deck.nantianmen",
+			"kind": "faction_deck",
+			"label_key": "target.faction_deck.nantianmen.label",
+			"owner_id": "faction.nantianmen",
+			"sub_id": "",
+			"capacity": 1,
+			"accepts": {
+				"card_types": [
+					"dark"
+				],
+				"tags": [],
+				"card_ids": []
+			},
+			"requirements": {},
+			"cost_policy": {
+				"uses_action_budget": false,
+				"requires_action_card": false,
+				"money_cost": 0
+			},
+			"resolution_timing": "on_draw",
+			"visibility": {
+				"visible": true
+			}
+		}
+	]
+}

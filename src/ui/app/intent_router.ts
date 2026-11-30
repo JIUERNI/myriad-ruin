@@ -681,7 +681,8 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
           ? evaluateTutorialStepAdvance(router.tutorialStepIndex, { kind: 'dark_inserted' })
           : null;
       ctx.setRouter({
-        currentPage: pending.returnPage,
+        // 植入成功后回到势力页，而不是留在空的暗牌页
+        currentPage: res.ok ? 'FactionDetail' : pending.returnPage,
         confirmPending: null,
         ...(nextDarkTut !== null ? { tutorialStepIndex: nextDarkTut } : {}),
       });

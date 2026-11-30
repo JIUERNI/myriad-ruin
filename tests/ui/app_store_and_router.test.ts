@@ -138,14 +138,13 @@ describe('ui/app store, page_controller, and intent_router E2E flow', () => {
     expect(useGameStore.getState().router.currentPage).toBe('ConfirmPanel');
     store.dispatch({ type: 'confirm_submit' });
     st = useGameStore.getState();
-    expect(st.router.currentPage).toBe('DarkInsert');
+    // 植入成功后回到势力页（2026-11-30 改）
+    expect(st.router.currentPage).toBe('FactionDetail');
     expect(st.animQueue.some((e) => e.type === 'dark_inserted')).toBe(true);
     expect(st.views.factions.yiti?.dark_inserts_this_month).toBe(1);
     st.drainAnimEvents();
 
-    // 5. ESC navigation & pause menu
-    useGameStore.getState().handleEscape();
-    expect(useGameStore.getState().router.currentPage).toBe('FactionDetail');
+    // 5. ESC navigation & pause menu（植入后已在势力页）
     useGameStore.getState().handleEscape();
     expect(useGameStore.getState().router.currentPage).toBe('GameMap');
     useGameStore.getState().handleEscape();

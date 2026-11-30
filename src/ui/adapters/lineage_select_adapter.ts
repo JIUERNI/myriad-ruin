@@ -1,5 +1,5 @@
 import { gameData } from '../../data';
-import { t } from '../../i18n';
+import { t, td } from '../../i18n';
 import type { LineageEntryDTO, LineageSelectViewDTO } from '../screens/types';
 import { asRecord, asRecordArray, toNum, toStr, translateFactionName } from './shared';
 
@@ -63,8 +63,8 @@ export function adaptLineageSelect(input: AdaptLineageSelectInput): LineageSelec
         prestige: toNum(attrs.reputation, toNum(attrs.prestige, 0)),
       },
       openingText: toStr(entry.opening_text),
-      traitText: toStr(entry.trait_text),
-      drawbackText: toStr(entry.drawback_text),
+      traitText: td(toStr(entry.trait_text)),
+      drawbackText: td(toStr(entry.drawback_text)),
     };
   });
 

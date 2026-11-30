@@ -480,7 +480,7 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
     case 'open_person': {
       const factionId = intent.factionId || router.selectedFactionId;
       if (!isFactionUnlocked(session, factionId)) {
-        ctx.pushToast('该势力尚未察觉其存在（需通过城内打听揭示）', 'danger');
+        ctx.pushToast(t('该势力尚未察觉其存在（需通过城内打听揭示）'), 'danger');
         return;
       }
       ctx.setRouter({
@@ -502,7 +502,7 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
     case 'open_dark_insert': {
       const factionId = intent.factionId || router.selectedFactionId;
       if (!isFactionUnlocked(session, factionId)) {
-        ctx.pushToast('该势力尚未察觉其存在（需通过城内打听揭示）', 'danger');
+        ctx.pushToast(t('该势力尚未察觉其存在（需通过城内打听揭示）'), 'danger');
         return;
       }
       const factionView = session.view(ViewRequest.FACTION, { factionId });
@@ -1156,7 +1156,7 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
 
     case 'tutorial_prompt_skip': {
       ctx.setRouter({ tutorialPromptOpen: false, tutorialActive: false });
-      ctx.pushToast('指引已跳过，随时可在暂停菜单重看');
+      ctx.pushToast(t('指引已跳过，随时可在暂停菜单重看'));
       return;
     }
 

@@ -383,7 +383,12 @@ export function translateBranchName(branchId: string, fallback = ''): string {
 export function translateEndingName(endingId: string, fallback = ''): string {
   if (endingId) {
     const def = gameData.endingsById.get(endingId);
-    if (def) return def.outcome_name || def.title;
+    if (def) {
+      // outcome_name 可能是代码 token（account_cleared），优先用可读标题
+      const name = def.outcome_name || '';
+      if (name.length > 0 && !looksLikeCodeToken(name)) return name;
+      if (def.title) return def.title;
+    }
     if (hasTranslationKey(endingId)) return t(endingId);
   }
   if (fallback && !looksLikeCodeToken(fallback)) return fallback;

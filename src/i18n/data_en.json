@@ -577,5 +577,11 @@
   "放进去，就结算了": "Placed Means Resolved",
   "点开酒馆，把行动牌拖到「听书」框里。放进去立刻开检定（智力 2，你有 3，必过），没有单独的「提交」按钮——落下就是落子。": "Open the tavern and drag an action card into the Listening frame. Dropping it starts the check immediately (Intellect 2; you have 3 — a guaranteed pass). There is no separate Submit button — placing is the commit.",
   "看清算结果：CHECK // 智力": "Read the Check: CHECK // Intellect",
-  "结算条会显示检定属性和成算百分比。成功拿线索与人物，失败拿假情报。这一格算完，就回舆图结束本月。": "The settle bar shows the attribute and the odds. Success yields a clue and a person; failure yields false intelligence. Once this slot settles, return to the map and end the month."
+  "结算条会显示检定属性和成算百分比。成功拿线索与人物，失败拿假情报。这一格算完，就回舆图结束本月。": "The settle bar shows the attribute and the odds. Success yields a clue and a person; failure yields false intelligence. Once this slot settles, return to the map and end the month.",
+  "被抹除": "Erased",
+  "剪灭本体": "The Entity Cut",
+  "试炼通过": "Trial Passed",
+  "账已抹平": "Accounts Settled",
+  "退休": "Retirement",
+  "代行者死亡": "Proxy Dead"
 }

@@ -47,7 +47,7 @@ describe('data schemas and gameData', () => {
     expect(gameData.ranks).toHaveLength(12);
     expect(gameData.branches).toHaveLength(33);
     expect(gameData.factionDecksById.get('yiti')?.initial_entries).toHaveLength(10);
-    expect(gameData.firstRunTutorial.steps).toHaveLength(27);
+    expect(gameData.firstRunTutorial.steps).toHaveLength(10);
   });
 });
 

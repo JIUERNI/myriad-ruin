@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { t } from '../../i18n';
-import { CompassBackdrop, Icon } from '../art';
+import { CompassBackdrop, Icon, locationArtUrl } from '../art';
 import { FretFrame, Seal } from '../components';
 import type { MapFactionSummaryDTO, MapLocationSummaryDTO, UiIntent } from './types';
 
@@ -119,10 +119,20 @@ export const MapWorld: React.FC<MapWorldProps> = ({
             )}
           </span>
 
-          {/* 46px 巨大压暗宋体主字 */}
-          <span className="fs-mw-loc-glyph" aria-hidden="true">
-            {glyph}
-          </span>
+          {/* 地点线稿插画（缺图时退回宋体主字） */}
+          {locationArtUrl(loc.locationId) ? (
+            <img
+              className="fs-mw-loc-art"
+              src={locationArtUrl(loc.locationId)!}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+            />
+          ) : (
+            <span className="fs-mw-loc-glyph" aria-hidden="true">
+              {glyph}
+            </span>
+          )}
 
           {/* 底部居中完整地点名（18px 宋体） */}
           <span className="fs-mw-loc-name">{loc.label}</span>

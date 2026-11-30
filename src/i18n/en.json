@@ -2130,5 +2130,19 @@
   "需先派驻该人物，才能读到他的本子": "Assign this person first to read their file.",
   "派驻后可读本子": "Assign this person to read their file.",
   "需青段": "Green tier required",
-  "需青段以上方可登记大比": "You must reach the Green tier to register for the tournament."
+  "需青段以上方可登记大比": "You must reach the Green tier to register for the tournament.",
+  "本能": "Instinct",
+  "要看看怎么玩吗": "Want a quick walkthrough?",
+  "带我走一遍": "Walk me through it",
+  "直接开始": "Just start",
+  "十步，大约两分钟：先认界面，再动手放第一张牌。随时可以跳过，暂停菜单里能重看。": "Ten steps, about two minutes: learn the screen, then place your first card. You can skip anytime and replay it from the pause menu.",
+  "指引已跳过，随时可在暂停菜单重看": "Tutorial skipped — you can replay it from the pause menu.",
+  "要不要我教你": "Shall I Teach You?",
+  "我自己来": "I'll Manage",
+  "让他教": "Teach Me",
+  "你没有手，得借他的。": "You have no hands. You have to borrow his.",
+  "十步，两分钟。先教你认这一屏，再教你落下第一张牌。学不会也没关系——跳过之后，我会在暂停菜单里等你。": "Ten steps, two minutes. First you'll learn to read this screen, then to place your first card. Forget it if you like — I'll be waiting in the pause menu.",
+  "器物不占行动牌：暂停菜单 →「道具」里点使用": "Items don't cost action cards — use them in Pause → Items.",
+  "道具 · 器物在此使用": "Items · Use Relics Here",
+  "器物随时可用，不占行动牌；用完即弃，效果立刻结算。": "Relics can be used any time, cost no action cards, and are consumed immediately."
 }

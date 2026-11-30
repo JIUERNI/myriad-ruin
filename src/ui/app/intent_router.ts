@@ -249,6 +249,7 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
       confirmPending: null,
       pauseOpen: false,
       tutorialActive: false,
+      tutorialPromptOpen: !loadSettings().tutorialDismissed,
       openingPhase: 'prelude',
       openingPage: 0,
       pendingLineageId: '',
@@ -465,7 +466,11 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
         ctx.pushToast(t('该势力尚未察觉其存在（需通过城内打听揭示）'), 'danger');
         return;
       }
+      const nextFacTut = router.tutorialActive
+        ? evaluateTutorialStepAdvance(router.tutorialStepIndex, { kind: 'faction_open' })
+        : null;
       ctx.setRouter({
+        ...(nextFacTut !== null ? { tutorialStepIndex: nextFacTut } : {}),
         currentPage: 'FactionDetail',
         selectedFactionId: intent.factionId,
       });
@@ -671,9 +676,14 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
         persistCurrentRun(session);
         ctx.pushToast(t('暗牌已植入势力牌堆'));
       }
+      const nextDarkTut =
+        res.ok && router.tutorialActive
+          ? evaluateTutorialStepAdvance(router.tutorialStepIndex, { kind: 'dark_inserted' })
+          : null;
       ctx.setRouter({
         currentPage: pending.returnPage,
         confirmPending: null,
+        ...(nextDarkTut !== null ? { tutorialStepIndex: nextDarkTut } : {}),
       });
       return;
     }
@@ -1058,7 +1068,20 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
         return;
       }
       persistCurrentRun(session);
-      ctx.setRouter({ currentPage: 'GameMap' });
+      const monthNow = session.view(ViewRequest.MONTH);
+      const monthNum =
+        monthNow instanceof MonthView ? Number(monthNow.toViewData().month ?? 0) : 0;
+      const nextMonthTut =
+        router.tutorialActive && monthNum > 0
+          ? evaluateTutorialStepAdvance(router.tutorialStepIndex, {
+              kind: 'month_at_least',
+              value: monthNum,
+            })
+          : null;
+      ctx.setRouter({
+        currentPage: 'GameMap',
+        ...(nextMonthTut !== null ? { tutorialStepIndex: nextMonthTut } : {}),
+      });
       return;
     }
 
@@ -1122,6 +1145,17 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
 
     case 'skip_pressed': {
       ctx.setRouter({ tutorialActive: false });
+      return;
+    }
+
+    case 'tutorial_prompt_accept': {
+      ctx.setRouter({ tutorialPromptOpen: false, tutorialActive: true, tutorialStepIndex: 0 });
+      return;
+    }
+
+    case 'tutorial_prompt_skip': {
+      ctx.setRouter({ tutorialPromptOpen: false, tutorialActive: false });
+      ctx.pushToast('指引已跳过，随时可在暂停菜单重看');
       return;
     }
 

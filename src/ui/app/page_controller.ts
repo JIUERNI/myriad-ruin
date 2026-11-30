@@ -56,6 +56,8 @@ export interface PageRouterState {
   pauseOpen: boolean;
   tutorialActive: boolean;
   tutorialStepIndex: number;
+  /** 开局是否弹出「要不要新手指引」 */
+  tutorialPromptOpen: boolean;
   lastNotice: string;
 }
 
@@ -83,6 +85,7 @@ export function createInitialRouterState(): PageRouterState {
     pauseOpen: false,
     tutorialActive: false,
     tutorialStepIndex: 0,
+    tutorialPromptOpen: false,
     lastNotice: '',
   };
 }
@@ -173,7 +176,10 @@ export function evaluateTutorialStepAdvance(
     | { kind: 'manual' }
     | { kind: 'page'; page: PageId }
     | { kind: 'location_open'; locationId: string }
-    | { kind: 'location_slot_occupied'; locationId: string; slotIndex: number },
+    | { kind: 'location_slot_occupied'; locationId: string; slotIndex: number }
+    | { kind: 'faction_open' }
+    | { kind: 'dark_inserted' }
+    | { kind: 'month_at_least'; value: number },
 ): number | null {
   const steps = gameData.firstRunTutorial.steps;
   const step = steps[stepIndex];
@@ -201,6 +207,15 @@ export function evaluateTutorialStepAdvance(
     adv.slot_index === trigger.slotIndex
   ) {
     return stepIndex + 1;
+  }
+  if (adv.type === 'faction_open' && trigger.kind === 'faction_open') {
+    return stepIndex + 1;
+  }
+  if (adv.type === 'dark_inserted' && trigger.kind === 'dark_inserted') {
+    return stepIndex + 1;
+  }
+  if (adv.type === 'month_at_least' && trigger.kind === 'month_at_least') {
+    return (adv.value ?? 0) <= trigger.value ? stepIndex + 1 : null;
   }
   return null;
 }

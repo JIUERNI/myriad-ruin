@@ -228,7 +228,7 @@ describe('UI adapters & platform bridge', () => {
     }
 
     const tutDto = adaptTutorialOverlay({ stepIndex: 0 });
-    expect(tutDto.totalSteps).toBe(27);
+    expect(tutDto.totalSteps).toBe(10);
     expect(tutDto.stepIndex).toBe(1);
   });
 

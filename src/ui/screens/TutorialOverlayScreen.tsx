@@ -23,18 +23,32 @@ export const TutorialOverlayScreen: React.FC<TutorialOverlayScreenProps> = ({
   hideBackdrop = false,
 }) => {
   const { leftPct, topPct, widthPct, heightPct } = view.spotlight;
+  const hasTarget = widthPct > 0 && heightPct > 0;
   const rightPct = leftPct + widthPct;
   const bottomPct = topPct + heightPct;
 
-  const bubbleStyle: React.CSSProperties =
-    view.bubblePlacement === 'top'
-      ? {
-          left: `${Math.min(Math.max(leftPct + widthPct * 0.5 - 12, 2), 64)}%`,
-          top: `${Math.max(topPct - 28, 4)}%`,
-        }
+  /** 气泡与目标之间的指向箭头：气泡在下方则箭头朝上，反之朝下 */
+  const arrowBelowTarget = view.bubblePlacement !== 'top';
+  const arrowStyle: React.CSSProperties = {
+    left: `${Math.min(Math.max(leftPct + widthPct * 0.5, 4), 96)}%`,
+    top: arrowBelowTarget ? `${bottomPct - 1.2}%` : `${topPct - 3.2}%`,
+  };
+
+  const bubbleStyle: React.CSSProperties = !hasTarget
+    ? { left: '33%', top: '58%' }
+    : view.bubblePlacement === 'top'
+      ? (() => {
+          // 目标在上：气泡优先放右侧，放不下再放左侧，避免压住目标
+          const rightSide = leftPct + widthPct + 2;
+          const left = rightSide <= 62 ? rightSide : Math.max(leftPct - 30, 2);
+          return {
+            left: `${left}%`,
+            top: `${Math.min(Math.max(topPct - 48, 2), 44)}%`,
+          };
+        })()
       : {
           left: `${Math.min(Math.max(leftPct, 2), 64)}%`,
-          top: `${Math.min(bottomPct + 3, 66)}%`,
+          top: `${Math.min(bottomPct + 2, 54)}%`,
         };
 
   const overlayContent = (
@@ -49,6 +63,31 @@ export const TutorialOverlayScreen: React.FC<TutorialOverlayScreenProps> = ({
       <div className="fs-tut-scrim" style={{ left: 0, top: `${bottomPct}%`, width: '100%', height: `${100 - bottomPct}%` }} />
       <div className="fs-tut-scrim" style={{ left: 0, top: `${topPct}%`, width: `${leftPct}%`, height: `${heightPct}%` }} />
       <div className="fs-tut-scrim" style={{ left: `${rightPct}%`, top: `${topPct}%`, width: `${100 - rightPct}%`, height: `${heightPct}%` }} />
+
+      {/* 呼吸光圈（目标外沿） */}
+      {hasTarget ? (
+      <div
+        className="fs-tut-ring"
+        style={{
+          left: `${leftPct}%`,
+          top: `${topPct}%`,
+          width: `${widthPct}%`,
+          height: `${heightPct}%`,
+        }}
+        aria-hidden="true"
+      />
+      ) : null}
+
+      {/* 指向目标的箭头 */}
+      {hasTarget ? (
+      <div
+        className={`fs-tut-arrow${arrowBelowTarget ? ' fs-tut-arrow--up' : ' fs-tut-arrow--down'}`}
+        style={arrowStyle}
+        aria-hidden="true"
+      >
+        {arrowBelowTarget ? '▲' : '▼'}
+      </div>
+      ) : null}
 
       {/* 高亮朱红聚焦框 */}
       <div
@@ -110,9 +149,21 @@ export const TutorialOverlayScreen: React.FC<TutorialOverlayScreenProps> = ({
             </>
           }
         >
+          {view.voiceText ? (
+            <p className="fs-tut-voice">
+              <span className="fs-tut-voice__tag">{t('本能')}</span>
+              {td(view.voiceText)}
+            </p>
+          ) : null}
           <p style={{ fontSize: '0.86rem', lineHeight: 1.72, color: 'var(--fs-ink)' }}>
             {td(view.detailText)}
           </p>
+          {view.whyText ? (
+            <details className="fs-tut-why">
+              <summary>{t('为什么')}</summary>
+              <p>{td(view.whyText)}</p>
+            </details>
+          ) : null}
         </PaperScrollModal>
       </div>
     </div>

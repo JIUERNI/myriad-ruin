@@ -18,6 +18,9 @@ export const ItemsScreen: React.FC<{
       <span>{t('道具')}</span>
     </aside>
     <div className="fs-items-list">
+      <p className="fs-items-hint">
+        {t('器物随时可用，不占行动牌；用完即弃，效果立刻结算。')}
+      </p>
       {items.length === 0 ? (
         <div className="fs-items-empty">{t('手里还没有可用的道具。')}</div>
       ) : (

@@ -38,6 +38,7 @@ export const TutorialStepSchema = z.object({
   blocking: z.boolean(),
   advance: TutorialAdvanceSchema,
   coach_after: z.boolean().optional(),
+  voice: z.string().optional(),
 });
 export type TutorialStep = z.infer<typeof TutorialStepSchema>;
 

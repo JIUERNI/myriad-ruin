@@ -35,6 +35,7 @@ import {
   SaveLoadScreen,
   EndingScreen,
   MonthEventScreen,
+  TutorialPrompt,
   MonthReportScreen,
   PauseMenuScreen,
   PersonScreen,
@@ -116,6 +117,23 @@ export const App: React.FC = () => {
       if (id.length > 0 && !seenPersonsRef.current.has(id)) {
         seenPersonsRef.current.add(id);
         pushToast(`有人来了：${name}`);
+      }
+    }
+  }, [views.hand, pushToast]);
+
+  // 拿到器物：提示一次「去哪用」（2026-11-30）
+  const seenItemsRef = React.useRef<Set<string>>(new Set());
+  const itemHintShownRef = React.useRef(false);
+  useEffect(() => {
+    const items = (views.hand ?? []).filter((c) => String(c.type ?? '') === 'item');
+    for (const item of items) {
+      const id = String(item.instance_id ?? '');
+      if (id.length > 0 && !seenItemsRef.current.has(id)) {
+        seenItemsRef.current.add(id);
+        if (!itemHintShownRef.current) {
+          itemHintShownRef.current = true;
+          pushToast('器物不占行动牌：暂停菜单 →「道具」里点使用');
+        }
       }
     }
   }, [views.hand, pushToast]);
@@ -352,8 +370,9 @@ export const App: React.FC = () => {
     () =>
       adaptTutorialOverlay({
         stepIndex: router.tutorialStepIndex,
+        page: router.currentPage,
       }),
-    [router.tutorialStepIndex],
+    [router.tutorialStepIndex, router.currentPage],
   );
 
   const renderPage = () => {
@@ -371,7 +390,12 @@ export const App: React.FC = () => {
       case 'LineageSelect':
         return <LineageSelectScreen view={lineageSelectDto} onIntent={dispatch} />;
       case 'GameMap':
-        return <GameMapScreen view={mapDto} onIntent={dispatch} />;
+        return (
+          <>
+            <GameMapScreen view={mapDto} onIntent={dispatch} />
+            {router.tutorialPromptOpen ? <TutorialPrompt onIntent={dispatch} /> : null}
+          </>
+        );
       case 'LocationDetail':
         return (
           <LocationDetailScreen
@@ -446,7 +470,7 @@ export const App: React.FC = () => {
           </div>
         ) : null}
 
-        {router.tutorialActive ? (
+        {router.tutorialActive && tutorialDto.visible !== false ? (
           <TutorialOverlayScreen
             view={tutorialDto}
             onIntent={dispatch}
@@ -454,11 +478,13 @@ export const App: React.FC = () => {
           />
         ) : null}
 
-        <AnimationDirector
-          events={animQueue}
-          onDrained={drainAnimEvents}
-          onLockChange={setInputLocked}
-        />
+        {router.tutorialPromptOpen ? null : (
+          <AnimationDirector
+            events={animQueue}
+            onDrained={drainAnimEvents}
+            onLockChange={setInputLocked}
+          />
+        )}
 
         <ToastStack items={toasts} onDismiss={dismissToast} />
 

@@ -94,7 +94,7 @@ export const PauseMenuScreen: React.FC<ScreenProps<PauseMenuViewDTO>> = ({ view,
           className="fs-fret-btn"
           onClick={() => onIntent({ type: 'open_items' })}
         >
-          <span className="fs-fret-btn__inner">{t('道具')}</span>
+          <span className="fs-fret-btn__inner">{t('道具 · 器物在此使用')}</span>
         </FretFrame>
 
         <FretFrame

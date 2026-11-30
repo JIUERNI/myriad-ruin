@@ -20,3 +20,4 @@ export { MonthEventScreen } from './MonthEventScreen';
 export { MonthReportScreen } from './MonthReportScreen';
 export { PauseMenuScreen } from './PauseMenuScreen';
 export { TutorialOverlayScreen, type TutorialOverlayScreenProps } from './TutorialOverlayScreen';
+export { TutorialPrompt } from './TutorialPrompt';

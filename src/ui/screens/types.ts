@@ -80,6 +80,8 @@ export type UiIntent =
   | { type: 'continue_pressed' }
   | { type: 'skip_pressed' }
   | { type: 'tutorial_dismiss' }
+  | { type: 'tutorial_prompt_accept' }
+  | { type: 'tutorial_prompt_skip' }
   | { type: 'retry_pressed' }
   | { type: 'return_pressed' };
 
@@ -430,6 +432,12 @@ export interface TutorialOverlayViewDTO {
   title: string;
   coachLine: string;
   detailText: string;
+  /** 折叠的「为什么」 */
+  whyText?: string;
+  /** 每步一句「本能」旁白 */
+  voiceText?: string;
+  /** 当前页面是否该显示教程气泡 */
+  visible?: boolean;
   /** Spotlight box in % of 1600x900 viewport */
   spotlight: { leftPct: number; topPct: number; widthPct: number; heightPct: number };
   bubblePlacement: 'bottom' | 'top' | 'left' | 'right';

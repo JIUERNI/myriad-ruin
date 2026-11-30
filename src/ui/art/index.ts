@@ -51,3 +51,4 @@ export {
   paintUnfinishedSilhouette,
   type PortraitVariant,
 } from './portrait';
+export { LOCATION_ART, locationArtUrl } from './locations';

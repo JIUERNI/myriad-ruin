@@ -60,7 +60,7 @@ export const GameMapScreen: React.FC<ScreenProps<MapViewDTO>> = ({ view, onInten
           <Seal text={`第${view.month}`} size="xs" />
           <span className="fs-gm-topbar__month">{t('第 %d 月', view.month)}</span>
           {view.monthlyObjective ? (
-            <span className="fs-gm-objective-trigger" title={view.monthlyObjective}>
+            <span className="fs-gm-objective-trigger" role="note" aria-label={view.monthlyObjective}>
               {t('本月笺')}
               <span className="fs-gm-objective-popover">{view.monthlyObjective}</span>
             </span>

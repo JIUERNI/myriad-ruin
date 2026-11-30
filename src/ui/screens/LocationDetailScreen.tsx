@@ -124,7 +124,7 @@ export const LocationDetailScreen: React.FC<ScreenProps<LocationDetailViewDTO>> 
                   : slot.occupiedBy
                     ? {
                         title: slot.occupiedBy,
-                        description: `${slot.label} · {t('本月已落子')}`,
+                        description: `${slot.label} · ${t('本月已落子')}`,
                         effectText: slot.rewardText,
                         badge: t('已置入'),
                         cardType: 'action' as const,

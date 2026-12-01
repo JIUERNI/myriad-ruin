@@ -56,14 +56,41 @@
           if (detail && !detail.textContent) detail.textContent = msg;
           if (box) box.style.display = 'block';
         }
+        // 若游戏随后成功挂载，把误报的面板收起来
+        (function () {
+          var tries = 0;
+          var timer = window.setInterval(function () {
+            tries += 1;
+            var root = document.getElementById('root');
+            var box = document.getElementById('fs-boot-error');
+            if (root && root.childNodes.length > 0 && box) {
+              box.style.display = 'none';
+              window.clearInterval(timer);
+            }
+            if (tries > 20) window.clearInterval(timer);
+          }, 500);
+        })();
+        // 资源类错误（字体/图片/音频）不致命：延迟 4 秒，只有在根节点仍为空时才报错
+        function showLater(msg) {
+          window.setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childNodes.length > 0) return;
+            showBootError(msg);
+          }, 4000);
+        }
         window.addEventListener('error', function (ev) {
           var target = ev && ev.target;
           if (target && target.tagName === 'SCRIPT') {
             showBootError('Script load failed: ' + (target.getAttribute('src') || 'app.js'));
             return;
           }
+          if (target && target !== window && target.tagName) {
+            var url = target.currentSrc || target.src || target.href || '';
+            showLater('Resource failed to load: ' + target.tagName + ' ' + url);
+            return;
+          }
           var msg = ev && ev.error && ev.error.stack ? ev.error.stack : (ev && ev.message ? ev.message : 'Unknown startup error');
-          showBootError(String(msg));
+          showLater(String(msg));
         }, true);
         window.addEventListener('unhandledrejection', function (ev) {
           var reason = ev && ev.reason;

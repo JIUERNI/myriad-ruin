@@ -1423,13 +1423,19 @@
   position: fixed;
   inset: 0;
   background: var(--fs-void-deep);
-  display: grid;
-  place-items: center;
+  /* 用 flex 而不是 grid：子项比容器大时 grid 轨道会被撑到 1600px，
+     place-items: center 反而失效；画布本身绝对居中，见下 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .fs-stage-canvas {
-  position: relative;
+  /* 绝对居中：无论视口比 1600×900 大还是小，画布中心始终等于容器中心 */
+  position: absolute;
+  left: 50%;
+  top: 50%;
   flex-shrink: 0;
   transform-origin: center center;
   background: var(--fs-void);

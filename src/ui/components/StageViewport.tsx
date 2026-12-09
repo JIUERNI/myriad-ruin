@@ -45,7 +45,7 @@ export const StageViewport: React.FC<StageViewportProps> = ({ children, classNam
         style={{
           width: STAGE_LOGICAL_WIDTH,
           height: STAGE_LOGICAL_HEIGHT,
-          transform: `scale(${scale})`,
+          transform: `translate(-50%, -50%) scale(${scale})`,
         }}
       >
         {children}

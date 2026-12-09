@@ -28,6 +28,14 @@ const Num: React.FC<{ value: number }> = ({ value }) => {
  * - 底部低姿态停泊手牌扇（悬停抬升展平，保持二阶弹簧拖拽落子）
  */
 export const GameMapScreen: React.FC<ScreenProps<MapViewDTO>> = ({ view, onIntent }) => {
+  const [firstTipOpen, setFirstTipOpen] = React.useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('myriad.ruin.firstTip.seen') !== '1';
+    } catch {
+      return true;
+    }
+  });
+
   const [selectedCardId, setSelectedCardId] = useState<string | null>(
     view.hand[0]?.instanceId ?? null,
   );
@@ -62,7 +70,12 @@ export const GameMapScreen: React.FC<ScreenProps<MapViewDTO>> = ({ view, onInten
           {view.monthlyObjective ? (
             <span className="fs-gm-objective-trigger" role="note" aria-label={view.monthlyObjective}>
               {t('本月笺')}
-              <span className="fs-gm-objective-popover">{view.monthlyObjective}</span>
+              <span className="fs-gm-objective-popover">
+                <span className="fs-gm-objective-popover__main">{view.monthlyObjective}</span>
+                <span className="fs-gm-objective-popover__sub">
+                  {t('总目标：升到黑阶 → 攒够 110 分（暗牌 10 / 人物 5 / 道具 5）→ 发动非攻；或带证据申请退休。')}
+                </span>
+              </span>
             </span>
           ) : null}
           <span className="fs-gm-topbar__pipe" aria-hidden="true" />
@@ -125,7 +138,34 @@ export const GameMapScreen: React.FC<ScreenProps<MapViewDTO>> = ({ view, onInten
           </button>
         </div>
       </header>
+      <div className="fs-gm-topnotes">
+        {view.monthlyObjective ? (
+          <div className="fs-gm-objective-line" role="note">
+            <span className="fs-gm-objective-line__label">{t('本月目标')}：</span>
+            {view.monthlyObjective}
+          </div>
+        ) : null}
+      </div>
 
+      {firstTipOpen ? (
+          <div className="fs-gm-firsttip" role="note">
+            <span>{t('行动牌 = 本月能做几件事（每月补满）；暗牌 = 存着，最后发动非攻用。')}</span>
+            <button
+              type="button"
+              className="fs-gm-firsttip__btn"
+              onClick={() => {
+                setFirstTipOpen(false);
+                try {
+                  window.localStorage.setItem('myriad.ruin.firstTip.seen', '1');
+                } catch {
+                  /* 隐私模式忽略 */
+                }
+              }}
+            >
+              {t('知道了')}
+            </button>
+          </div>
+        ) : null}
       {/* 古舆罗盘 + 4+3 地点牌 + 结束本月 + 左下竖简牍 + 右下南天门与朱印 */}
       <MapWorld
         month={view.month}

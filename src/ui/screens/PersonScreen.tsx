@@ -52,6 +52,9 @@ export const PersonScreen: React.FC<ScreenProps<PersonDetailViewDTO>> = ({ view,
       {/* 左：名册 */}
       <aside className="fs-person-ledger__list" aria-label={t('人物')}>
         <ul>
+          {view.roster.length === 0 ? (
+            <li className="fs-person-empty">{t('还没拿到任何人物卡——先靠线索让势力现形，再打听人。')}</li>
+          ) : null}
           {view.roster.map((p) => {
             const active = p.id === view.personId;
             return (

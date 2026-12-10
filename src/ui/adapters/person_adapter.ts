@@ -78,7 +78,7 @@ export function adaptPersonDetail(input: AdaptPersonDetailInput): PersonDetailVi
     maxStage: 3,
     pathIndex,
     paths,
-    roster: buildFullRoster(),
+    roster: buildOwnedRoster(faction, hand),
     portraitCardId: personId,
     sealChar: rawName.slice(0, 1),
     canAdvance: faction.can_advance_person_quest === true && Math.min(stage, 3) < 3,
@@ -86,14 +86,34 @@ export function adaptPersonDetail(input: AdaptPersonDetailInput): PersonDetailVi
   };
 }
 
-/** 人物录：全部人物卡，按势力前缀排序（yiti / jiulv / data_sanctum / nantianmen） */
-function buildFullRoster(): PersonnelEntryDTO[] {
+/**
+ * 人物录：只收录「已获得」的人 ——
+ * 手里有他的卡，或他已经派驻在某势力（person_quest_progress 里有记录）。
+ * 没拿到的人不显示，避免玩家以为可以直接推进。
+ */
+function buildOwnedRoster(
+  faction: Record<string, unknown>,
+  hand: Record<string, unknown>[],
+): PersonnelEntryDTO[] {
+  const owned = new Set<string>();
+  for (const raw of hand) {
+    const defId = toStr(raw.definition_id, toStr(raw.id));
+    if (gameData.cardsById.get(defId)?.type === 'person') {
+      owned.add(defId);
+    }
+  }
+  for (const p of asRecordArray(faction.person_quest_progress)) {
+    const id = toStr(p.person_id);
+    if (id.length > 0) owned.add(id);
+  }
+
   const order = ['yiti', 'jiulv', 'data_sanctum', 'nantianmen'];
   const entries: PersonnelEntryDTO[] = [];
   for (const factionId of order) {
     for (const [cardId, def] of gameData.cardsById) {
       if (def.type !== 'person') continue;
       if (!cardId.includes(`.${factionId}.`)) continue;
+      if (!owned.has(cardId)) continue;
       const metaObj = asRecord(def.metadata);
       const profile = asRecord(def.type_profile);
       const rawName = toStr(metaObj.display_name, t('派驻人物'));

@@ -52,6 +52,8 @@ export interface FactionStaticMeta {
   nameKey: string;
   anonymousKey: string;
   subtitleKey: string;
+  /** 这一家是什么、能做什么（给不熟设定的玩家） */
+  blurbKey: string;
   corner: 'tl' | 'tr' | 'bl' | 'br';
 }
 
@@ -61,6 +63,7 @@ export const FACTION_META_MAP: Record<string, FactionStaticMeta> = {
     nameKey: '义体坊',
     anonymousKey: '未解锁势力',
     subtitleKey: '铜骨机关 · 体魄见长',
+    blurbKey: '把身体换成零件的地方。谁都能进，进去的人会欠钱。',
     corner: 'tl',
   },
   jiulv: {
@@ -68,6 +71,7 @@ export const FACTION_META_MAP: Record<string, FactionStaticMeta> = {
     nameKey: '旧律山门',
     anonymousKey: '未解锁势力',
     subtitleKey: '刑名法度 · 智力声望',
+    blurbKey: '管规矩的那一家，规矩是他们定的。',
     corner: 'tr',
   },
   data_sanctum: {
@@ -75,6 +79,7 @@ export const FACTION_META_MAP: Record<string, FactionStaticMeta> = {
     nameKey: '数据圣所',
     anonymousKey: '未解锁势力',
     subtitleKey: '秘录星算 · 仙术线索',
+    blurbKey: '收记忆、卖档案。城里每个人的过去都在他们的架子上。',
     corner: 'bl',
   },
   nantianmen: {
@@ -82,6 +87,7 @@ export const FACTION_META_MAP: Record<string, FactionStaticMeta> = {
     nameKey: '南天门',
     anonymousKey: '未解锁势力',
     subtitleKey: '城垣枢要 · 终局所在',
+    blurbKey: '第四家，在城北。它不打仗，只等别人打完。',
     corner: 'br',
   },
 };
@@ -777,6 +783,18 @@ export function formatPublicEvent(ev: Record<string, unknown>): {
           `${factionName} collapse affected: ${targets.join(', ') || 'nearby factions'}.`,
         ),
         danger: true,
+      };
+    }
+    case 'faction_flaw_collected': {
+      const factionId = toStr(ev.faction_id);
+      const meta = FACTION_META_MAP[factionId as keyof typeof FACTION_META_MAP];
+      const who = meta ? t(meta.nameKey) : factionId;
+      const text = toStr(ev.flaw_text);
+      const count = toNum(ev.count, 0);
+      const total = toNum(ev.total, 3);
+      return {
+        tag: bi('破绽', 'Flaw'),
+        text: bi(`【${who}】${text}（${count}/${total}）`, `[${who}] ${text} (${count}/${total})`),
       };
     }
     case 'month_report_ready':

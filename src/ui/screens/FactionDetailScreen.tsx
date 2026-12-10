@@ -70,6 +70,7 @@ export const FactionDetailScreen: React.FC<ScreenProps<FactionDetailViewDTO>> = 
                 {view.rankName}
               </span>
             </h1>
+            {view.blurb ? <div className="fs-fac-blurb">{view.blurb}</div> : null}
           </div>
         </div>
         <div className="fs-page-topbar__right">
@@ -81,6 +82,10 @@ export const FactionDetailScreen: React.FC<ScreenProps<FactionDetailViewDTO>> = 
           </Button>
         </div>
       </header>
+
+      <div className="fs-fac-guide" role="note">
+        {t('先读明牌（它这个月做了什么）→ 再看预告（不管它会怎样）→ 破绽攒满 3 条让它现形；暗牌第 4 月起才能塞。')}
+      </div>
 
       {/* 主双栏布局（锁定 1600×900 内不溢出） */}
       <div className="fs-fac-body">

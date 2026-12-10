@@ -13,6 +13,7 @@ import { FactionAftermathService } from "../faction/faction_aftermath_service";
 import { FactionStanceService } from "../faction/faction_stance_service";
 import { RankService } from "../rank/rank_service";
 import { StageService } from "../stage/stage_service";
+import { FlawService } from "../vision/flaw_service";
 import { VisionService } from "../vision/vision_service";
 import { MonthFlowSupport } from "./month_flow_support";
 
@@ -203,6 +204,7 @@ export class MonthStartService extends MonthFlowSupport {
     }
 
     const eventStart = this._runState.eventLog.size();
+    this._grantMonthlyFlaw(factionIds);
     const pendingEffectResult = this._consumeDueFaceUpEffects(
       this._runState,
       this._runState.month,
@@ -391,5 +393,19 @@ export class MonthStartService extends MonthFlowSupport {
       }
       delete this._runState.flags[flagKey];
     }
+  }
+
+  /** 每个月的开头，白送一条破绽：三家轮转，凑满三条该势力就会现形。 */
+  private _grantMonthlyFlaw(factionIds: string[]): void {
+    if (this._runState === null || !this._runState.vision) return;
+    const open = factionIds.filter((id) => {
+      if (!FlawService.hasFaction(id)) return false;
+      return !this._runState!.vision!.hasAllFlaws(id);
+    });
+    if (open.length === 0) return;
+    const index = Math.max(0, this._runState.month - 1) % open.length;
+    const factionId = open[index]!;
+    const result = new FlawService(this._runState).collect(factionId);
+    if (result && result.ok === false) return;
   }
 }

@@ -3243,3 +3243,28 @@ html[data-locale='en'] .fs-person-entry__name {
   border-left: 2px solid rgba(166, 59, 42, 0.5);
   background: rgba(255, 255, 255, 0.04);
 }
+
+/* 地点页：非行动牌被拦下的提示 */
+.fs-loc-blocked {
+  margin-left: 12px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  color: #f0e6d6;
+  background: rgba(166, 59, 42, 0.9);
+  border: 1px solid rgba(240, 230, 214, 0.4);
+}
+
+/* 势力页一行导读（2026-12-10） */
+.fs-fac-guide {
+  position: absolute;
+  top: 84px;
+  left: 40px;
+  right: 40px;
+  z-index: 20;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: rgba(var(--fs-silk-rgb), 0.82);
+  background: rgba(16, 16, 18, 0.72);
+  border-left: 2px solid rgba(var(--fs-vermilion-rgb), 0.7);
+}

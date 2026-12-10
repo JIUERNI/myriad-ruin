@@ -656,7 +656,13 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
           card_instance_id: pending.payload.cardInstanceId,
         });
         if (!res.ok) {
-          ctx.pushToast(formatCommandError(res, '明牌干预失败'), 'danger');
+          if (res.code === CardErrorCodes.TARGET_NOT_FOUND) {
+            ctx.pushToast(t('它这个月还没翻出明牌——先用「维持视野」看它要做什么'), 'danger');
+          } else if (res.code === CardErrorCodes.TARGET_LOCKED) {
+            ctx.pushToast(t('这张明牌已经干预过了'), 'danger');
+          } else {
+            ctx.pushToast(formatCommandError(res, '明牌干预失败'), 'danger');
+          }
         } else {
           persistCurrentRun(session);
           ctx.pushToast(t('明牌干预已锁定'));

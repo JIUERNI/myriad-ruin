@@ -2235,5 +2235,7 @@
   "花行动牌，给已派驻的人加属性": "Spend an action card to raise an assigned person's attributes",
   "让一个人替你挡一次落子，每月一次": "One person takes a placement for you; once per month",
   "用一张行动牌，锁住它这月要做的事；代价是该牌的槽位与钱": "Spend one action card to lock what it does this month; it costs that card's slot and money.",
-  "用一张行动牌，锁住它这月要做的事（消耗该牌的槽位与钱）": "Spend one action card to lock what it does this month (costs that card's slot and money)."
+  "用一张行动牌，锁住它这月要做的事（消耗该牌的槽位与钱）": "Spend one action card to lock what it does this month (costs that card's slot and money).",
+  "它这个月还没翻出明牌——先用「维持视野」看它要做什么": "It has not turned up a face-up card this month yet — use Maintain Vision first.",
+  "这张明牌已经干预过了": "This face-up card has already been intervened."
 }

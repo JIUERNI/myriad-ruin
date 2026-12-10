@@ -37,7 +37,7 @@ export const FactionDetailScreen: React.FC<ScreenProps<FactionDetailViewDTO>> = 
   const canTournament = view.rankTierId !== 'white';
 
   const actionCards = view.hand.filter((c) => c.cardType === 'action');
-  const firstActionCard = actionCards[0] ?? view.hand[0] ?? null;
+  const firstActionCard = actionCards[0] ?? null;
   const factionSealText = FACTION_SEAL_CHARS[view.factionId] ?? '势';
 
   const currentSection =
@@ -383,6 +383,10 @@ export const FactionDetailScreen: React.FC<ScreenProps<FactionDetailViewDTO>> = 
                     }
                   }}
                 />
+
+                <div className="fs-fac-slot-panel__note">
+                  {t('用一张行动牌，锁住它这月要做的事（消耗该牌的槽位与钱）')}
+                </div>
 
                 <Button
                   variant="paper"

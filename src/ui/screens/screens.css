@@ -3311,3 +3311,13 @@ html[data-locale='en'] .fs-person-entry__name {
   white-space: normal;
   color: rgba(var(--fs-silk-rgb), 0.6);
 }
+
+/* 明牌干预：一行说明 */
+.fs-fac-slot-panel__note {
+  margin: 8px 0 2px;
+  max-width: 180px;
+  text-align: center;
+  font-size: 0.66rem;
+  line-height: 1.45;
+  color: rgba(var(--fs-silk-rgb), 0.66);
+}

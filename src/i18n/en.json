@@ -2233,5 +2233,7 @@
   "1 条线索 → 2 钱，缺钱时应急": "1 clue → 2 money; emergency cash",
   "烧掉一张手牌，换一次术法：借命 / 换脸": "Burn a card in hand for one spell: Borrow Life / Face Shift",
   "花行动牌，给已派驻的人加属性": "Spend an action card to raise an assigned person's attributes",
-  "让一个人替你挡一次落子，每月一次": "One person takes a placement for you; once per month"
+  "让一个人替你挡一次落子，每月一次": "One person takes a placement for you; once per month",
+  "用一张行动牌，锁住它这月要做的事；代价是该牌的槽位与钱": "Spend one action card to lock what it does this month; it costs that card's slot and money.",
+  "用一张行动牌，锁住它这月要做的事（消耗该牌的槽位与钱）": "Spend one action card to lock what it does this month (costs that card's slot and money)."
 }

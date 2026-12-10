@@ -1,3 +1,4 @@
+import { gameData } from '../../data';
 import { t, td } from '../../i18n';
 import type { MonthEventOptionDTO, MonthEventViewDTO } from '../screens/types';
 import {
@@ -29,6 +30,28 @@ function translateEventCategory(category: string): string {
   }
 }
 
+
+function effectTexts(ids: unknown): string[] {
+  if (!Array.isArray(ids)) return [];
+  const out: string[] = [];
+  for (const raw of ids) {
+    const id = toStr(raw);
+    if (id.length === 0) continue;
+    const text = gameData.effectsById.get(id)?.display_text;
+    if (text && text.length > 0) out.push(td(text));
+  }
+  return out;
+}
+
+function costTextOf(cost: Record<string, unknown>): string {
+  const parts: string[] = [];
+  const money = toNum(cost.money, 0);
+  if (money > 0) parts.push(t('%d 钱', money));
+  const hand = toNum(cost.hand_cards, 0);
+  if (hand > 0) parts.push(t('%d 张手牌', hand));
+  return parts.join(' + ');
+}
+
 export function adaptMonthEvent(input: AdaptMonthEventInput): MonthEventViewDTO {
   const { month, map } = input;
   const monthNum = toNum(month.month, 1);
@@ -45,6 +68,11 @@ export function adaptMonthEvent(input: AdaptMonthEventInput): MonthEventViewDTO 
   const displayText = td(toStr(current.display_text, t('当前没有待响应的月末事件')));
   const attrCheck = asRecord(current.attribute_check);
   const rawResponses = asRecordArray(current.responses);
+  const acceptCost = asRecord(current.accept_cost);
+  const acceptEffects = effectTexts(current.accept_effects);
+  const declineEffects = effectTexts(current.decline_effects);
+  const darkEffects = effectTexts(current.dark_override_effects);
+  const acceptCostText = costTextOf(acceptCost);
 
   const options: MonthEventOptionDTO[] = rawResponses.slice(0, 4).map((resp) => {
     const id = toStr(resp.response_id, 'decline');
@@ -59,10 +87,15 @@ export function adaptMonthEvent(input: AdaptMonthEventInput): MonthEventViewDTO 
       return {
         id,
         label: td(toStr(resp.label, bi(`凭${attrLabel}应对`, `Use ${attrLabel}`))),
-        desc: bi(
-          `按「${attrLabel}」与难度 ${difficulty} 执行检定。`,
-          `Check ${attrLabel} against difficulty ${difficulty}.`,
-        ),
+        desc: `${bi(`检定「${attrLabel}」难度 ${difficulty}`, `Check ${attrLabel} vs ${difficulty}`)}\n${
+          acceptCostText.length > 0 ? `${bi('成功（付', 'Success (pay ')}${acceptCostText}）：` : bi('成功：', 'Success: ')
+        }${acceptEffects.length > 0 ? acceptEffects.join('、') : bi('按条件结算', 'resolved by condition')}\n${bi(
+          '失败：',
+          'Failure: ',
+        )}${declineEffects.length > 0 ? declineEffects.join('、') : bi('无事', 'nothing else')} · ${bi(
+          `${attrLabel} -1`,
+          `${attrLabel} -1`,
+        )}`,
         kind: 'check',
         attrName: attrLabel,
         attrValue,
@@ -75,15 +108,35 @@ export function adaptMonthEvent(input: AdaptMonthEventInput): MonthEventViewDTO 
     const kind: MonthEventOptionDTO['kind'] =
       id === 'accept' ? 'accept' : id === 'dark_override' ? 'dark' : 'reject';
 
+    const labelText = td(toStr(resp.label, id));
+    const joined = (texts: string[], fallback: string) =>
+      texts.length > 0 ? texts.join('、') : fallback;
+    // 结果与标题重复时不再重复一遍
+    const resultLine = (texts: string[], fallback: string) => {
+      const text = joined(texts, fallback);
+      if (text === labelText) return bi('按该条所述结算', 'resolved as stated');
+      return text;
+    };
+
+    const desc =
+      kind === 'dark'
+        ? `${bi('消耗 1 张暗牌 · 暴露 +30', 'Spend 1 dark card · Exposure +30')}\n${bi(
+            '结果：',
+            'Result: ',
+          )}${resultLine(darkEffects.length > 0 ? darkEffects : acceptEffects, bi('压住事态', 'Event suppressed'))}`
+        : kind === 'accept'
+          ? `${
+              acceptCostText.length > 0 ? `${bi('代价：', 'Cost: ')}${acceptCostText}\n` : ''
+            }${bi('结果：', 'Result: ')}${resultLine(acceptEffects, bi('按条件结算', 'resolved by condition'))}`
+          : `${bi('拒绝这次：', 'Decline: ')}${joined(
+              declineEffects,
+              bi('不付代价，事态搁置', 'no cost, the event is left hanging'),
+            )}`;
+
     return {
       id,
       label: td(toStr(resp.label, id)),
-      desc:
-        kind === 'dark'
-          ? bi('牺牲一张手牌暗牌直接压下事态。', 'Spend a dark card in hand to suppress this event.')
-          : kind === 'accept'
-            ? bi('依条件承受代价并取得对应后果。', 'Pay the cost and accept the outcome.')
-            : bi('拒绝妥协并承担推拒后的局势变化。', 'Decline and bear the fallout.'),
+      desc,
       kind,
       tag:
         kind === 'accept'

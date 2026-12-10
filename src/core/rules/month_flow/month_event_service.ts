@@ -457,6 +457,10 @@ export class MonthEventService extends MonthFlowSupport {
         category: String(definition.category ?? ""),
         display_text: String(definition.display_text ?? ""),
         accept_cost: deepClone(asDict(definition.accept_cost)),
+        // 三类应对的效果 id：让界面能写清「结果是什么」（2026-12-11）
+        accept_effects: deepClone(definition.accept_effects ?? []),
+        decline_effects: deepClone(definition.decline_effects ?? []),
+        dark_override_effects: deepClone(definition.dark_override_effects ?? []),
         attribute_check: attributeCheck,
         pending_index: result.length,
         pending_total: pendingTotal,

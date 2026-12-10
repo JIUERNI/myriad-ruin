@@ -491,11 +491,31 @@ export const FactionDetailScreen: React.FC<ScreenProps<FactionDetailViewDTO>> = 
         </div>
 
         <div className="fs-fac-extra-actions">
-          <Button onClick={() => onIntent({ type: 'buy_pill' })}>{t('买养神丹')}</Button>
-          <Button onClick={() => onIntent({ type: 'spend_clue', mode: 'money' })}>{t('用线索换钱')}</Button>
-          <Button onClick={() => setDrawer('cast')}>{t('炼牌成术')}</Button>
-          <Button onClick={() => setDrawer('train')}>{t('训练人物')}</Button>
-          <Button onClick={() => setDrawer('sub')}>{t('人物替身')}</Button>
+          <ActionNote
+            label={t('买养神丹')}
+            note={t('5 钱 → 一颗丹进手牌，随时用，回理智')}
+            onClick={() => onIntent({ type: 'buy_pill' })}
+          />
+          <ActionNote
+            label={t('用线索换钱')}
+            note={t('1 条线索 → 2 钱，缺钱时应急')}
+            onClick={() => onIntent({ type: 'spend_clue', mode: 'money' })}
+          />
+          <ActionNote
+            label={t('炼牌成术')}
+            note={t('烧掉一张手牌，换一次术法：借命 / 换脸')}
+            onClick={() => setDrawer('cast')}
+          />
+          <ActionNote
+            label={t('训练人物')}
+            note={t('花行动牌，给已派驻的人加属性')}
+            onClick={() => setDrawer('train')}
+          />
+          <ActionNote
+            label={t('人物替身')}
+            note={t('让一个人替你挡一次落子，每月一次')}
+            onClick={() => setDrawer('sub')}
+          />
         </div>
 
         {drawer ? (
@@ -619,3 +639,15 @@ export const FactionDetailScreen: React.FC<ScreenProps<FactionDetailViewDTO>> = 
     </div>
   );
 };
+
+/** 底部小动作：按钮 + 一句「这是干什么的」 */
+const ActionNote: React.FC<{ label: string; note: string; onClick: () => void }> = ({
+  label,
+  note,
+  onClick,
+}) => (
+  <button type="button" className="fs-fac-actionnote" onClick={onClick}>
+    <span className="fs-fac-actionnote__label">{label}</span>
+    <span className="fs-fac-actionnote__note">{note}</span>
+  </button>
+);

@@ -636,6 +636,30 @@ export function adaptCard(raw: Record<string, unknown>, factionOverride?: CardAr
           ? toStr(raw.effect_text)
           : profileZh;
 
+  // 器物：卡面必须写清「这个是干什么的」（2026-12-11）
+  let itemEffectText = '';
+  if (cardType === 'item') {
+    const def = gameData.cardsById.get(definitionId);
+    const defProfile = (def?.type_profile ?? {}) as Record<string, unknown>;
+    const ids = [
+      ...((defProfile.use_effects as string[] | undefined) ?? []),
+      ...(((def as unknown as { effect_refs?: string[] })?.effect_refs) ?? []),
+    ];
+    const lines = ids
+      .map((id) => gameData.effectsById.get(id)?.display_text ?? '')
+      .filter((x) => x.length > 0)
+      // effect display_text 自带「器物名：」前缀，去掉避免重复
+      .map((x) => (x.includes('：') ? x.split('：').slice(1).join('：') : x));
+    const isPill = subtype === 'pill';
+    if (lines.length > 0) {
+      itemEffectText = isPill
+        ? `${t('道具界面使用')}：${lines.join(' · ')}`
+        : `${t('使用')}：${lines.join(' · ')}`;
+    } else {
+      itemEffectText = t('非攻筹码：计 5 分，不消耗');
+    }
+  }
+
   const title = resolveTextKey(
     titleKey,
     displayName || (definitionId ? translateCardName(definitionId) : t('未知卡牌')),
@@ -671,7 +695,12 @@ export function adaptCard(raw: Record<string, unknown>, factionOverride?: CardAr
     definitionId,
     title,
     description,
-    effectText: effectText.length > 0 ? t(effectText) : undefined,
+    effectText:
+      itemEffectText.length > 0
+        ? itemEffectText
+        : effectText.length > 0
+          ? t(effectText)
+          : undefined,
     badge: cardTypeBadge(cardType, subtype),
     cardType,
     subtype: subtype.length > 0 ? subtype : undefined,

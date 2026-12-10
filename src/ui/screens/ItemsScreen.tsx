@@ -6,6 +6,8 @@ export interface ItemEntryDTO {
   title: string;
   description: string;
   effectText?: string;
+  /** 是否真的能「使用」（信物只能计分） */
+  usable?: boolean;
 }
 
 /** 道具：竖排可用道具，点「使用」直接结算。 */
@@ -19,7 +21,17 @@ export const ItemsScreen: React.FC<{
     </aside>
     <div className="fs-items-list">
       <p className="fs-items-hint">
-        {t('器物随时可用，不占行动牌；用完即弃，效果立刻结算。')}
+        {t('可用器物：点「使用」立刻结算，不占行动牌。')}
+        <br />
+        {t('所有器物在发动「非攻」时每件计 5 分——攒着也算数。')}
+        {items.length > 0 ? (
+          <>
+            <br />
+            <strong>
+              {t('当前手牌：%d 件 = %d 分', items.length, items.length * 5)}
+            </strong>
+          </>
+        ) : null}
       </p>
       {items.length === 0 ? (
         <div className="fs-items-empty">{t('手里还没有可用的道具。')}</div>
@@ -34,9 +46,14 @@ export const ItemsScreen: React.FC<{
             <button
               type="button"
               className="fs-items-use"
-              onClick={() => onIntent({ type: 'use_item', itemId: item.instanceId })}
+              disabled={item.usable === false}
+              title={item.usable === false ? t('这件只能计分，不能使用') : undefined}
+              onClick={() => {
+                if (item.usable === false) return;
+                onIntent({ type: 'use_item', itemId: item.instanceId });
+              }}
             >
-              {t('使用')}
+              {item.usable === false ? t('计分') : t('使用')}
             </button>
           </div>
         ))

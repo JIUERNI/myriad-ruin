@@ -8,6 +8,7 @@ import {
   adaptDarkInsert,
   adaptFactionDetail,
   adaptLineageSelect,
+  adaptCard,
   adaptLocationDetail,
   adaptMainMenu,
   adaptMapView,
@@ -43,6 +44,7 @@ import {
 } from '../screens';
 import { useGameStore } from './store';
 import { listSaveSlots } from '../../platform/save';
+import { t } from '../../i18n';
 import type { SaveSlotRow } from '../screens';
 
 function useLocaleAttr(locale: string): void {
@@ -132,7 +134,9 @@ export const App: React.FC = () => {
         seenItemsRef.current.add(id);
         if (!itemHintShownRef.current) {
           itemHintShownRef.current = true;
-          pushToast('器物不占行动牌：暂停菜单 →「道具」里点使用');
+          pushToast(
+            '器物不是消耗品：发动「非攻」时每件计 5 分；能用的在暂停 →「道具」里点使用',
+          );
         }
       }
     }
@@ -243,7 +247,7 @@ export const App: React.FC = () => {
     const totalPages = Math.max(1, Math.ceil(lines.length / perPage));
     const page = Math.min(router.openingPage, totalPages - 1);
     return {
-      lines: lines.slice(page * perPage, page * perPage + perPage),
+      lines: lines.slice(page * perPage, page * perPage + perPage).map((line) => t(line)),
       page,
       totalPages,
     };
@@ -263,12 +267,18 @@ export const App: React.FC = () => {
     () =>
       views.hand
         .filter((raw) => String(raw.type ?? '') === 'item')
-        .map((raw) => ({
-          instanceId: String(raw.instance_id ?? raw.id ?? ''),
-          title: String(raw.display_name ?? raw.title ?? ''),
-          description: String(raw.display_text ?? ''),
-          effectText: String(raw.effect_text ?? ''),
-        })),
+        .map((raw) => {
+          const card = adaptCard(raw);
+          return {
+            instanceId: card.instanceId,
+            title: card.title,
+            description: card.description,
+            effectText: card.effectText ?? '',
+            usable:
+              (card.effectText ?? '').startsWith('使用：') ||
+              (card.effectText ?? '').startsWith('道具界面使用：'),
+          };
+        }),
     [views.hand],
   );
 

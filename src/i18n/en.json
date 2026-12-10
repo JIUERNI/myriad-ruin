@@ -2237,5 +2237,13 @@
   "用一张行动牌，锁住它这月要做的事；代价是该牌的槽位与钱": "Spend one action card to lock what it does this month; it costs that card's slot and money.",
   "用一张行动牌，锁住它这月要做的事（消耗该牌的槽位与钱）": "Spend one action card to lock what it does this month (costs that card's slot and money).",
   "它这个月还没翻出明牌——先用「维持视野」看它要做什么": "It has not turned up a face-up card this month yet — use Maintain Vision first.",
-  "这张明牌已经干预过了": "This face-up card has already been intervened."
+  "这张明牌已经干预过了": "This face-up card has already been intervened.",
+  "可用器物：点「使用」立刻结算，不占行动牌。": "Usable items: press Use for an instant effect; they cost no action card.",
+  "所有器物在发动「非攻」时每件计 5 分——攒着也算数。": "Every item also scores 5 points when you declare Non-Aggression — hoarding counts.",
+  "当前手牌：%d 件 = %d 分": "In hand: %d item(s) = %d points",
+  "器物不是消耗品：发动「非攻」时每件计 5 分；能用的在暂停 →「道具」里点使用": "Items are not consumables: each scores 5 points when you declare Non-Aggression. Usable ones live under Pause → Items.",
+  "道具界面使用": "Use from Items",
+  "非攻筹码：计 5 分，不消耗": "Non-Aggression chip: 5 points, not consumed",
+  "这件只能计分，不能使用": "This one only scores; it cannot be used.",
+  "计分": "Score"
 }

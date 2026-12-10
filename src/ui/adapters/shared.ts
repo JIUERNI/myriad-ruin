@@ -849,6 +849,16 @@ export function formatPublicEvent(ev: Record<string, unknown>): {
         ),
       };
     }
+    case 'rank_branches_evaluated': {
+      const count = toNum(ev.count, 0);
+      if (count <= 0) {
+        return { tag: bi('支线', 'Branch'), text: bi('本月无支线结案。', 'No branches closed this month.') };
+      }
+      return {
+        tag: bi('支线', 'Branch'),
+        text: bi(`本月阶位支线结案 ${count} 条，器物已入手。`, `${count} rank branch(es) closed this month; items added to hand.`),
+      };
+    }
     case 'hand_card_added': {
       const reasonText = translateReason(toStr(ev.reason, 'reward'));
       return {

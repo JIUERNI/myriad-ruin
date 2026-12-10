@@ -12,6 +12,8 @@ import { CardErrorCodes } from "../error_codes";
 
 export class RankService {
   static readonly MAX_TIER_INDEX = 3;
+  /** 每月自动结案的阶位支线上限 */
+  static readonly MAX_AUTO_BRANCHES_PER_MONTH = 2;
 
   private _state: RunState | null;
   private _content: ContentDB | null;
@@ -35,6 +37,10 @@ export class RankService {
       }
       const verdict = new ConditionEvaluator(this._state).matches(branch.condition);
       if (!verdict.ok) {
+        continue;
+      }
+      // 每月最多结 2 条自动支线，避免到某个月一次性把 9 件器物全塞进手牌
+      if (completed.length >= RankService.MAX_AUTO_BRANCHES_PER_MONTH) {
         continue;
       }
       this._completeBranch(branch);

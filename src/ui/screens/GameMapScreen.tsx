@@ -149,7 +149,7 @@ export const GameMapScreen: React.FC<ScreenProps<MapViewDTO>> = ({ view, onInten
 
       {firstTipOpen ? (
           <div className="fs-gm-firsttip" role="note">
-            <span>{t('行动牌 = 本月能做几件事（每月补满）；暗牌 = 存着，最后发动非攻用。')}</span>
+            <span>{t('行动牌 = 本月能做几件事；暗牌 = 存着，最后掀桌用。')}</span>
             <button
               type="button"
               className="fs-gm-firsttip__btn"

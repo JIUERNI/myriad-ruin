@@ -5,6 +5,19 @@
 	"title": "第一次修正",
 	"steps": [
 		{
+			"id": "tour_goal",
+			"chapter": "序章 · 校准",
+			"title": "你要毁掉这座城",
+			"body": "但你没有手——只能借一个人的手。每月，你只有三张牌。",
+			"why": "",
+			"targets": [],
+			"blocking": true,
+			"advance": {
+				"type": "manual"
+			},
+			"voice": "你只记得自己是来做什么的。"
+		},
+		{
 			"id": "tour_hud",
 			"chapter": "导览 · 顶栏",
 			"title": "这一行是你全部的家底",
@@ -120,8 +133,8 @@
 		{
 			"id": "do_faction",
 			"chapter": "第二月 · 势力",
-			"title": "线索到了，点开那个势力",
-			"body": "地图上多出一个能开的势力。里面有一张「明牌」，写着它这个月做了什么；「预告」写着不管它下个月会怎样。",
+			"title": "线索攒够 3 条，势力才会现形",
+			"body": "地图上会多出能开的势力：凑满 3 条破绽，它才现形。现形后读明牌与预告，再考虑往它牌堆里塞暗牌。",
 			"why": "",
 			"targets": [
 				"WorldFaction:auto/OpenFaction",

@@ -45,7 +45,16 @@ export const LocationDetailScreen: React.FC<ScreenProps<LocationDetailViewDTO>> 
     [view.hand],
   );
 
+  const [blockedCardHint, setBlockedCardHint] = React.useState(false);
+
   const stageAndSubmit = (slotIndex: number, cardId: string) => {
+    // 唯一入口：地点槽只收行动牌。人物/器物/暗牌一律拦下（点击与拖拽都走这里）
+    const picked = view.hand.find((c) => c.instanceId === cardId);
+    if (picked && picked.cardType !== 'action') {
+      setBlockedCardHint(true);
+      window.setTimeout(() => setBlockedCardHint(false), 2600);
+      return;
+    }
     setStagedSlot((prev) => ({ ...prev, [slotIndex]: cardId }));
     onIntent({
       type: 'request_location_confirm',
@@ -78,7 +87,7 @@ export const LocationDetailScreen: React.FC<ScreenProps<LocationDetailViewDTO>> 
               letterSpacing: '0.06em',
             }}
           >
-            {view.subtitle}
+            {t(view.subtitle)}
           </span>
           <Button variant="small" onClick={() => onIntent({ type: 'navigate', page: 'GameMap' })}>
             {t('返回舆图')}
@@ -92,6 +101,9 @@ export const LocationDetailScreen: React.FC<ScreenProps<LocationDetailViewDTO>> 
           <div className="fs-loc-slots-inner">
             <div className="fs-fac-section-head">
               <span className="fs-fac-section-title">{t('地点落子牌位')}</span>
+              {blockedCardHint ? (
+                <span className="fs-loc-blocked">{t('这个槽只收行动牌——人物卡去势力页派驻')}</span>
+              ) : null}
               <span className="fs-fac-section-kicker">{t('点击或拖拽底部手牌置入竖版卡框')}</span>
             </div>
 
@@ -143,9 +155,12 @@ export const LocationDetailScreen: React.FC<ScreenProps<LocationDetailViewDTO>> 
                       subtitle={
                         !slot.available
                           ? (slot.lockReason ?? t('尚未开启'))
-                          : selectedCardId
-                            ? t('点击或拖入行动牌')
-                            : t('请先选定底部手牌')
+                          : [
+                              slot.checkText ? t('条件：%s', slot.checkText) : '',
+                              slot.rewardText ? t('得到：%s', slot.rewardText) : '',
+                            ]
+                              .filter((s) => s.length > 0)
+                              .join('\n')
                       }
                       card={embeddedCard}
                       onWithdraw={

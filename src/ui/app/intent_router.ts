@@ -98,8 +98,9 @@ const ERROR_MESSAGES_ZH: Record<string, string> = {
 };
 
 export function formatCommandError(result: CommandResult | null, fallbackLabel = '操作失败'): string {
+  const label = t(fallbackLabel);
   if (!result) {
-    return `${fallbackLabel}，请稍后重试。`;
+    return t('%s，请稍后重试。', label);
   }
   const key = errorMessageKey(result.code);
   if (hasTranslationKey(key)) {
@@ -109,7 +110,7 @@ export function formatCommandError(result: CommandResult | null, fallbackLabel =
   if (mapped) {
     return t(mapped);
   }
-  return fallbackLabel;
+  return label;
 }
 
 export interface IntentDispatchContext {
@@ -462,6 +463,14 @@ export function routeUiIntent(intent: UiIntent, ctx: IntentDispatchContext): voi
     }
 
     case 'open_faction': {
+      try {
+        if (!window.localStorage.getItem('myriad.ruin.factionHintSeen')) {
+          window.localStorage.setItem('myriad.ruin.factionHintSeen', '1');
+          ctx.pushToast(t('凑满 3 条破绽，势力才会现形；现形后才能在它的牌堆里塞暗牌'));
+        }
+      } catch {
+        /* 隐私模式忽略 */
+      }
       if (!isFactionUnlocked(session, intent.factionId)) {
         ctx.pushToast(t('该势力尚未察觉其存在（需通过城内打听揭示）'), 'danger');
         return;

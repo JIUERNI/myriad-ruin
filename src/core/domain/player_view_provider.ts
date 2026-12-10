@@ -1,5 +1,6 @@
 // Source: Myriad_Ruin/src/domain/player_view_provider.gd
 
+import { t } from "../../i18n";
 import type { CardSystem } from "../card_system";
 import { TargetKind } from "../content/card_context_enum";
 import type { CardDefinition } from "../content/card_definition";
@@ -530,35 +531,38 @@ export class PlayerViewProvider {
       if (checkType === "threshold") {
         const attributeId = String(checkSpec.attribute ?? "");
         const attribute = this._attributeDisplayName(attributeId);
-        let text = `检定：${attribute}≥${toInt(checkSpec.difficulty, 0)}`;
+        let text = t('检定：%s≥%d', attribute, toInt(checkSpec.difficulty, 0));
         if (attributeId in attributes) {
-          text += `（当前 ${toInt(attributes[attributeId], 0)}）`;
+          text += t('（当前 %d）', toInt(attributes[attributeId], 0));
         }
         parts.push(text);
       } else if (checkType === "probability") {
-        parts.push(`成功率：${toInt(checkSpec.chance_percent, 0)}%`);
+        parts.push(t('成功率：%d%', toInt(checkSpec.chance_percent, 0)));
       }
     }
     const resource = String(requirements.resource ?? "");
     if (resource === "money") {
-      parts.push(`查验：钱≥${toInt(requirements.min, 0)}`);
+      parts.push(t('查验：钱≥%d', toInt(requirements.min, 0)));
     }
     if ("attribute" in requirements) {
       parts.push(
-        `门槛：${this._attributeDisplayName(String(requirements.attribute ?? ""))}≥${toInt(requirements.min, 0)}`,
+        t('门槛：%s≥%d', this._attributeDisplayName(String(requirements.attribute ?? "")), toInt(requirements.min, 0)),
       );
     }
     const intervalValue = requirements.month_interval;
     if (isPlainObject(intervalValue) && Object.keys(intervalValue).length > 0) {
-      parts.push(`每隔${toInt(intervalValue.interval, 1)}月可用`);
+      parts.push(t('每隔%d月可用', toInt(intervalValue.interval, 1)));
     }
     const limitValue = requirements.hand_type_limit;
     if (isPlainObject(limitValue) && Object.keys(limitValue).length > 0) {
       const handType = String(limitValue.hand_type ?? "");
-      const handName = handType === "dark" ? "暗牌" : "行动牌";
-      parts.push(`${handName}不超过${toInt(limitValue.limit, 0)}张`);
+      parts.push(
+        handType === "dark"
+          ? t('暗牌不超过%d张', toInt(limitValue.limit, 0))
+          : t('行动牌不超过%d张', toInt(limitValue.limit, 0)),
+      );
     }
-    return parts.length > 0 ? parts.join("；") : "无需检定";
+    return parts.length > 0 ? parts.join(t('；')) : t('无需检定');
   }
 
   private _slotRewardText(effectRefs: string[]): string {

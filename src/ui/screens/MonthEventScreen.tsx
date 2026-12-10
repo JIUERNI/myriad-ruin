@@ -101,6 +101,11 @@ export const MonthEventScreen: React.FC<ScreenProps<MonthEventViewDTO>> = ({ vie
             ))}
           </div>
 
+          <div className="fs-evt-help">
+            <p>{t('这是本月发生的事。下面每条是「你怎么应对」，选项上写着它的代价或收益。')}</p>
+            <p>{t('挑一条，点右下按钮结算；检定项会先掷骰，成败已在选项右上标出概率。不选则按「回绝」处理。')}</p>
+          </div>
+
           <div className="fs-evt-divider">
             <Icon name="diamond" width={18} height={8} />
             <span>{t('应对之策')}</span>

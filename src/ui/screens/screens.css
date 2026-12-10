@@ -3321,3 +3321,22 @@ html[data-locale='en'] .fs-person-entry__name {
   line-height: 1.45;
   color: rgba(var(--fs-silk-rgb), 0.66);
 }
+
+/* 月事件：顶部说明（2026-12-11） */
+.fs-evt-help {
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  border-left: 2px solid rgba(var(--fs-vermilion-rgb), 0.55);
+  background: rgba(26, 25, 24, 0.04);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: rgba(26, 25, 24, 0.72);
+}
+
+.fs-evt-help p {
+  margin: 0 0 4px;
+}
+
+.fs-evt-help p:last-child {
+  margin-bottom: 0;
+}

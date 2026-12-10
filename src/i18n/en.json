@@ -2245,5 +2245,7 @@
   "道具界面使用": "Use from Items",
   "非攻筹码：计 5 分，不消耗": "Non-Aggression chip: 5 points, not consumed",
   "这件只能计分，不能使用": "This one only scores; it cannot be used.",
-  "计分": "Score"
+  "计分": "Score",
+  "这是本月发生的事。下面每条是「你怎么应对」，选项上写着它的代价或收益。": "This is what happened this month. Each option below is how you respond; the cost or gain is written on it.",
+  "挑一条，点右下按钮结算；检定项会先掷骰，成败已在选项右上标出概率。不选则按「回绝」处理。": "Pick one and press the button at bottom right. Check options roll first — the odds are shown on the right. If you pick nothing, it defaults to Decline."
 }

@@ -339,6 +339,13 @@ export class PlayerViewProvider {
     if (Object.keys(nonAttack).length > 0) {
       faction.non_attack_threshold = toInt(nonAttack.threshold, 90);
       faction.non_attack_score = toInt(nonAttack.score, 0);
+      // 已投入的明细：暗牌 / 人物 / 器物（2026-12-11）
+      const invested = (nonAttack.non_attack ?? {}) as Record<string, unknown>;
+      faction.non_attack_invested = {
+        dark: toInt(invested.invested_dark, 0),
+        person: toInt(invested.invested_person, 0),
+        item: toInt(invested.invested_item, 0),
+      };
       faction.can_declare_non_attack =
         factionId === "nantianmen" && Boolean(nonAttack.can_declare);
     }

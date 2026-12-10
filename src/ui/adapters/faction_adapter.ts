@@ -93,6 +93,10 @@ export function adaptFactionDetail(input: AdaptFactionDetailInput): FactionDetai
   const sanctum = asRecord(faction.sanctum);
   const industry = asRecord(faction.industry);
   const faceUpRaw = asRecord(faction.face_up);
+  const investedRaw = asRecord(faction.non_attack_invested);
+  const investedDark = toNum(investedRaw.dark, 0);
+  const investedPerson = toNum(investedRaw.person, 0);
+  const investedItem = toNum(investedRaw.item, 0);
 
   const visibleUntilMonth = toNum(faction.visible_until_month, 0);
   const visionSource = toStr(faction.vision_source);
@@ -400,8 +404,14 @@ export function adaptFactionDetail(input: AdaptFactionDetailInput): FactionDetai
       id: 'endgame',
       title: bi('终局伏线与非攻', 'Endgame & Non-Attack'),
       kicker: bi(
-        `非攻积累 · ${toNum(faction.non_attack_score, 0)} / ${toNum(faction.non_attack_threshold, 90)}`,
-        `NON-ATTACK // ${toNum(faction.non_attack_score, 0)} / ${toNum(faction.non_attack_threshold, 90)}`,
+        `非攻积累 · ${toNum(faction.non_attack_score, 0)} / ${toNum(
+          faction.non_attack_threshold,
+          90,
+        )}（暗牌 ${investedDark} · 人物 ${investedPerson} · 器物 ${investedItem}：${investedDark}×10 + ${investedPerson}×5 + ${investedItem}×5）`,
+        `NON-ATTACK // ${toNum(faction.non_attack_score, 0)} / ${toNum(
+          faction.non_attack_threshold,
+          90,
+        )} (dark ${investedDark} · person ${investedPerson} · item ${investedItem})`,
       ),
       actions: [
         {
@@ -464,6 +474,7 @@ export function adaptFactionDetail(input: AdaptFactionDetailInput): FactionDetai
   return {
     factionId: meta.factionId,
     name: translateFactionName(factionId),
+    blurb: t(meta.blurbKey),
     unlocked: faction.unlocked === true,
     collapsed,
     power: toNum(faction.power, 50),
@@ -488,6 +499,16 @@ export function adaptFactionDetail(input: AdaptFactionDetailInput): FactionDetai
     forecastMasked: faction.forecast_masked === true,
     personnel,
     canDeclareNonAttack: faction.can_declare_non_attack === true,
+    nonAttackLine: bi(
+      `非攻 ${toNum(faction.non_attack_score, 0)} / ${toNum(
+        faction.non_attack_threshold,
+        90,
+      )}（暗牌 ${investedDark} · 人物 ${investedPerson} · 器物 ${investedItem}）`,
+      `NON-ATTACK ${toNum(faction.non_attack_score, 0)} / ${toNum(
+        faction.non_attack_threshold,
+        90,
+      )} (dark ${investedDark} · person ${investedPerson} · item ${investedItem})`,
+    ),
     nonAttackScore: toNum(faction.non_attack_score, 0),
     nonAttackThreshold: toNum(faction.non_attack_threshold, 90),
     subMenuSections,

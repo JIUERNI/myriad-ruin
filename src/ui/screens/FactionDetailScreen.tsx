@@ -74,7 +74,8 @@ export const FactionDetailScreen: React.FC<ScreenProps<FactionDetailViewDTO>> = 
           </div>
         </div>
         <div className="fs-page-topbar__right">
-          <span className="fs-mono" style={{ fontSize: '0.76rem', color: 'rgba(var(--fs-silk-rgb), 0.62)' }}>
+          <span className="fs-mono" style={{ fontSize: '0.72rem', color: 'rgba(var(--fs-silk-rgb), 0.66)' }}>
+            {view.nonAttackLine ? `${view.nonAttackLine} · ` : ''}
             {t('待爆暗牌：%d').replace('%d', String(view.pendingDarkCount))} · {t('警觉')} {view.alert}
           </span>
           <Button variant="small" onClick={() => onIntent({ type: 'navigate', page: 'GameMap' })}>

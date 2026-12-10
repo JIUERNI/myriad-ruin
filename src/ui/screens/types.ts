@@ -148,6 +148,8 @@ export interface LineageSelectViewDTO {
 export interface MapLocationSummaryDTO {
   locationId: string;
   label: string;
+  /** 地点用途说明（一行，给不熟设定的玩家） */
+  subtitle?: string;
   unlocked: boolean;
   occupiedCount: number;
   totalSlots: number;
@@ -295,6 +297,8 @@ export interface PersonDetailViewDTO {
 export interface FactionDetailViewDTO {
   factionId: CardArtFaction;
   name: string;
+  /** 这一家是什么、能做什么 */
+  blurb?: string;
   unlocked: boolean;
   collapsed: boolean;
   power: number;
@@ -320,6 +324,8 @@ export interface FactionDetailViewDTO {
   personnel: PersonnelEntryDTO[];
   canDeclareNonAttack: boolean;
   nonAttackScore: number;
+  /** 非攻明细一行：分数 + 各类投入 */
+  nonAttackLine?: string;
   nonAttackThreshold: number;
   subMenuSections: FactionActionSectionDTO[];
   hand: CardDTO[];
